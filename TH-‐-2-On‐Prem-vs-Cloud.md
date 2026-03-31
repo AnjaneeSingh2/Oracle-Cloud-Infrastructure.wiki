@@ -1,4 +1,4 @@
-# On-Premises vs Cloud
+# On-Prem vs Cloud
 
 ## On-Prem
 
