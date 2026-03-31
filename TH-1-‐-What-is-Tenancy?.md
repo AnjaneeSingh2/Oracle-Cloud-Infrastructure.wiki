@@ -7,18 +7,18 @@ For Example -
 
 ## Real World Analogy
 
-* A bank has a vault with many lockers._
-* When you rent a locker, you get the key only to your locker._
-* Other customers cannot see or access what you store inside._
-* Your locker is private, secure, and under your control._
+* A bank has a vault with many lockers.
+* When you rent a locker, you get the key only to your locker.
+* Other customers cannot see or access what you store inside.
+* Your locker is private, secure, and under your control.
 
 ## Cloud Equivalent
 
-* OCI has a cloud infrastructure with many tenancies._
-* When you sign up, you get your own tenancy (like your locker)._
-* You can create, delete, and organize services inside your tenancy._
-* Other customers have their own tenancies, completely separate from yours._
-* Your tenancy is isolated, secure, and fully controlled by you._
+* OCI has a cloud infrastructure with many tenancies.
+* When you sign up, you get your own tenancy (like your locker).
+* You can create, delete, and organize services inside your tenancy.
+* Other customers have their own tenancies, completely separate from yours.
+* Your tenancy is isolated, secure, and fully controlled by you.
 
 
 
