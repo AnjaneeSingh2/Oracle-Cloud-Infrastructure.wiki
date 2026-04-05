@@ -1,7 +1,7 @@
 # Compartment
 ## What is a Compartment?
 _A compartment is a logical partition inside our OCI tenancy where we can place cloud resources (compute instances, databases, storage, networking, etc.)._
-## Purpose of Compartments
+## Key components
 🗂️ Organize Resources
 - Act like folders to group related resources (compute, storage, networking, databases).
 - Makes it easier to manage large-scale environments and keep projects structured.
