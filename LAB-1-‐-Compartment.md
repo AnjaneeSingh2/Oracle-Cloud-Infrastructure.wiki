@@ -54,11 +54,24 @@ Step 5- To Create compartment, we have to provide the following details:
 - Parent Compartment: Choose where this compartment will reside (often the root compartment for new applications).
 - Click Create Compartment to finalize the creation.
 <img width="1898" height="890" alt="image" src="https://github.com/user-attachments/assets/cd737cb4-f3c8-47e9-9255-5ff9068a0ea6" />
+<img width="1906" height="735" alt="image" src="https://github.com/user-attachments/assets/a6ac1fb3-8aaf-41df-9c05-92d3fd796329" />
 
 
-_`Next, we'll create 2 service compartments in our Amazon compartment to segregate the services`_
 
-Step 6- To create service compartment, we have to be inside our app compartment
+_`Next, we'll create 2 service(child) compartments in our Amazon compartment to segregate the services`_
+
+Step 6- When creating a service compartment, first navigate into the application compartment. From there, click Create Compartment. On the create compartment page, provide the name and description for the service(child)compartment, ensuring that the parent compartment is set to your application compartment.
+<img width="1909" height="891" alt="image" src="https://github.com/user-attachments/assets/870ef1fd-9459-471f-a20c-add2e89a420f" />
+1st service(child)compartment 
+<img width="1893" height="869" alt="image" src="https://github.com/user-attachments/assets/9cead0f8-b162-4e20-879f-2b2da5da9c58" />
+2nd service(child)compartment
+<img width="1914" height="890" alt="image" src="https://github.com/user-attachments/assets/b7a04195-0186-410f-8a4f-315bcaafbaf7" />
+<img width="1890" height="728" alt="image" src="https://github.com/user-attachments/assets/5a748040-5860-4b08-95e0-bddfec2ddc6a" />
+
+
+
+
+
 
 
 
