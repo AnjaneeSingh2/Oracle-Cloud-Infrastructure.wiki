@@ -6,4 +6,7 @@ _An IAM Policy is a statement of permissions. It defines the relationship betwee
 
 ## How to create a policy
 
+Step 1- Click on burger menu
+Step 2- 
+
 
