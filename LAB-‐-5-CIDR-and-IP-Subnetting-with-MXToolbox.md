@@ -61,12 +61,30 @@ MXToolbox shows:
 - Usable Range → 10.0.0.1 – 10.0.255.254
 
 4. Divide into Subnets
-Change prefix length to `/24` to split into smaller subnets.
+
+   Change prefix length to `/24` to split into smaller subnets.
 Examples:
 - `10.0.1.0/24` → Web Subnet (256 IPs)
 - `10.0.2.0/24` → Database Subnet (256 IPs)
 - `10.0.3.0/24` → Application Subnet (256 IPs)
 
+5. Review Host Allocation
+   Each `/24` subnet provides:
+- Network Address → e.g., `10.0.1.0`
+- Broadcast Address → e.g., `10.0.1.255`
+- Usable IPs → `10.0.1.1` – `10.0.1.254`
+
+6. Apply in Cloud Environment
+- Assign Web servers to `10.0.1.0/24`.
+- Assign Database servers to `10.0.2.0/24`.
+- Assign Application servers to `10.0.3.0/24`.
+- Use CIDR ranges in security groups and route tables for access control and routing. 
+
+## ✅ Key Benefits of MXToolbox Subnet Calculator
+- Quick conversion between CIDR and subnet masks.
+- Accurate host range calculation for planning.
+- Easy to use for both IPv4 and IPv6.
+- Free and browser-based, no installation required.
 
 
 
