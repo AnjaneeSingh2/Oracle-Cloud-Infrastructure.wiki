@@ -46,7 +46,7 @@ MXToolbox is an essential third-party tool for cloud Admins to verify DNS, IP he
 
 ## 🛠️ Step-by-Step Guide to Using MXToolbox Subnet Calculator
 1. Open the Tool
-- Navigate to MXToolbox Subnet Calculator page (https://mxtoolbox.com/SubnetCalculator.aspx)
+- Navigate to MXToolbox Subnet Calculator page https://mxtoolbox.com/SubnetCalculator.aspx
 - You’ll see a field to enter an IP range in CIDR notation.
 
 2. Enter CIDR Block
