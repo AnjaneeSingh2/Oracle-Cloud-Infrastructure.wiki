@@ -1,10 +1,7 @@
-# Definition of a Cloud Instance
-_An instance is_:
-- _A virtual computer_
-- _Runs on a cloud provider’s physical servers_
-- _Has its own CPU, memory (RAM), storage, and operating system_
+## ☁️ Definition of a Cloud Instance
+_A cloud instance is a virtual server running on a cloud provider’s infrastructure with its own CPU, memory (RAM), storage, and operating system, which can be created, managed, and deleted on demand._
+## ⚖️ Instance vs Physical Server
 
-## Instance vs Physical Server
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:x="urn:schemas-microsoft-com:office:excel"
@@ -79,6 +76,8 @@ Failure Recovery | Easy to restore or recreate | Recovery can take a long time
 
 </html>
 
+## 🚀 Steps to Create an Instance
+Step 1- Navigate to Burger Menu, select the Compute option, and then click on Instances.
 
 
 
