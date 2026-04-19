@@ -78,6 +78,19 @@ Failure Recovery | Easy to restore or recreate | Recovery can take a long time
 
 ## 🚀 Steps to Create an Instance
 Step 1- Navigate to Burger Menu, select the Compute option, and then click on Instances.
+<img width="956" height="419" alt="image" src="https://github.com/user-attachments/assets/1d147ed6-c6ab-4cf0-9c52-e05adb36c7e3" />
+
+Step 2- Click on create instance → parent compartment should be "**Hub_Compute_and_Storage_Compartment**"
+<img width="956" height="443" alt="image" src="https://github.com/user-attachments/assets/87e09d86-337c-4de8-babc-61ea35c3499b" />
+<img width="959" height="317" alt="image" src="https://github.com/user-attachments/assets/f46a40d3-16ac-44c5-973b-beaab941de5c" />
+<img width="959" height="304" alt="image" src="https://github.com/user-attachments/assets/7a75c266-72b0-47d7-a83a-3930371510e7" />
+
+Step 3- In the Image section, click Change Image. Select Oracle Linux as the image (it is free in OCI; if there is any specific OS requirement, select the desired image from the list). 
+
+<img width="957" height="431" alt="image" src="https://github.com/user-attachments/assets/25ed6c55-59f5-4d32-b335-091ac8e303ee" />
+<img width="956" height="428" alt="image" src="https://github.com/user-attachments/assets/e7675979-0104-4ac0-a588-4f95e661c482" />
+<img width="956" height="419" alt="image" src="https://github.com/user-attachments/assets/c11b7922-3d3a-4384-a320-ae626c8126f6" />
+
 
 
 
