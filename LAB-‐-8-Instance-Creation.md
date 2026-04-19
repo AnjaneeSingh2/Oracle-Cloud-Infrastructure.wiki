@@ -89,6 +89,8 @@ Step 3- In the Image section, click Change Image. Select Oracle Linux as the ima
 
 <img width="957" height="431" alt="image" src="https://github.com/user-attachments/assets/25ed6c55-59f5-4d32-b335-091ac8e303ee" />
 <img width="956" height="428" alt="image" src="https://github.com/user-attachments/assets/e7675979-0104-4ac0-a588-4f95e661c482" />
+
+Step -4 Click on Change Shape, then select Virtual Machine. Choose the required Shape Series based on your workload. Click on the shape name to customize the configuration by selecting the appropriate number of OCPUs and Memory as per your requirement. Once the desired configuration is selected, click on Select Shape to proceed.
 <img width="956" height="419" alt="image" src="https://github.com/user-attachments/assets/c11b7922-3d3a-4384-a320-ae626c8126f6" />
 
 
