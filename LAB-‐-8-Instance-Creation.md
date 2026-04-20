@@ -215,9 +215,8 @@ td
 <body link=blue vlink=purple>
 
 
-  |   |  
--- | -- | --
 Aspect | Oracle Linux | Oracle Autonomous Linux
+-- | -- | --
 Definition | Enterprise Linux distribution, based on Red Hat Enterprise Linux (RHEL)   source code, maintained by Oracle. | First autonomous operating environment, runs only on Oracle Cloud   Infrastructure (OCI).
 Management | Requires manual patching, updates, and configuration by administrators. | Self‑patching, self‑updating, and self‑tuning using automation.
 Updates | Uses RPM/DNF package manager; admins schedule and apply updates. | Uses Ksplice for zero‑downtime kernel and library patching — no reboot   needed.
