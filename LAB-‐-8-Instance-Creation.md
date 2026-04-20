@@ -233,11 +233,20 @@ Target Users | Enterprises needing a stable, RHEL-compatible Linux distribution.
 ## ⚖️ Vendor Lock‑in
 _Vendor lock‑in happens when a business becomes so tied to one cloud provider’s ecosystem that moving to another provider is impractical or too costly. This dependency often arises because of exclusive tools, proprietary APIs, or tightly integrated services that don’t easily transfer elsewhere._
 
-🔑 Key Points
+### 🔑 Key Points
 - Dependency trap → Applications and data rely on features unique to one provider.
 - Switching pain → Migration requires significant re‑engineering, retraining, or downtime.
 - Performance trade‑off → Native services deliver excellent speed, integration, and features, but increase reliance on that provider.
 - Strategic risk → The vendor can change pricing or policies, knowing customers are “locked in.”
+
+## 👕 T‑Shirt Sizing in Cloud Shapes
+_Instead of focusing on raw specs, cloud providers use T‑shirt sizing as a simplified abstraction to help customers quickly pick instance types. It’s less about exact GHz or RAM numbers, and more about relative workload capacity._
+
+### 🔑 How It Works
++ XS / S → Entry‑level compute. Ideal for testing, small apps, or lightweight services.
++ M → Balanced option. Good for general business apps, APIs, or mid‑tier workloads.
++ L / XL → High‑capacity instances. Suitable for enterprise databases, analytics, or compute‑intensive tasks.
++ XXL → Specialized heavy workloads like HPC, AI/ML training, or large‑scale batch processing.
 
 ## 🚀 Steps to Create an Instance
 Step 1- Navigate to Burger Menu, select the Compute option, and then click on Instances.
