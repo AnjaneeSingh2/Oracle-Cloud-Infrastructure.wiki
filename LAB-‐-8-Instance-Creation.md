@@ -76,6 +76,97 @@ Failure Recovery | Easy to restore or recreate | Recovery can take a long time
 
 </html>
 
+## ⚙️ Capacity Types
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 12">
+<link id=Main-File rel=Main-File
+href="file:///C:\Users\LENOVO\AppData\Local\Temp\msohtmlclip1\01\clip.htm">
+<link rel=File-List
+href="file:///C:\Users\LENOVO\AppData\Local\Temp\msohtmlclip1\01\clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link=blue vlink=purple>
+
+
+Capacity Type | Description | Best Use Case
+-- | -- | --
+On-Demand Capacity | Standard provisioning. Instances are launched immediately if resources   are available. Pay-as-you-go pricing. | Development, testing, unpredictable workloads.
+Preemptible Capacity | Low-cost instances that can be terminated by OCI when resources are   needed elsewhere. | Batch jobs, fault-tolerant workloads, big data processing.
+Capacity Reservation | Reserve compute resources in advance within an availability domain.   Guarantees capacity when launching instances. | Mission-critical apps, predictable demand, production workloads.
+Dedicated Host | Physical server dedicated to a single tenant. Provides hardware isolation   and compliance benefits. | Regulatory workloads, licensing-sensitive apps, high-security   environments.
+Compute Cluster | Group of dedicated hosts forming a cluster. Enables HPC (High Performance   Computing) with low-latency interconnects. | Scientific simulations, financial modeling, AI/ML training.
+
+
+
+</body>
+
+</html>
+
+## 📊 OCPU vs vCPU
+OCPU (Oracle CPU)
+- _Oracle Cloud Infrastructure’s compute unit._
+- _Represents the full performance of one physical CPU core, including two hardware execution threads._
+
+Key Points
+- _1 OCPU = 1 physical core_
+- _1 OCPU = 2 vCPUs (threads)_
+- _Higher compute per unit compared to vCPU-based billing_
+
+vCPU (Virtual CPU)
+- _Used by AWS, OCI, GCP, and other cloud providers._
+- _Represents one hardware thread of a physical CPU core._
+
+Key Points
+- _2 vCPUs = 1 physical core_
+- _1 vCPU = 1 hardware thread_
+- _Lower compute per unit compared to OCPU_
+
+
+
+
+
+
 ## 🚀 Steps to Create an Instance
 Step 1- Navigate to Burger Menu, select the Compute option, and then click on Instances.
 <img width="956" height="419" alt="image" src="https://github.com/user-attachments/assets/1d147ed6-c6ab-4cf0-9c52-e05adb36c7e3" />
@@ -85,12 +176,14 @@ Step 2- Click on create instance → parent compartment should be "**Hub_Compute
 <img width="959" height="317" alt="image" src="https://github.com/user-attachments/assets/f46a40d3-16ac-44c5-973b-beaab941de5c" />
 <img width="959" height="304" alt="image" src="https://github.com/user-attachments/assets/7a75c266-72b0-47d7-a83a-3930371510e7" />
 
+
 Step 3- In the Image section, click Change Image. Select Oracle Linux as the image (it is free in OCI; if there is any specific OS requirement, select the desired image from the list). 
 
 <img width="957" height="431" alt="image" src="https://github.com/user-attachments/assets/25ed6c55-59f5-4d32-b335-091ac8e303ee" />
 <img width="956" height="428" alt="image" src="https://github.com/user-attachments/assets/e7675979-0104-4ac0-a588-4f95e661c482" />
 
 Step -4 Click on Change Shape, then select Virtual Machine. Choose the required Shape Series based on your workload. Click on the shape name to customize the configuration by selecting the appropriate number of OCPUs and Memory as per your requirement. Once the desired configuration is selected, click on Select Shape to proceed.
+
 <img width="956" height="419" alt="image" src="https://github.com/user-attachments/assets/c11b7922-3d3a-4384-a320-ae626c8126f6" />
 
 
