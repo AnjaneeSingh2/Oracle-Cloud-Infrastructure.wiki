@@ -230,6 +230,15 @@ Target Users | Enterprises needing a stable, RHEL-compatible Linux distribution.
 
 </html>
 
+## ⚖️ Vendor Lock‑in
+_Vendor lock‑in happens when a business becomes so tied to one cloud provider’s ecosystem that moving to another provider is impractical or too costly. This dependency often arises because of exclusive tools, proprietary APIs, or tightly integrated services that don’t easily transfer elsewhere._
+
+🔑 Key Points
+- Dependency trap → Applications and data rely on features unique to one provider.
+- Switching pain → Migration requires significant re‑engineering, retraining, or downtime.
+- Performance trade‑off → Native services deliver excellent speed, integration, and features, but increase reliance on that provider.
+- Strategic risk → The vendor can change pricing or policies, knowing customers are “locked in.”
+
 ## 🚀 Steps to Create an Instance
 Step 1- Navigate to Burger Menu, select the Compute option, and then click on Instances.
 <img width="956" height="419" alt="image" src="https://github.com/user-attachments/assets/1d147ed6-c6ab-4cf0-9c52-e05adb36c7e3" />
