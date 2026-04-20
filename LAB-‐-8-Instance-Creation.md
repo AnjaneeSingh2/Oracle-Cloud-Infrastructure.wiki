@@ -162,10 +162,74 @@ Key Points
 - _1 vCPU = 1 hardware thread_
 - _Lower compute per unit compared to OCPU_
 
+## 🆚 Comparison: Oracle Linux vs. Oracle Autonomous Linux 
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 12">
+<link id=Main-File rel=Main-File
+href="file:///C:\Users\LENOVO\AppData\Local\Temp\msohtmlclip1\01\clip.htm">
+<link rel=File-List
+href="file:///C:\Users\LENOVO\AppData\Local\Temp\msohtmlclip1\01\clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link=blue vlink=purple>
+
+
+  |   |  
+-- | -- | --
+Aspect | Oracle Linux | Oracle Autonomous Linux
+Definition | Enterprise Linux distribution, based on Red Hat Enterprise Linux (RHEL)   source code, maintained by Oracle. | First autonomous operating environment, runs only on Oracle Cloud   Infrastructure (OCI).
+Management | Requires manual patching, updates, and configuration by administrators. | Self‑patching, self‑updating, and self‑tuning using automation.
+Updates | Uses RPM/DNF package manager; admins schedule and apply updates. | Uses Ksplice for zero‑downtime kernel and library patching — no reboot   needed.
+Security | Security depends on admin diligence and patch cycles. | Automatically applies security patches daily, reducing risk of unpatched   systems.
+Availability | Runs on-premises or in cloud (OCI or other). | Runs only on OCI, tightly integrated with Oracle Cloud services.
+Target Users | Enterprises needing a stable, RHEL-compatible Linux distribution. | Cloud-native workloads needing maximum uptime, compliance, and reduced   admin overhead.
 
 
 
+</body>
 
+</html>
 
 ## 🚀 Steps to Create an Instance
 Step 1- Navigate to Burger Menu, select the Compute option, and then click on Instances.
