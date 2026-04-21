@@ -301,6 +301,7 @@ Step 11- To connect via putty using public ip
 
 <img width="802" height="571" alt="image" src="https://github.com/user-attachments/assets/bdd645d8-bfc6-4b40-ad53-04f0564ebd14" />
 <img width="603" height="545" alt="image" src="https://github.com/user-attachments/assets/a424c455-27d7-4c05-847b-d8c29793db81" />
+<img width="599" height="543" alt="image" src="https://github.com/user-attachments/assets/2111d0c7-1cd1-4894-967d-31c558181de2" />
 <img width="825" height="523" alt="image" src="https://github.com/user-attachments/assets/23e0fd98-f776-4ca7-9daf-69d249f29682" />
 
 
