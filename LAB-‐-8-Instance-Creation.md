@@ -233,6 +233,8 @@ Target Users | Enterprises needing a stable, RHEL-compatible Linux distribution.
 ## ⚖️ Vendor Lock‑in
 _Vendor lock‑in happens when a business becomes so tied to one cloud provider’s ecosystem that moving to another provider is impractical or too costly. This dependency often arises because of exclusive tools, proprietary APIs, or tightly integrated services that don’t easily transfer elsewhere._
 
+For Example- If we go with Red Hat OS on the Oracle Cloud platform and tomorrow our VM has an issue, our platform team will raise a ticket with Oracle Cloud Support. Oracle may respond that it’s not their issue and that the problem is with the Red Hat OS. Then we will have to raise a separate ticket with Red Hat Support. Red Hat, in turn, may say that the OS is fine and the issue lies with Oracle Cloud. This puts us in a situation where both vendors pass responsibility to each other.
+
 ### 🔑 Key Points
 - Dependency trap → Applications and data rely on features unique to one provider.
 - Switching pain → Migration requires significant re‑engineering, retraining, or downtime.
