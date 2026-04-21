@@ -290,6 +290,19 @@ Step -9 To see Estimated Cost and review all the details
 <img width="959" height="362" alt="image" src="https://github.com/user-attachments/assets/3c9cd5ff-1db3-497a-a886-0a3c5c6a940f" />
 <img width="942" height="290" alt="image" src="https://github.com/user-attachments/assets/77071b9e-88ce-402d-817b-e66a8575e486" />
 <img width="954" height="349" alt="image" src="https://github.com/user-attachments/assets/0d73874a-897c-40f3-8ded-8a4ed6490af4" />
+<img width="1910" height="685" alt="image" src="https://github.com/user-attachments/assets/32fd5f1e-9b0f-479f-a3d3-b898f2bb1aa0" />
+
+Step 10- Overview
+
+<img width="1584" height="924" alt="image" src="https://github.com/user-attachments/assets/30960ee3-3451-4af7-b512-11369b8138e7" />
+<img width="1588" height="797" alt="image" src="https://github.com/user-attachments/assets/e3ba9383-7795-4803-bc93-a97eeda46aa9" />
+
+Step 11- To connect via putty using public ip
+
+<img width="802" height="571" alt="image" src="https://github.com/user-attachments/assets/bdd645d8-bfc6-4b40-ad53-04f0564ebd14" />
+<img width="603" height="545" alt="image" src="https://github.com/user-attachments/assets/a424c455-27d7-4c05-847b-d8c29793db81" />
+<img width="825" height="523" alt="image" src="https://github.com/user-attachments/assets/23e0fd98-f776-4ca7-9daf-69d249f29682" />
+
 
 
 
