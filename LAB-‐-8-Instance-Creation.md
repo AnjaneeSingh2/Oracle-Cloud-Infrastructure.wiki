@@ -282,6 +282,17 @@ Step -7 Select “Generate a key pair for me” in the Add SSH Key section, then
 
 <img width="950" height="385" alt="image" src="https://github.com/user-attachments/assets/ff940338-3e38-49d1-8900-95cf38e32b9a" />
 
+Step -8 Enable "Specify a custom boot volume size and performance setting" (In real time, select custom Boot and select 100 GB minimum to upgrades)
+<img width="956" height="413" alt="image" src="https://github.com/user-attachments/assets/8df5a3c5-4d59-47d9-891b-3d30de14357b" />
+
+Step -9 To see Estimated Cost and review all the details
+<img width="955" height="413" alt="image" src="https://github.com/user-attachments/assets/97420c84-ceed-4aac-82c7-7dc216f4553d" />
+<img width="959" height="362" alt="image" src="https://github.com/user-attachments/assets/3c9cd5ff-1db3-497a-a886-0a3c5c6a940f" />
+<img width="942" height="290" alt="image" src="https://github.com/user-attachments/assets/77071b9e-88ce-402d-817b-e66a8575e486" />
+<img width="954" height="349" alt="image" src="https://github.com/user-attachments/assets/0d73874a-897c-40f3-8ded-8a4ed6490af4" />
+
+
+
 
 
 
