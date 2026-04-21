@@ -1,0 +1,1 @@
+Topic is a hub of notifications, it helps to send bulk messages to a group of people
