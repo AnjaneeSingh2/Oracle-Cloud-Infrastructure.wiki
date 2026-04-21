@@ -278,7 +278,7 @@ Step -6 In "Private IPv4 assignments, select automatically assign private IPv4 a
 <img width="956" height="308" alt="image" src="https://github.com/user-attachments/assets/00aee4a9-9d30-425e-aca3-13957fb49255" />
 <img width="959" height="194" alt="image" src="https://github.com/user-attachments/assets/499ed4e6-3468-460b-a22f-8add24d09f61" />
 
-Srep -7 Select “Generate a key pair for me” in the Add SSH Key section, then download and securely store both the private and public keys, ensuring the private key is not lost.
+Step -7 Select “Generate a key pair for me” in the Add SSH Key section, then download and securely store both the private and public keys, ensuring the private key is not lost.
 
 <img width="950" height="385" alt="image" src="https://github.com/user-attachments/assets/ff940338-3e38-49d1-8900-95cf38e32b9a" />
 
