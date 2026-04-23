@@ -1,3 +1,5 @@
+Step 1- Navigate to burger menu
+
 <img width="959" height="478" alt="image" src="https://github.com/user-attachments/assets/3a574081-a9ea-40bc-9c66-0432f185bdd8" />
 <img width="958" height="473" alt="image" src="https://github.com/user-attachments/assets/c8c507df-f3ed-453f-a5a6-f3f7bd7311f2" />
 <img width="913" height="479" alt="image" src="https://github.com/user-attachments/assets/bab2517a-8623-4dbf-a993-c4a03e02e39f" />
