@@ -3,4 +3,9 @@
 <img width="913" height="479" alt="image" src="https://github.com/user-attachments/assets/bab2517a-8623-4dbf-a993-c4a03e02e39f" />
 <img width="953" height="484" alt="image" src="https://github.com/user-attachments/assets/179883c6-0bfc-40dd-8379-135053528a42" />
 <img width="890" height="277" alt="image" src="https://github.com/user-attachments/assets/eab63d23-671c-44cf-99d0-958530c49c14" />
-click save alarm
+<img width="956" height="475" alt="image" src="https://github.com/user-attachments/assets/d7db9e47-b7e9-41f2-b7ca-076e0805c053" />
+<img width="943" height="344" alt="image" src="https://github.com/user-attachments/assets/58abef05-fa57-47aa-b61f-f36fc8c09bd7" />
+<img width="956" height="482" alt="image" src="https://github.com/user-attachments/assets/4c7b8225-347d-41d7-97ba-894092fa57a1" />
+<img width="959" height="446" alt="image" src="https://github.com/user-attachments/assets/63acfeea-568a-4722-8f6d-7f46f65fc7a0" />
+<img width="959" height="473" alt="image" src="https://github.com/user-attachments/assets/870a9224-8fca-48e8-b9a9-26bb87bc7d89" />
+<img width="957" height="467" alt="image" src="https://github.com/user-attachments/assets/d38bcdc6-580b-468e-8ece-6d7091f997a1" />
