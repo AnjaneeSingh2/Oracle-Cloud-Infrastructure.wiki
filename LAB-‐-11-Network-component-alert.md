@@ -8,6 +8,5 @@ Step 2- Select the option create rule
 
 <img width="959" height="407" alt="image" src="https://github.com/user-attachments/assets/deeb6788-05b3-4dca-96df-f398f36ee5f3" />
 <img width="956" height="374" alt="image" src="https://github.com/user-attachments/assets/f900fbdc-ed94-490d-8d7b-ae779df40c34" />
-<img width="959" height="394" alt="image" src="https://github.com/user-attachments/assets/c907a84a-7953-4d67-8619-51616759be48" />
-<img width="918" height="392" alt="image" src="https://github.com/user-attachments/assets/84a40e28-f66c-4bd0-b032-cb8c28f6b136" />
+<img width="959" height="347" alt="image" src="https://github.com/user-attachments/assets/3b632414-dd4d-403c-a3e0-8a7000e7d214" />
 
