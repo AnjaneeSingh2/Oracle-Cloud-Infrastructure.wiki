@@ -1,3 +1,49 @@
+## Why is CPU Performance Monitoring & Alerting Needed ?
+
+**1. Prevent Application Performance Degradation**
+When CPU usage is consistently high:
+* Applications respond slowly
+* APIs time out
+* User experience degrades
+
+CPU monitoring helps detect:
+* Continuous high CPU consumption
+* Sudden spikes caused by traffic surges or faulty code
+
+✅ Alerting ensures teams take action **before performance degrades further.**
+
+**2. Early Detection of Abnormal Behavior**
+
+Unexpected CPU spikes may indicate:
+* Misconfigured applications
+* Infinite loops or runaway processes
+* Sudden traffic bursts
+* Background jobs or cron tasks gone wrong
+
+By setting alarms in OCI Monitoring:
+* You get notified instantly
+* Issues are resolved quickly, limiting impact
+
+✅ Reduces downtime and operational risk.
+
+**3. Avoid Instance Overload & Crashes**
+
+While CPU exhaustion may not always crash an instance directly, it can:
+* Block critical processes
+* Cause service starvation
+* Lead to cascading failures in dependent systems
+
+CPU alerts allow:
+* Restarting services
+* Traffic throttling
+* Scaling resources
+
+✅ Prevents system instability.
+
+_``CPU performance monitoring and alerting in OCI is needed to proactively prevent performance issues, detect anomalies, support scaling decisions, optimize costs, and ensure application reliability.
+``_
+
+## Steps to create performance monitoring and CPU alerts
 Step 1- Navigate to the burger menu, select the Compute option, then click on Instances. After that, select the available instance
 <img width="959" height="478" alt="image" src="https://github.com/user-attachments/assets/3a574081-a9ea-40bc-9c66-0432f185bdd8" />
 
