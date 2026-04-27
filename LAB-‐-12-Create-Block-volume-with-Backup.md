@@ -6,7 +6,7 @@
 
 <img width="783" height="447" alt="image" src="https://github.com/user-attachments/assets/73fabc7a-b256-4a8e-9a50-9dbbe523422e" />
 
-## Storage hierarchy
+## ✨ Storage hierarchy
 <img width="761" height="177" alt="image" src="https://github.com/user-attachments/assets/69c9d46e-fe93-4fcc-b51b-af17e1045543" />
 
 🧩 **Flow Breakdown**
