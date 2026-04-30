@@ -1,4 +1,4 @@
-## Why do we need to resize block volumes?
+## Why do we need to resize block volumes ❓ 
 
 **1. Growing Data or Application Needs**
 
@@ -65,9 +65,9 @@ Resizing **eliminates these risks**.
 
 > We resize block volumes in OCI to handle data growth, improve performance, save costs, and keep applications running smoothly—without downtime or data migration.
 
-## Steps to Resize Block Volumes
+## ⚠️ Steps to Resize Block Volumes
 
-### Resize block volume via console
+### 🔧 Resize block volume via console
 
 Step 1- Navigate to burger menu Go to Storage → Block Volumes
 
@@ -85,7 +85,7 @@ Ste 4- Under the backup policy, select the policy as gold.
 <img width="1562" height="790" alt="image" src="https://github.com/user-attachments/assets/4090351d-3415-4d9b-9367-44bb696112c2" />
 <img width="760" height="448" alt="image" src="https://github.com/user-attachments/assets/628b3afb-f0bb-49e9-aed6-523a0c349f06" />
 
-### To resize the size of block volume via Putty
+### 📈 To resize the size of block volume via Putty
 
 **To check the size of block volume**
 
