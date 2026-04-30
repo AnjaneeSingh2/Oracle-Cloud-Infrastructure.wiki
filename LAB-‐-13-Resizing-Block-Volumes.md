@@ -142,7 +142,7 @@ sudo growpart /dev/sdb 1
 ```
 sudo parted /dev/sdb print
 ```
-Now size of the partition is increased
+**Now size of the partition is increased**
 
 <img width="669" height="199" alt="image" src="https://github.com/user-attachments/assets/b1278292-352c-40d1-b60a-a9b1f816f8bb" />
 
