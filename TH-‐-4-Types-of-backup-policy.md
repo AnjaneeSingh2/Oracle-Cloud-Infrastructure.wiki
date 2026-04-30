@@ -1,12 +1,44 @@
-What are the types of backup policy
+A backup policy defines:
+* **When** backups are taken (schedule/frequency)
+* **How long** backups are retained
+* **Whether** backups are automatically copied to another region (for DR)
 
-## What is Resource Explorer?
-_The Resource Explorer (also called Search or Tenancy Explorer) is a built‑in service that lets you quickly find, list, and manage all resources across your tenancy or compartments. It provides both free‑text search and structured queries, and powers the Tenancy Explorer view in the Console._
+> You assign one backup policy per volume or volume group. Once assigned, backups happen automatically. 
 
-### Access the Resource Explorer from the OCI Console.
-* Log in to the OCI Console
-* Navigate to Governance & Administration → Resource Explorer
-* Select your tenancy or compartment scope
+## Oracle‑Defined Backup Policies
 
-<img width="1886" height="798" alt="image" src="https://github.com/user-attachments/assets/335afae6-ca9e-4f8e-8a39-5c4d87825100" />
-<img width="1916" height="563" alt="image" src="https://github.com/user-attachments/assets/d5d91911-461a-47bf-9999-f51cae838374" />
+Predefined policies with fixed schedules and retention. These **cannot be modified**. 
+
+### Bronze Policy
+* Monthly incremental backup → retained **12 months**
+* Yearly full backup (Jan 1) → retained **5 years**
+
+### Silver Policy
+* Weekly incremental backup → retained **4 weeks**
+* Monthly incremental backup → retained **12 months**
+* Yearly full backup → retained **5 years**
+
+### Gold Policy
+* Daily incremental backup → retained **7 days**
+* Weekly incremental backup → retained **4 weeks**
+* Monthly incremental backup → retained **12 months**
+* Yearly full backup → retained **5 years**
+
+### Quick Decision Guide
+
+> * Compliance & archival data → Bronze
+> * Standard business workloads → Silver
+> * Production / critical systems → Gold
+
+## Key Characteristics of OCI Block Volume Backups
+
+* Backups are **incremental** after the first full backup
+* Stored securely in **OCI Object Storage**
+* Encrypted (Oracle‑managed or customer‑managed keys)
+* Can restore to:
+
+  (a) A **new volume**
+
+  (b) A different **availability domain**
+
+  (c) Another **region**(if copied)
