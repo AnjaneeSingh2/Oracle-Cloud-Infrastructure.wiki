@@ -65,14 +65,11 @@ Resizing **eliminates these risks**.
 
 > We resize block volumes in OCI to handle data growth, improve performance, save costs, and keep applications running smoothly—without downtime or data migration.
 
-
-
-
-
-
 ## Steps to Resize Block Volumes
 
-Step 1- Increase size via console
+### Resize block volume via console
+
+Step 1- Navigate to burger menu 
 
 <img width="1902" height="797" alt="image" src="https://github.com/user-attachments/assets/f6e42406-223c-4bdd-920a-111b1371eb76" />
 <img width="1569" height="788" alt="image" src="https://github.com/user-attachments/assets/2274aec1-5fb9-4168-b2b7-be505e194bda" />
