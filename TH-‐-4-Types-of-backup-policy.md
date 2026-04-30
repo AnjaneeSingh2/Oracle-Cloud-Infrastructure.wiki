@@ -5,32 +5,32 @@ A backup policy defines:
 
 > You assign one backup policy per volume or volume group. Once assigned, backups happen automatically. 
 
-## Oracle‑Defined Backup Policies
+## 🏷️ Oracle‑Defined Backup Policies
 
 Predefined policies with fixed schedules and retention. These **cannot be modified**. 
 
-### Bronze Policy
+### 🥉 Bronze Policy
 * Monthly incremental backup → retained **12 months**
 * Yearly full backup (Jan 1) → retained **5 years**
 
-### Silver Policy
+### 🥈 Silver Policy
 * Weekly incremental backup → retained **4 weeks**
 * Monthly incremental backup → retained **12 months**
 * Yearly full backup → retained **5 years**
 
-### Gold Policy
+### 🥇 Gold Policy
 * Daily incremental backup → retained **7 days**
 * Weekly incremental backup → retained **4 weeks**
 * Monthly incremental backup → retained **12 months**
 * Yearly full backup → retained **5 years**
 
-### Quick Decision Guide
+### 🛡️ Quick Decision Guide
 
 > * Compliance & archival data → Bronze
 > * Standard business workloads → Silver
 > * Production / critical systems → Gold
 
-## Key Characteristics of OCI Block Volume Backups
+## ⏱️ Key Characteristics of OCI Block Volume Backups
 
 * Backups are **incremental** after the first full backup
 * Stored securely in **OCI Object Storage**
