@@ -22,4 +22,53 @@ Step -3 To upload objects in bucket
 
 Step 4- To Create Pre-Authenticated request
 
+> **A PAR allows anyone who has the link to perform specific actions on an object or bucket, even if they don’t have an OCI account and are not logged in.**
+> **Think of it like a secure, temporary, permission‑scoped share link.**
+
 <img width="959" height="503" alt="image" src="https://github.com/user-attachments/assets/728fd73b-2043-4685-97a7-aac57b4053ac" />
+<img width="958" height="482" alt="image" src="https://github.com/user-attachments/assets/1c2a0fe9-da75-447b-8e0f-7e52622c9ae4" />
+<img width="763" height="435" alt="image" src="https://github.com/user-attachments/assets/3618ebab-2827-49c6-be47-4d77d47e2ee7" />
+
+If we paste the copied link in browser, it'll show the uploaded picture
+<img width="959" height="536" alt="image" src="https://github.com/user-attachments/assets/cf7fd429-57f2-43f9-85a3-07263359a214" />
+
+Step 5- To create Lifecycle policy rules
+
+> **Lifecycle Policy Rules are used to automatically manage objects over time—for example, deleting old data or moving it to lower‑cost storage—without manual intervention.**
+
+> * Move to archive (for long-term, cheaper storage)
+> * Delete (to free up space)
+> * Move to infrequent access (if you don’t use the file often)
+
+<img width="959" height="475" alt="image" src="https://github.com/user-attachments/assets/902611b8-12e4-4965-854d-ccd70498a1c0" />
+<img width="956" height="420" alt="image" src="https://github.com/user-attachments/assets/9e274438-c3b2-42f0-abd8-4312218e4b8b" />
+
+As shown in the screen below, we do not have the required permissions, so we must update the bucket policy first.
+
+<img width="930" height="272" alt="image" src="https://github.com/user-attachments/assets/ebfe3a5d-7562-4dcf-81da-c3a680162905" />
+<img width="958" height="475" alt="image" src="https://github.com/user-attachments/assets/15042932-6a74-4205-90b9-7beb328aa28e" />
+<img width="957" height="481" alt="image" src="https://github.com/user-attachments/assets/0c7c1358-d28d-4d0d-b2f1-21cd9232e407" />
+<img width="939" height="158" alt="image" src="https://github.com/user-attachments/assets/4ac9058a-beb0-4249-945a-0b505f4064c5" />
+<img width="916" height="460" alt="image" src="https://github.com/user-attachments/assets/f82c3fe7-5f0c-4db8-9ed8-134fc2f6145d" />
+
+Step 6- To Create Retention rule
+
+A retention rule in an OCI bucket is like putting a **“do not delete or modify”** sticker on your files for a specified period of time.
+
+During this period, **no one can delete or modify the files — not even administrators**.
+
+You can choose between:
+* Time‑bound rules (for example, retain files for 90 days)
+* Indefinite rules (retain files permanently until the rule is removed)
+
+If you **lock** the retention rule, it becomes permanent — even Oracle Support cannot undo it. Because of this, retention rules are very powerful and must be used with great care.
+
+<img width="958" height="373" alt="image" src="https://github.com/user-attachments/assets/4ac81459-047b-469d-b683-f7c18c240174" />
+<img width="958" height="469" alt="image" src="https://github.com/user-attachments/assets/f2645222-e88c-4d1c-87be-dcdc4d4531e8" />
+
+
+
+
+
+
+
