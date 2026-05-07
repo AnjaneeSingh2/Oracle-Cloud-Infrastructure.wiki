@@ -5,7 +5,7 @@
 > * Vertical scaling is achieved by **changing the instance shape** (for standalone VMs), or
 > * By **creating a new instance configuration with higher CPU/memory** and using it to replace existing instances (for instance pools), **because instance configurations themselves are immutable.**
 
-## Why do we need to extend instance configuration
+## 📈 Why do we need to extend instance configuration
 
 We extend an instance configuration to:
 
@@ -29,7 +29,7 @@ Before extending an instance configuration, always consider:
 * Application compatibility
 * Data persistence
 
-Careful planning ensures **a safe, cost-effective, and performance‑optimized scaling process.**
+🛡️ Careful planning ensures **a safe, cost-effective, and performance‑optimized scaling process.**
 
 ## Steps to Extend Instance configuration
 
