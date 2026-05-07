@@ -1,9 +1,9 @@
-## Why Do We Need to Create an Announcement Subscription for Cloud Notifications?
+## 🔔 Why Do We Need to Create an Announcement Subscription for Cloud Notifications?
 
 In **Oracle Cloud Infrastructure** (OCI), an **Announcement Subscription** is used to receive **important notifications** about OCI services automatically.
 Creating an announcement subscription ensures that administrators are **informed in real time** about events that may affect their cloud resources.
 
-## Key Reasons for Creating an Announcement Subscription
+## 🚨 Key Reasons for Creating an Announcement Subscription
 
 * Get Alerts About Service Issues
 * Stay Informed About Planned Maintenance
