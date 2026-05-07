@@ -1,3 +1,65 @@
+## Object Storage in OCI
+
+_**Object Storage** in **Oracle Cloud Infrastructure** (OCI) is a scalable and secure service used to store **large volumes of unstructured data**, such as files, images, videos, backups, and log files._
+_Data is stored as **objects within buckets**, instead of using a traditional file system structure. This makes Object Storage highly flexible, durable, and easy to manage for a wide range of use cases._
+
+## Key Features of OCI Object Storage
+
+📦 Stores Unstructured Data
+
+* Files, images, videos
+* Application logs
+* Backups and archives
+* Media and static content
+
+♾️ Highly Scalable
+
+* Automatically scales as data grows
+* No need to manage storage size manually
+
+🔐 Secure and Durable
+
+* Data is encrypted at rest and in transit
+* Designed for **high durability and availability**
+* Supports access control using IAM policies
+
+🌍 Accessible from Anywhere
+
+* Access data using:
+
+(a) OCI Console
+
+(b) APIs
+* Suitable for global applications
+
+## Types of Object Storage in OCI
+
+1. Standard Object Storage
+
+* Used for frequently accessed data
+* Low latency and high performance
+
+2. Archive Storage
+
+* Used for infrequently accessed data
+* Lower cost than standard storage
+* Ideal for long-term backups and compliance data
+
+### Common Use Cases
+
+✅ Backup and recovery
+✅ Storing application data
+✅ Hosting static websites
+✅ Media and content storage
+✅ Log and audit data storage
+
+## Benefits of Using Object Storage
+
+* Cost‑effective storage solution
+* No infrastructure management
+* High availability and durability
+* Easy integration with other OCI services
+
 ## Steps to create object storage configuration
 
 Step 1- Navigate to burger menu, and select the option storage and then click on object storage & archive storage
