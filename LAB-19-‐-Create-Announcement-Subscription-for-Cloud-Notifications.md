@@ -31,5 +31,7 @@ Step 3- Click on Create Announcement
 
 <img width="959" height="482" alt="image" src="https://github.com/user-attachments/assets/fd68e74e-7a95-4812-baa4-586b21c69d62" />
 <img width="955" height="424" alt="image" src="https://github.com/user-attachments/assets/3b3cb5f3-90a4-4342-a1f6-b81db771c9c7" />
+<img width="958" height="367" alt="image" src="https://github.com/user-attachments/assets/e655c0d3-d14c-4f47-9571-1e7808207947" />
+<img width="959" height="463" alt="image" src="https://github.com/user-attachments/assets/67a2e540-b246-40d3-baa6-e81ab130e133" />
 
 
