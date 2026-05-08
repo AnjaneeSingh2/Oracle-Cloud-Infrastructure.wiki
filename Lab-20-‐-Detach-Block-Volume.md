@@ -60,7 +60,18 @@ So, now the block volume is not showing.
 Before detaching the volume in OCI, we'll remove the last line from the fstab file that was added during mounting.
 
 ```
-vi /
+vi /etc/fstab
+```
+<img width="1221" height="721" alt="image" src="https://github.com/user-attachments/assets/715cff5b-7995-494b-9bf7-e3058e5b4d0f" />
+
+## To detach block volume using console
+
+<img width="1481" height="499" alt="image" src="https://github.com/user-attachments/assets/44835a10-d0c9-4d96-b81f-ae31fbb3b2fd" />
+<img width="726" height="611" alt="image" src="https://github.com/user-attachments/assets/9509e15b-cd26-4c21-8d98-913cf271aaa8" />
+<img width="734" height="229" alt="image" src="https://github.com/user-attachments/assets/45a1b423-bfb8-4498-9f9e-c028a33045a9" />
+<img width="1490" height="584" alt="image" src="https://github.com/user-attachments/assets/f80176d8-5241-4c1d-9fc6-e1bfc00f3212" />
+
+
 
 
 
