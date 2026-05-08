@@ -22,7 +22,9 @@ The **Current Service Status** page shows the health of different OCI services i
 The status is shown using color indicators:
 
 ✅ Green – The service is working normally
+
 ⚠️ Yellow / Orange – The service has a minor issue or reduced performance
+
 ❌ Red – The service is facing a major outage or is not working
 
 ## To check historical incidents
