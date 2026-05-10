@@ -1,0 +1,1 @@
+Basic concept(TCP vs UDP), trust & untrust network, firewall, route,gateway, protocols.
