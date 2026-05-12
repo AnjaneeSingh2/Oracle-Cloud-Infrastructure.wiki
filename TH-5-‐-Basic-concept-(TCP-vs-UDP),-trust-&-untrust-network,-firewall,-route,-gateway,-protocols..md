@@ -462,6 +462,151 @@ Destination CIDR | Target
 
 ## Gateway
 
+A **gateway** is a networking component that connects one network to another network.
+In **Oracle Cloud Infrastructure (OCI)**, gateways enable communication between a **VCN** and external or internal networks such as the internet, OCI services, or on‑premises environments.
+
+OCI provides multiple types of gateways, each designed for a specific connectivity purpose.
+
+### Types of Gateways in OCI
+
+1. Internet Gateway (IGW)
+
+An **Internet Gateway** allows direct communication between an OCI **VCN** and the **public internet**.
+
+**Used For**
+* Public subnets
+* Public-facing websites
+* Internet access for compute instances
+
+2. NAT Gateway
+
+A **NAT (Network Address Translation) Gateway** allows **private instances** to access the internet **without being exposed** to inbound internet traffic.
+
+**Used For**
+* OS Updates
+* Software and package installation
+* Secure outbound internet access
+
+3. Service Gateway
+
+A **Service Gateway** provides **private access** from a VCN to **OCI services** without using the public internet.
+
+**Used for**
+
+* Accessing **Object Storage** privately
+* Secure communication with OCI services
+
+4. Dynamic Routing Gateway (DRG)
+
+A **Dynamic Routing Gateway** connects an OCI VCN with external private networks.
+
+**Connects To**
+* On‑premises networks
+* Other cloud networks
+* Multiple VCNs
+
+### Summary Table
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:"Aptos Narrow", sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+<div style='line-height:20px'>
+
+
+Gateway Type | Purpose
+-- | --
+Internet Gateway | Public internet access
+NAT Gateway | Secure outbound internet for private instances
+Service Gateway | Private access to OCI services
+DRG | Connectivity to on‑premises or other networks
+
+
+
+</body>
+
+</html>
+
+### Best Practice
+* Use **Internet Gateway** only for public subnets
+* Prefer **NAT Gateway** for private workloads
+* Use **Service Gateway** to avoid internet exposure
+* Secure inter‑network connectivity using **DRG**, VPN, or FastConnect
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
