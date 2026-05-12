@@ -698,7 +698,7 @@ Web Server     Database Server
 * **Security List / NSG** checks firewall rules
 * Web Server is public; Database is private
 
-2. Public vs Private Subnet
+2. **Public vs Private Subnet**
 
 ```
 OCI VCN
@@ -715,7 +715,7 @@ OCI VCN
 │  No Internet Access         │
 └──────────────────────────────┘
 ```
-**Explanation **
+**Explanation**
 * Public subnet = Internet Gateway route
 * Private subnet = No IGW route
 * Private subnet accessed internally only
@@ -737,7 +737,7 @@ Port 22    Unknown
       ▼
 OCI Instance
 ```
-**Explanation **
+**Explanation**
 * Firewalls control **WHO can talk**
 * Least privilege principle
 * Allow only required ports
@@ -778,7 +778,7 @@ OCI Object Storage
 * Traffic stays on 
 * Used for Object Storage, Autonomous DB
 
-6. DRG (Dynamic Routing Gateway)
+6. **DRG (Dynamic Routing Gateway)**
 
 ```
 On‑Premises Data Center
