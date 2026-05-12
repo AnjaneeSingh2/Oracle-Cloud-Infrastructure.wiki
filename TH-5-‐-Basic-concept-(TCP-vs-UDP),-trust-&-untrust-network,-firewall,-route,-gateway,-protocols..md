@@ -860,7 +860,7 @@ Web Server1  Web Server2
 Database Server
 (Private Subnet)
 ```
-It means
+**It means**
 * Load balancer improves availability
 * Database in private subnet
 * Web tier scales horizontally
