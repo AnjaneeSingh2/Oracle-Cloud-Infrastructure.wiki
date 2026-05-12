@@ -665,6 +665,206 @@ RDP | 3389 | Remote desktop connection
 * Disable unused or insecure protocols
 * Monitor protocol usage for suspicious activity
 
+## OCI Basic Networking Layout
+
+1. **Complete OCI Network Flow**
+
+```
+User Request
+      │
+      ▼
+Internet
+      │
+      ▼
+Internet Gateway
+      │
+      ▼
+Route Table
+      │
+      ▼
+Security List / NSG
+      │
+┌─────┴────────┐
+│              │
+▼              ▼
+Public Subnet  Private Subnet
+│              │
+▼              ▼
+Web Server     Database Server
+```
+**Explanation**
+* User traffic enters OCI via **Internet Gateway**
+* **Route Table** decides traffic direction
+* **Security List / NSG** checks firewall rules
+* Web Server is public; Database is private
+
+2. Public vs Private Subnet
+
+```
+OCI VCN
+┌──────────────────────────────┐
+│ Public Subnet               │
+│  Web Server                 │
+│  Public IP Available        │
+│        │                    │
+│  Internet Access            │
+│-----------------------------│
+│ Private Subnet              │
+│  Database Server            │
+│  No Public IP               │
+│  No Internet Access         │
+└──────────────────────────────┘
+```
+**Explanation **
+* Public subnet = Internet Gateway route
+* Private subnet = No IGW route
+* Private subnet accessed internally only
+
+3. **Firewall Traffic Control**
+
+```
+Incoming Traffic
+      │
+      ▼
+  Firewall (NSG / Security List)
+      │
+ ┌────┴────┐
+ ▼         ▼
+Allow      Block
+Port 22    Unknown
+(SSH)      Traffic
+      │
+      ▼
+OCI Instance
+```
+**Explanation **
+* Firewalls control **WHO can talk**
+* Least privilege principle
+* Allow only required ports
+
+4. **Internet Gateway vs NAT Gateway**
+
+```
+Internet
+   │
+┌──┴─────────────┐
+│                │
+▼                ▼
+Internet GW     NAT GW
+│                │
+Public Subnet   Private Subnet
+│                │
+Public Server   Private Server
+(Inbound+Out)   (Outbound only)
+```
+**Very Important**
+* IGW → IN + OUT
+* NAT → OUT only
+* NAT = security for private instances
+
+5. **Service Gateway Architecture**
+
+```
+Private Subnet
+      │
+      ▼
+Service Gateway
+      │
+      ▼
+OCI Object Storage
+```
+**Example**
+* No Internet Gateway required
+* Traffic stays on 
+* Used for Object Storage, Autonomous DB
+
+6. DRG (Dynamic Routing Gateway)
+
+```
+On‑Premises Data Center
+          │
+          ▼
+         DRG
+          │
+          ▼
+        OCI VCN
+      ┌────┴────┐
+      ▼         ▼
+ App Server   Database Server
+```
+
+**Keywords**
+* Hybrid cloud
+* VPN / Fast Connect
+* Private IP communication
+
+7. **TCP Handshake Diagram**
+
+```
+Client               Server
+  │ ---- SYN ------> │
+  │ <--- SYN‑ACK --- │
+  │ ---- ACK ------> │
+
+Connection Established
+```
+
+**Key Points**
+* Reliable
+* Ordered
+* Used by HTTPS, SSH
+
+8. **UDP Communication Diagram**
+
+```
+Client               Server
+  │ ---- Data -----> │
+```
+
+**Explanation**
+* No handshake
+* No acknowledgement
+* Fast (DNS, streaming)
+
+9. **OCI Security Layer Flow**
+
+```
+Internet
+   │
+Internet Gateway
+   │
+Route Table
+   │
+Security List / NSG
+   │
+OCI Instance
+   │
+Application
+```
+**Explanation**
+* Route Table = where traffic goes
+* NSG/Security List = whether traffic is allowed
+
+10. **Simple OCI Architecture (High Availability)**
+
+```
+Internet
+   │
+Load Balancer
+   │
+┌───┴────────┐
+▼            ▼
+Web Server1  Web Server2
+     │
+     ▼
+Database Server
+(Private Subnet)
+```
+It means
+* Load balancer improves availability
+* Database in private subnet
+* Web tier scales horizontally
+
 
 
 
