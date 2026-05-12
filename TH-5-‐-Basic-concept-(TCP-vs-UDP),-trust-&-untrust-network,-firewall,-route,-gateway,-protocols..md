@@ -226,8 +226,241 @@ Overhead | High | Low
 > * TCP is a connection-oriented protocol that ensures reliable communication between devices.
 > * UDP is a connectionless protocol that sends data without verifying delivery.
 
+## Firewall
+
+A **firewall** is a security system that monitors and controls **incoming and outgoing network traffic** based on predefined **security rules**. It acts as a barrier between **trusted** and **untrusted networks**, helping protect servers and applications from unauthorized access and cyber threats.
+
+### Purpose of a Firewall
+
+* **Protect servers from attacks** such as hacking attempts and malware
+* **Allow only required ports and protocols**
+* **Block unwanted or suspicious traffic**
+* **Improve overall system and network security**
+* **Enforce security policies** at the network or host level
+
+### How a Firewall Works
+
+* Inspects traffic based on:
+  * Source and destination IP address
+  * Port number
+  * Protocol (TCP/UDP)
+* Allows or denies traffic according to defined rules
+* Can be **stateful** (tracks active connections) or **stateless** (checks packets individually)
+
+### Common Allowed Ports
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:"Aptos Narrow", sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+<div style='line-height:20px'>
 
 
+Port | Protocol | Purpose
+-- | -- | --
+22 | SSH | Remote server access
+80 | HTTP | Website traffic
+443 | HTTPS | Secure website traffic
+
+
+
+</body>
+
+</html>
+
+### Route
+
+A **route** defines **where network traffic should go** based on its destination.
+
+In cloud and enterprise networks, routes are managed using a **Route Table**, which contains rules that direct traffic to the appropriate gateway or network device.
+
+### Route Table Components
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:"Aptos Narrow", sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+<div style='line-height:20px'>
+
+
+Component | Description
+-- | --
+Destination CIDR | The target network range for the traffic
+Target | The gateway or endpoint used to forward traffic
+
+
+
+</body>
+
+</html>
+
+Example-
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:"Aptos Narrow", sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+<div style='line-height:20px'>
+
+
+Destination CIDR | Target
+-- | --
+0.0.0.0/0 | Internet Gateway
+
+
+
+</body>
+
+</html>
+
+* 0.0.0.0/0 represents **all IPv4 addresses**
+* Any traffic that does not match a more specific route is treated as **internet traffic**
+* The **Internet Gateway** is used to send this traffic outside the network
+
+## Gateway
 
 
 
