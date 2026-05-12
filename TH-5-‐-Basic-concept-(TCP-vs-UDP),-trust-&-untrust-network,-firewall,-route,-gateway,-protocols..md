@@ -579,7 +579,132 @@ DRG | Connectivity to on‑premises or other networks
 * Use **Internet Gateway** only for public subnets
 * Prefer **NAT Gateway** for private workloads
 * Use **Service Gateway** to avoid internet exposure
-* Secure inter‑network connectivity using **DRG**, VPN, or FastConnect
+* Secure inter‑network connectivity using **DRG**, VPN, or Fast Connect
+
+## Protocols
+
+A **protocol** is a defined set of **rules and standards** that governs how devices communicate with each other over a network. Protocols ensure that data is sent, received, and understood correctly between systems.
+
+### Common Networking Protocols
+
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\,";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:"Aptos Narrow", sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+-->
+</head>
+
+<body link="#467886" vlink="#96607D">
+
+<div style='line-height:20px'>
+
+
+Protocol | Port | Purpose
+-- | -- | --
+HTTP | 80 | Web traffic
+HTTPS | 443 | Secure web traffic
+SSH | 22 | Remote login to servers
+FTP | 21 | File transfer
+DNS | 53 | Domain name resolution
+SMTP | 25 | Sending emails
+RDP | 3389 | Remote desktop connection
+
+
+
+</body>
+
+</html>
+
+### Best Practices
+
+* Allow only **required protocols and ports** through firewalls
+* Prefer **secure versions** (HTTPS, SSH, SFTP)
+* Disable unused or insecure protocols
+* Monitor protocol usage for suspicious activity
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
