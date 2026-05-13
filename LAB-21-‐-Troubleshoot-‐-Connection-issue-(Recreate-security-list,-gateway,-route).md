@@ -47,5 +47,6 @@ Step 8- What if we delete the rule "TCP traffic for ports: 22 SSH Remote Login P
 
 We'll not be able to login
 
+<img width="803" height="512" alt="image" src="https://github.com/user-attachments/assets/2ff359c1-b60c-4756-8de6-2f82b2cc6183" />
 
 
