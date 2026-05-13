@@ -69,4 +69,36 @@ If we delete the route rule, we'll not be able to connect to internet
 <img width="896" height="256" alt="image" src="https://github.com/user-attachments/assets/9b50741f-07c9-436d-b41b-213ac662fa06" />
 <img width="811" height="518" alt="image" src="https://github.com/user-attachments/assets/67a9cff1-d75f-4f0c-8cf1-451115bc6a6b" />
 
+Step 2- Navigate to Amazon-Network and select the gateway tab
 
+<img width="958" height="384" alt="image" src="https://github.com/user-attachments/assets/a707a3d4-30af-42d9-a414-205372b7fd10" />
+
+lets terminate the internet gateway
+
+<img width="450" height="166" alt="image" src="https://github.com/user-attachments/assets/641b698e-f62d-4d52-b22e-f7411b19330e" />
+
+Now, we cannot login to putty
+
+<img width="803" height="512" alt="image" src="https://github.com/user-attachments/assets/2ff359c1-b60c-4756-8de6-2f82b2cc6183" />
+
+Step 3- Let's create the route table back
+
+<img width="901" height="415" alt="image" src="https://github.com/user-attachments/assets/803de87b-fbee-470b-afd5-c08d4c5ea824" />
+<img width="943" height="466" alt="image" src="https://github.com/user-attachments/assets/407d297a-8ea2-4e53-8d51-41f1802f50ab" />
+
+As there is no gateway, we can't create route table.
+
+Step 4- As we know to land traffic, we need internet gateway, so let's create it
+
+<img width="911" height="266" alt="image" src="https://github.com/user-attachments/assets/b68c9867-d747-4db4-96e1-5228382349fb" />
+<img width="938" height="443" alt="image" src="https://github.com/user-attachments/assets/0630d962-2ac1-4a61-b5df-f5c731b9840b" />
+
+Step 5- As we have internet gateway, let's create route
+
+<img width="761" height="395" alt="image" src="https://github.com/user-attachments/assets/deec4ca4-35e2-4187-a136-84109a6ff23a" />
+<img width="958" height="472" alt="image" src="https://github.com/user-attachments/assets/2c0cdfe0-dae4-4d23-b84b-d3298b248214" />
+<img width="940" height="414" alt="image" src="https://github.com/user-attachments/assets/d76fba76-62b4-4252-b51f-c8c1e4f37f79" />
+
+Step 6- Now let's try to reconnect via putty
+
+<img width="804" height="518" alt="image" src="https://github.com/user-attachments/assets/d23b1b33-6e99-43d3-8058-2aff98c8a114" />
