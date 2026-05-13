@@ -54,3 +54,6 @@ Step 9- To fix the issue lets add back the rule "TCP traffic for ports: 22 SSH R
 <img width="943" height="427" alt="image" src="https://github.com/user-attachments/assets/d42bb4b5-a511-4418-b8de-420ce1ae62b2" />
 
 Now, let's try to login again
+
+<img width="809" height="517" alt="image" src="https://github.com/user-attachments/assets/1893c287-cb3a-4bfe-a344-5033ffe68f50" />
+
