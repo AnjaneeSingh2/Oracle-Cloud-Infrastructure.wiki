@@ -1,4 +1,4 @@
-## To Troubleshoot firewall issue
+## 🔥 Firewall Troubleshooting
 
 Step 1- Navigate to Networking and select the option Virtual Cloud Networks
 
