@@ -67,4 +67,6 @@ Step 1- Inside public subnet-Amazon-Network, we'll see the route table
 If we delete the route rule, we'll not be able to connect to internet
 
 <img width="896" height="256" alt="image" src="https://github.com/user-attachments/assets/9b50741f-07c9-436d-b41b-213ac662fa06" />
+<img width="811" height="518" alt="image" src="https://github.com/user-attachments/assets/67a9cff1-d75f-4f0c-8cf1-451115bc6a6b" />
+
 
