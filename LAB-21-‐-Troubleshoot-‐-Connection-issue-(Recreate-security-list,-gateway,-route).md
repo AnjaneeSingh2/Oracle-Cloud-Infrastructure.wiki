@@ -57,3 +57,14 @@ Now, let's try to login again
 
 <img width="809" height="517" alt="image" src="https://github.com/user-attachments/assets/1893c287-cb3a-4bfe-a344-5033ffe68f50" />
 
+## 🔧 Troubleshooting Routes and Gateways
+
+Step 1- Inside public subnet-Amazon-Network, we'll see the route table
+
+<img width="677" height="427" alt="image" src="https://github.com/user-attachments/assets/2b1e2694-89bb-4119-9adc-f2ef8bcc50e5" />
+<img width="917" height="427" alt="image" src="https://github.com/user-attachments/assets/74728c0d-2e62-4eb5-9e10-bd3371a391cd" />
+
+If we delete the route rule, we'll not be able to connect to internet
+
+<img width="896" height="256" alt="image" src="https://github.com/user-attachments/assets/9b50741f-07c9-436d-b41b-213ac662fa06" />
+
