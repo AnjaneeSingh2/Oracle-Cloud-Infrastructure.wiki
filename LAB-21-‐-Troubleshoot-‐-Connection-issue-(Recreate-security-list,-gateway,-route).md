@@ -49,4 +49,8 @@ We'll not be able to login
 
 <img width="803" height="512" alt="image" src="https://github.com/user-attachments/assets/2ff359c1-b60c-4756-8de6-2f82b2cc6183" />
 
+Step 9- To fix the issue lets add back the rule "TCP traffic for ports: 22 SSH Remote Login Protocol"
 
+<img width="943" height="427" alt="image" src="https://github.com/user-attachments/assets/d42bb4b5-a511-4418-b8de-420ce1ae62b2" />
+
+Now, let's try to login again
