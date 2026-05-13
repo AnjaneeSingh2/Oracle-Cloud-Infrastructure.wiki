@@ -28,5 +28,5 @@ Includes a small amount of storage to save files between sessions.
 * Run CLI commands directly from the cloud
 * Easy for troubleshooting and automation
 
-
+## 🧑‍💻 How to work on OCI Cloud Shell
   
