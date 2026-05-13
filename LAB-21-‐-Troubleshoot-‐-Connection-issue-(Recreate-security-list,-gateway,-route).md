@@ -1,7 +1,3 @@
-As we can see we are able to connect via oracle recommended network.
-
-<img width="804" height="518" alt="image" src="https://github.com/user-attachments/assets/d23b1b33-6e99-43d3-8058-2aff98c8a114" />
-
 ## To Troubleshoot firewall issue
 
 Step 1- Navigate to Networking and select the option Virtual Cloud Networks
@@ -41,10 +37,15 @@ Step 6- To form a connectivity via putty this rule is mandatory
 
 <img width="900" height="291" alt="image" src="https://github.com/user-attachments/assets/db0db29f-8678-498e-8c7c-4fad0b18212e" />
 
+Step 7- As we can see "TCP traffic for ports: 22 SSH Remote Login Protocol" rule is there hence we can login.
 
+<img width="804" height="518" alt="image" src="https://github.com/user-attachments/assets/d23b1b33-6e99-43d3-8058-2aff98c8a114" />
 
+Step 8- What if we delete the rule "TCP traffic for ports: 22 SSH Remote Login Protocol" ?
 
+<img width="909" height="337" alt="image" src="https://github.com/user-attachments/assets/56c60313-8ce9-4946-87d3-93492838b67e" />
 
+We'll not be able to login
 
 
 
