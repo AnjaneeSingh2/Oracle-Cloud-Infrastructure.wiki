@@ -50,6 +50,7 @@ In above screenshot we can see, multiple networks, let's try to understand what 
 * Public Network - It connects our cloud shell to internet
 * OCI Service Network - OCI Service Network is Oracle’s internal network infrastructure used to host and deliver public cloud services, including Cloud Shell
 * Private network definition list - This option allows us to use predefined private network configurations. OCI administrators can create reusable private network definitions.
+* Ephemeral Private Network Setup - It is a temporary private network created for short-term communication and automatically removed after use.
 
 Step 2- Now, select Create private network definition option and select the compartment (where you have created the VCN), enter a name for the private network definition, select ‘Use as active network,’ and then click on ‘Create.’”
 
