@@ -39,7 +39,7 @@ By default, we can see that we are connected to a public network where we can ru
 <img width="943" height="261" alt="image" src="https://github.com/user-attachments/assets/6e90560b-78b0-40b2-a127-fcbe56a636cc" />
 <img width="641" height="104" alt="image" src="https://github.com/user-attachments/assets/73d22803-eb27-4f84-a2ef-9fbae19f0af5" />
 
-### To connect cloud shell via private network
+### 🔐 To connect cloud shell via private network
 
 Step 1- To connect via private network, switch the network from public to "Private network definition list"
 
@@ -63,7 +63,7 @@ Step 3- After creating if we want to use this private network we need to click o
 
 <img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/c4a1379c-8286-4e4e-b547-0d978a5b204c" />
 
-## How to download files from cloud shell?
+## 📥 How to download files from cloud shell?
 
 We can only download the files from home directory
 
