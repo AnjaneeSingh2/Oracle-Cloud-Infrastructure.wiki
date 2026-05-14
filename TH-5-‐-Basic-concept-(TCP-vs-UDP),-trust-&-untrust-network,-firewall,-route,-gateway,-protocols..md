@@ -4,11 +4,11 @@
 
 A **Trusted Network** and an **Untrusted Network** represent different security zones based on the level of control, verification, and risk associated with the traffic and devices within them. Understanding this distinction is fundamental to network and cloud security.
 
-### Trusted Network
+### 🟢🔐 Trusted Network
 
 A **Trusted Network** is an internal or secured network where users, devices, and traffic are known and controlled.
 
-Characteristics
+✅ Characteristics
 * Managed and monitored by the organization
 * Strong access controls (authentication, authorization)
 * Lower risk of malicious activity
@@ -20,11 +20,11 @@ Examples
 * Data center LANs
 * Employee VPN networks
 
-### Untrusted Network
+### 🔴⚠️ Untrusted Network
 
 An **Untrusted Network** is any network that is external, public, or not controlled by the organization.
 
-Characteristics
+✅ Characteristics
 * Open or public access
 * Higher risk of cyber threats
 * No assumption of user or device identity
@@ -36,7 +36,7 @@ Examples
 * External partner networks
 * Public cloud endpoints
 
-### Key Differences
+### 🔑 Key Differences
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -116,7 +116,7 @@ Example | Internal VCN subnet | Internet
   * Firewalls 
   * Gateways 
 
-## TCP vs UDP
+## 🔄 TCP vs UDP
 
 **TCP (Transmission Control Protocol)** and **UDP (User Datagram Protocol)** are the two main transport‑layer protocols used for data communication over IP networks. They differ mainly in reliability, speed, and use cases.
 
@@ -148,7 +148,7 @@ Example | Internal VCN subnet | Internet
 * DNS queries
 * VoIP (voice/video calls)
 
-### Key Differences
+### 🔑 Key Differences
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -226,11 +226,11 @@ Overhead | High | Low
 > * TCP is a connection-oriented protocol that ensures reliable communication between devices.
 > * UDP is a connectionless protocol that sends data without verifying delivery.
 
-## Firewall
+## 🔥 Firewall
 
 A **firewall** is a security system that monitors and controls **incoming and outgoing network traffic** based on predefined **security rules**. It acts as a barrier between **trusted** and **untrusted networks**, helping protect servers and applications from unauthorized access and cyber threats.
 
-### Purpose of a Firewall
+### 🔍 Purpose of a Firewall
 
 * **Protect servers from attacks** such as hacking attempts and malware
 * **Allow only required ports and protocols**
@@ -238,7 +238,7 @@ A **firewall** is a security system that monitors and controls **incoming and ou
 * **Improve overall system and network security**
 * **Enforce security policies** at the network or host level
 
-### How a Firewall Works
+### How a Firewall Works ⁉️
 
 * Inspects traffic based on:
   * Source and destination IP address
@@ -247,7 +247,7 @@ A **firewall** is a security system that monitors and controls **incoming and ou
 * Allows or denies traffic according to defined rules
 * Can be **stateful** (tracks active connections) or **stateless** (checks packets individually)
 
-### Common Allowed Ports
+### ✅ Common Allowed Ports
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -316,13 +316,13 @@ Port | Protocol | Purpose
 
 </html>
 
-### Route
+### 🛣️ Route
 
 A **route** defines **where network traffic should go** based on its destination.
 
 In cloud and enterprise networks, routes are managed using a **Route Table**, which contains rules that direct traffic to the appropriate gateway or network device.
 
-### Route Table Components
+### 🌐 Route Table Components
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -460,14 +460,14 @@ Destination CIDR | Target
 * Any traffic that does not match a more specific route is treated as **internet traffic**
 * The **Internet Gateway** is used to send this traffic outside the network
 
-## Gateway
+## 🔗 Gateway
 
 A **gateway** is a networking component that connects one network to another network.
 In **Oracle Cloud Infrastructure (OCI)**, gateways enable communication between a **VCN** and external or internal networks such as the internet, OCI services, or on‑premises environments.
 
 OCI provides multiple types of gateways, each designed for a specific connectivity purpose.
 
-### Types of Gateways in OCI
+### 🌐 Types of Gateways in OCI
 
 1. Internet Gateway (IGW)
 
@@ -505,7 +505,7 @@ A **Dynamic Routing Gateway** connects an OCI VCN with external private networks
 * Other cloud networks
 * Multiple VCNs
 
-### Summary Table
+### ➡️ Summary Table
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
@@ -658,7 +658,7 @@ RDP | 3389 | Remote desktop connection
 
 </html>
 
-### Best Practices
+### 📡 Best Practices
 
 * Allow only **required protocols and ports** through firewalls
 * Prefer **secure versions** (HTTPS, SSH, SFTP)
