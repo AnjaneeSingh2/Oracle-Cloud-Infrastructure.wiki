@@ -63,3 +63,8 @@ Asymmetric keys consist of a **public/private key pair**. The public key encrypt
 | Vulnerability to Key Exposure    | High (if key leaked, data compromised) | Low (private key remains secret)    | 
 | Implementation Complexity        | Relatively simple                    | More complex                           | 
 | Example Algorithms               | AES-128, AES-256                     | RSA-2048, RSA-4096                      | 
+
+## Steps to create Vault
+
+Step 1- Click on the Burger Menu in left side, select Identity & Security than go to the Key Management & Secret Management 
+
