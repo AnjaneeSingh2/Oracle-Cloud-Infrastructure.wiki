@@ -14,6 +14,17 @@ Oracle Cloud Infrastructure (OCI) Vault is a service designed to securely manage
 * Compute applications that require secrets can fetch them securely from Vault at runtime.
 * The OCI Instance Principal authentication allows a compute instance to authenticate with Vault without embedding credentials.
 
+### OCI Vault Flow Chart
+
+```
+Application
+     ↓
+OCI Vault
+     ↓
+Secrets / Encryption Keys
+     ↓
+Secure Access via IAM Policies
+```
 ## OCI Vault - Main Components
 
 1. **Vault**
