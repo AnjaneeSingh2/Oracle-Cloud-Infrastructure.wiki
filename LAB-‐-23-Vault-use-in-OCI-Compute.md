@@ -1,68 +1,60 @@
-## Asymmetric Key VS Symmetric Key
+Oracle Cloud Infrastructure (OCI) Vault is a service designed to securely manage cryptographic keys and secrets. When working with OCI Compute, Vault allows you to protect sensitive information and manage encryption keys used for volumes, applications, or data stored or processed on compute instances.
 
-OCI Vault supports both symmetric and asymmetric keys, where symmetric keys encrypt/decrypt data efficiently but require secure key distribution, while asymmetric keys enable secure key exchange and digital signatures without sharing private keys.
+## Key Use Cases of OCI Vault in Compute
 
-### Symmetric Keys
+1. **Storing Secrets:**
+* You can store sensitive data such as database credentials, API keys, or passwords in Vault.
+* OCI Compute instances can retrieve these secrets at runtime using the OCI SDK or CLI, minimizing hardcoding sensitive data.
 
-**Definition and Use** 
+2. **Encrypting Boot and Block Volumes:**
+* OCI Vault can manage Customer-Managed Keys (CMKs) for encrypting volumes.
+* You can create a master encryption key in Vault and associate it with compute block volumes for additional security beyond default encryption.
 
-Symmetric keys use a single key for both encryption and decryption. In OCI Vault, these are often used for **encryption of data at rest, object storage encryption, and service-level encryption.**
+3. **Protecting Application Secrets:**
+* Compute applications that require secrets can fetch them securely from Vault at runtime.
+* The OCI Instance Principal authentication allows a compute instance to authenticate with Vault without embedding credentials.
 
-**Advantages:**
-- **Performance**: Symmetric encryption algorithms like AES are computationally fast, suitable for encrypting large datasets.
-- **Integration**: OCI services often natively support symmetric key encryption, making it convenient for standard data-encryption workflows.
-- **Simple key management**: Only one key needs to be stored securely in Vault, and rotation is possible without altering the encryption mechanism.
+## OCI Vault - Main Components
 
-**Limitations:**
-- **Key distribution risk**: All parties needing access to encrypted data require the same key, which can pose a security risk if the key is improperly shared.
-- **No digital signature capability**: Symmetric keys cannot be used for signing to verify authenticity since the same key is used for encryption and decryption.
+1. **Vault**
+* A logical container used to store and manage **encryption keys and secrets.**
+* Managed within **OCI compartments** and controlled via **IAM policies.**
+* Acts as the central entity to enforce access controls and organize keys and secrets
 
-### Asymmetric Keys
+2. **Master Encryption Key (MEK)**
+* A key used to **encrypt and decrypt data** within the vault.
+* Supports **AES-256 (symmetric)** for general encryption and **RSA / ECDSA (asymmetric)** for digital signing and encryption tasks.
+* Can be **internally generated** or imported from external sources
 
-**Definition and Use** 
-Asymmetric keys consist of a **public/private key pair**. The public key encrypts data or verifies signatures, while the private key decrypts data or creates digital signatures. OCI Vault supports asymmetric keys for **encryption of small secrets, certificate management, and digital signatures.**
+3. **Secrets**
+* Textual sensitive data like **passwords, API keys, OAuth tokens, certificates, or SSH keys.**
+* Stored securely in Vault and encrypted with an MEK.
+* Supports versioning, rotation, and metadata management for lifecycle operations 
 
-**Advantages:**
-- **Secure communication**: Private keys never need to leave Vault, ensuring sensitive material remains protected.
-- **Digital signatures and authentication**: Asymmetric keys allow signature creation and verification, enabling OAuth flows, certificates, and key-based authentication.
-- **Simplified key distribution**: Public keys can be shared without compromising security; only private keys need strong protection.
+4. **Vault Types**
+* **Default Vault (Virtual Vault)**: Uses a multitenant HSM, cost-effective, suitable for general workloads.
+* **Dedicated Vault (Virtual Private Vault)**: Customer-isolated HSM, compliant with high-security or regulatory requirements 
 
-**Limitations:**
-- **Performance**: Asymmetric encryption is slower than symmetric, making it unsuitable for encrypting large datasets directly. Typically, asymmetric keys are used to encrypt symmetric keys, which then encrypt the bulk data.
-- **Complex lifecycle management**: Key rotation, revocation, and management of large key pairs are more involved compared to symmetric keys.
+5. **Key Types**
+* **Symmetric Keys**: One key for both encryption and decryption, ideal for large data encryption.
+* **Asymmetric Keys**: Key pairs (public/private) for digital signing or secure key sharing 
 
-### Practical OCI Vault Considerations
-- For **large-scale data encryption**, symmetric keys are preferred due to speed and efficiency.
-- For **secure exchange of secrets** or **digital signatures**, asymmetric keys are necessary.
-- OCI Vault allows combining both approaches: **using asymmetric keys to encrypt symmetric keys** (envelope encryption), providing both **scalability and secure key distribution.**
-- **Key rotation policies** and **audit logging** in OCI Vault apply to both key types but may have different operational considerations.
+6. **Encryption Framework**
+* Data is encrypted using **Data Encryption Keys (DEKs)**, which are in turn encrypted by the MEK.
+* Simplifies key management, limits exposure if a key is compromised, and prevents full data re-encryption if rotated 
 
-## Best Practice: Hybrid Encryption
+7. **Access Control & IAM Policies**
+* Define who can **create, read, update, or delete keys and secrets**
+* Supports **Role-Based Access Control (RBAC)**, dynamic groups, and resource principal permissions to enhance security 
 
-**Why Hybrid?**  
-- Asymmetric encryption is secure but slow.
-- Symmetric encryption is fast but needs secure key sharing.
+8. **Lifecycle Management**
+* Supports key and secret versioning, rotation, and scheduled deletion.
+* MEK and secrets management include **soft delete** with configurable recovery periods for added safety 
 
-**Approach:**
-1. Generate a symmetric AES key.
-2. Encrypt the AES key with an RSA public key (stored in OCI Vault).
-3. Send the encrypted AES key to the recipient.
-4. Recipient decrypts it with the RSA private key.
-5. Both parties use the AES key for fast encryption/decryption.
 
-### Summary Table
 
-| Feature                        | Symmetric Key (AES)                 | Asymmetric Key (RSA)                   | 
-|--------------------------------|------------------------------------|---------------------------------------|
-| Key Usage                       | Single shared secret key            | Key pair: public and private keys     | 
-| Speed                           | Fast                                | Slower (computationally heavy)        | 
-| Security                        | Secure with strong key management   | Very secure for key distribution      | 
-| Key Size                         | 128, 192, 256 bits                  | 1024, 2048, 4096 bits                 | 
-| Encryption Type                  | Block cipher                        | Public key encryption                  | 
-| Typical Use Cases                | File encryption, database encryption| Digital signatures, secure key exchange| 
-| Vulnerability to Key Exposure    | High (if key leaked, data compromised) | Low (private key remains secret)    | 
-| Implementation Complexity        | Relatively simple                    | More complex                           | 
-| Example Algorithms               | AES-128, AES-256                     | RSA-2048, RSA-4096                      | 
+
+
 
 ## Steps to create Vault
 
