@@ -52,73 +52,14 @@ Asymmetric keys consist of a **public/private key pair**. The public key encrypt
 
 ### Summary Table
 
-<html xmlns:v="urn:schemas-microsoft-com:vml"
-xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:x="urn:schemas-microsoft-com:office:excel"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 15">
-<link id=Main-File rel=Main-File
-href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
-<link rel=File-List
-href="file:///C:/Users/ANJANE~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
-<!--table
-	{mso-displayed-decimal-separator:"\.";
-	mso-displayed-thousand-separator:"\,";}
-@page
-	{margin:.75in .7in .75in .7in;
-	mso-header-margin:.3in;
-	mso-footer-margin:.3in;}
-tr
-	{mso-height-source:auto;}
-col
-	{mso-width-source:auto;}
-br
-	{mso-data-placement:same-cell;}
-td
-	{padding-top:1px;
-	padding-right:1px;
-	padding-left:1px;
-	mso-ignore:padding;
-	color:black;
-	font-size:11.0pt;
-	font-weight:400;
-	font-style:normal;
-	text-decoration:none;
-	font-family:"Aptos Narrow", sans-serif;
-	mso-font-charset:0;
-	mso-number-format:General;
-	text-align:general;
-	vertical-align:bottom;
-	border:none;
-	mso-background-source:auto;
-	mso-pattern:auto;
-	mso-protection:locked visible;
-	white-space:nowrap;
-	mso-rotate:0;}
--->
-</head>
-
-<body link="#467886" vlink="#96607D">
-
-
-Feature | Symmetric Key (AES) | Asymmetric Key (RSA)
--- | -- | --
-Type of Cryptography | Symmetric (same key for encryption and decryption) | Asymmetric (public/private key pair)
-Key Usage | Single secret key shared between sender and receiver | Public key for encryption, private key for decryption
-Algorithm Type | Block cipher (AES works on fixed-size blocks of 128 bits) | Public-key algorithm based on number theory (factorization problem)
-Encryption/Decryption Speed | Fast; suitable for encrypting large amounts of data | Slower; computationally intensive, suitable for key exchange or small data
-Key Management | Key must be securely shared and kept secret between parties | Public key can be shared openly, private key is kept secret
-Security Basis | Relies on the secrecy and complexity of the key and algorithm | Relies on mathematical difficulty (e.g., factoring large integers)
-Common Uses | Bulk data encryption, disk encryption, VPNs, secure channels | Digital signatures, secure key exchange, email encryption (e.g., PGP), SSL/TLS session key exchange
-Scalability | Less scalable for large networks due to the need for a unique key per pair | More scalable in large networks, no need to share secret keys with each participant
-Examples | AES-128, AES-192, AES-256 | RSA-1024, RSA-2048, RSA-4096
-
-
-
-</body>
-
-</html>
+| Feature                        | Symmetric Key (AES)                 | Asymmetric Key (RSA)                   | 
+|--------------------------------|------------------------------------|---------------------------------------|
+| Key Usage                       | Single shared secret key            | Key pair: public and private keys     | 
+| Speed                           | Fast                                | Slower (computationally heavy)        | 
+| Security                        | Secure with strong key management   | Very secure for key distribution      | 
+| Key Size                         | 128, 192, 256 bits                  | 1024, 2048, 4096 bits                 | 
+| Encryption Type                  | Block cipher                        | Public key encryption                  | 
+| Typical Use Cases                | File encryption, database encryption| Digital signatures, secure key exchange| 
+| Vulnerability to Key Exposure    | High (if key leaked, data compromised) | Low (private key remains secret)    | 
+| Implementation Complexity        | Relatively simple                    | More complex                           | 
+| Example Algorithms               | AES-128, AES-256                     | RSA-2048, RSA-4096                      | 
