@@ -112,9 +112,130 @@ When evaluating OCI Vault for encryption and credential governance, it is essent
 *   **Strict Rotation Coordination:** While Vault manages secret versioning seamlessly, the upstream applications must be explicitly architected to handle rotation. If an application caches a database password indefinitely without a retry/refresh mechanism, updating the secret in Vault will break the application.
 *   **Soft-Delete Latency:** To prevent accidental catastrophic data loss, deleting a vault or key forces a mandatory minimum retention wait period (typically 7 to 30 days). This can stall rapid development/teardown pipelines if infrastructure-as-code scripts recreation commands too quickly.
 
+## Oracle-Managed Keys (OMK) vs. Customer-Managed Keys (CMK)
 
+By default, all data at rest within Oracle Cloud Infrastructure (OCI) is encrypted. However, organizations can choose who owns and manages the lifecycle of the underlying cryptographic keys.
+
+### Conceptual Overview
+
+*   **Oracle-Managed Keys (OMK):** This is the "set-it-and-forget-it" model. Oracle automatically provisions, rotates, and secures the encryption keys used to protect your block volumes, object storage, and databases. The keys are completely transparent to the user.
+*   **Customer-Managed Keys (CMK):** This is the "bring/control-your-own-security" model. You create your own Master Encryption Keys (MEKs) inside an OCI Vault. You maintain absolute control over key rotation, access policies, enablement, and destruction.
+
+### Architectural Decision Guide
+
+> [!TIP]
+> **When to use Oracle-Managed Keys (OMK):**
+> *   For Development, Testing, or Sandbox environments where strict compliance audits are not required.
+> *   When your organization does not have a dedicated security/cryptography team to manage key lifecycles.
+> *   When minimizing infrastructure operational costs is a primary goal.
+
+> [!WARNING]
+> **When to use Customer-Managed Keys (CMK):**
+> *   **Regulatory Compliance:** Your industry demands strict separation of duties, where the cloud provider cannot have access to the keys protecting your data.
+> *   **Data Sovereignty:** You need to implement **BYOK** (Bring Your Own Key) to import keys generated from an on-premises HSM.
+> *   **Kill-Switch Requirement:** You require the ability to instantly lock down or "shred" access to a database or storage volume by disabling its master key during a security incident.
 
 ## Steps to create Vault
 
-Step 1- Click on the Burger Menu in left side, select Identity & Security than go to the Key Management & Secret Management 
+Step 1- Click on the Burger Menu in left side, select Identity & Security than go to the Key Management and select the option vault.
 
+<img width="956" height="451" alt="image" src="https://github.com/user-attachments/assets/2f0c884a-a57d-4eb1-bb37-f6cbd26e63c5" />
+
+Step 2- Select the option create vault and provide requested information
+
+<img width="959" height="454" alt="image" src="https://github.com/user-attachments/assets/dd1e6cf8-6ec2-4858-bf30-433d96b471fb" />
+<img width="959" height="433" alt="image" src="https://github.com/user-attachments/assets/df639713-68b1-46dd-af05-931d5dfdb46c" />
+<img width="890" height="147" alt="image" src="https://github.com/user-attachments/assets/45cac98e-d91f-4375-a6c5-2fda3a36adc2" />
+
+Step 3- Click Master Encryption Keys, then select Create Key. Enter a name, choose the protection type, and click Create.
+  
+<img width="908" height="392" alt="image" src="https://github.com/user-attachments/assets/8dc9cae8-7e6b-4065-b78f-5444546cdcb5" />
+<img width="959" height="477" alt="image" src="https://github.com/user-attachments/assets/ca078807-c9e7-4789-86cf-6561499f1448" />
+<img width="914" height="356" alt="image" src="https://github.com/user-attachments/assets/5147bace-4749-4b9a-8615-a5411528d548" />
+
+
+## Key Protection Modes: HSM vs Software
+
+****HSM (Hardware Security Module) Protected Keys****
+HSM-protected keys are generated and processed entirely within dedicated, physical hardware security appliances. 
+
+*   **Physical Isolation:** The key material is stored inside a physical tampering-evident hardware device. The keys can never be exported or viewed in plaintext, even by Oracle administrators.
+*   **Cryptographic Operations:** All encryption, decryption, and signing operations take place directly *inside* the hardware boundary.
+*   **Compliance:** Meets **FIPS 140-2 Level 3** security standards, which requires physical tampering resistance and identity-based authentication.
+
+****Software Protected Keys****
+Software-protected keys are generated and processed using a server-side cryptographic software library.
+
+*   **Logical Isolation:** The key material is stored securely on disk and processed in the memory of the host server running the vault service.
+*   **Cryptographic Operations:** Operations are executed via software algorithms running on multi-tenant cloud infrastructure.
+*   **Compliance:** Meets basic security standards but lacks the dedicated physical hardware boundaries required by stringent regulatory frameworks.
+
+### Comparison Matrix
+
+| Feature | HSM-Protected Keys | Software-Protected Keys |
+| :--- | :--- | :--- |
+| **Storage Medium** | Physical HSM Hardware | Cloud Compute Server/Disk (Software) |
+| **FIPS Certification** | **FIPS 140-2 Level 3** | Underpins FIPS-approved software algorithms, but lacks hardware cert |
+| **Key Extraction** | Non-exportable (Physically constrained) | Exportable (Encrypted/Wrapped via API) |
+| **Performance** | Bound to HSM hardware processing limits | Scales dynamically with cloud compute capacity |
+| **Cost** | **Paid.** Billed per active key version per month (or flat-rate for Private Vaults) | **Free.** Generally available at no extra cost within standard limits |
+| **Primary Use Case** | Production databases, high-compliance environments, financial transactions | Dev/Test environments, low-risk configurations, non-sensitive applications |
+
+## OCI Key Shape Algorithms
+
+When configuring a Master Encryption Key (MEK) in OCI Vault, defining the **Key Shape** is mandatory. The Key Shape determines the cryptographic algorithm and the specific length or elliptic curve parameters assigned to that key. 
+
+OCI Vault supports three primary algorithms, each engineered for distinct cryptographic operations:
+
+### 1. AES (Advanced Encryption Standard)
+*   **Cryptographic Type:** Symmetric Key
+*   **Supported Operations:** **Encrypt and Decrypt**
+*   **Functional Mechanics:** Uses the exact same secret key to both lock (encrypt) and unlock (decrypt) information. It is the industry standard for high-velocity, bulk data protection across cloud tenancies.
+
+*   **Supported Lengths:** 
+    *   `128 bits`
+    *   `192 bits`
+    *   `256 bits` *(Recommended baseline for enterprise compliance)*
+*   **Primary Infrastructure Use Cases:**
+    *   **OCI Block Volumes & Boot Volumes:** Transparent, line-rate encryption of raw host volumes.
+    *   **Object Storage:** Securing buckets, objects, and archive volumes at rest.
+    *   **Oracle Database TDE:** Serving as the master encryption key for Transparent Data Encryption across Base Database Services, Exadata Cloud Services, and Autonomous Databases.
+
+### 2. RSA (Rivest-Shamir-Adleman)
+*   **Cryptographic Type:** Asymmetric Key Pair
+*   **Supported Operations:** **Encrypt, Decrypt, Sign, and Verify**
+*   **Functional Mechanics:** Utilizes a mathematically linked public and private key pair. Data encrypted with the public key can only be decrypted by the private key. Conversely, data signed by the private key can be publicly verified to guarantee identity and non-repudiation.
+
+*   **Supported Lengths:**
+    *   `2048 bits`
+    *   `3072 bits`
+    *   `4096 bits` *(Strongest cryptographic overhead)*
+*   **Primary Infrastructure Use Cases:**
+    *   **Data-in-Transit Encryption:** Encrypting targeted structural payloads or wrapping smaller data encryption keys (DEKs) for safe transmission.
+    *   **Digital Code Signing:** Signing custom compute or container artifacts during deployment pipelines.
+    *   **Secure API/Payload Verification:** Verifying system identity between external enterprise architectures and OCI infrastructure.
+
+### 3. ECDSA (Elliptic Curve Digital Signature Algorithm)
+*   **Cryptographic Type:** Asymmetric Key Pair
+*   **Supported Operations:** **Sign and Verify only**
+*   **Functional Mechanics:** This algorithm is strictly engineered for digital signatures and identity validation—it cannot be used for data encryption or decryption. By using elliptic curve mathematics, it achieves the same security strength as RSA but with much smaller key sizes, resulting in significantly faster processing speeds.
+
+*   **Supported Elliptic Curve IDs (NIST Curves):**
+    *   `NIST_P256` *(Equivalent to RSA 3072-bit strength)*
+    *   `NIST_P384`
+    *   `NIST_P521` *(Equivalent to RSA 15360-bit strength)*
+*   **Primary Infrastructure Use Cases:**
+    *   **Message and Payload Signing:** Generating ultra-fast digital signatures for rapid transaction processing streams.
+    *   **Artifact Integrity Attestation:** Verifying individual container layers or pipeline builds within OCI Kubernetes Engine (OKE) or Oracle Cloud Infrastructure Registry (OCIR) without sacrificing runtime efficiency.
+
+### Architectural Selection Matrix
+
+| Algorithm | Key Type | Supported Cryptographic Functions | Best Used For |
+| :--- | :--- | :--- | :--- |
+| **AES** | Symmetric | **Encrypt / Decrypt** | Automated storage and database encryption at rest. |
+| **RSA** | Asymmetric | **Encrypt / Decrypt / Sign / Verify** | Asymmetric encryption, data-in-transit wrapping, and legacy signing. |
+| **ECDSA** | Asymmetric | **Sign / Verify** | High-performance digital signing and message integrity verification where computational overhead must be minimized. |
+
+> [!CAUTION]
+> **Algorithm Immutability:** 
+> A key's **Algorithm and Length** cannot be changed after creation. For example, you cannot upgrade an active `AES-128` key to `AES-256` in-place, nor can you alter an `ECDSA` key to support decryption. Upgrading cryptographic standards requires generating a new key version chain or a brand-new key and updating your downstream resource bindings.
