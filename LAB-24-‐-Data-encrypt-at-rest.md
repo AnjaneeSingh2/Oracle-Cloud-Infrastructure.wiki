@@ -1,49 +1,47 @@
-## Data Encryption at Rest in OCI
+## Data Encryption: At Rest vs. In Transit
 
-Oracle Cloud Infrastructure (OCI) enforces a zero-trust data posture. By default, **all customer data stored within OCI is encrypted at rest** using strong cryptographic standards. This security baseline is mandatory and cannot be disabled by users or administrators.
+To secure an infrastructure ecosystem comprehensively, data must be protected across all states. While both encryption types convert readable plaintext into unreadable ciphertext using cryptographic keys, they protect against entirely different threat vectors.
 
-### 1. Architectural Foundation & Encryption Standards
+### 1. Encryption at Rest (Data at Rest)
 
-OCI utilizes industry-standard cryptographic algorithms to protect data sitting on physical disk arrays, solid-state drives, or archival tape systems within its data centers.
+Encryption at Rest secures **inactive data** that is physically stored on a persistent storage medium. It ensures that if the physical hardware, disk, or underlying storage layer is compromised, the data remains unreadable without the proper decryption keys.
 
-*   **Algorithm Standard:** Data is encrypted using **AES-256** (Advanced Encryption Standard with a 256-bit key length), which is the global standard for securing top-secret data.
-*   **Cryptographic Boundaries:** Encryption is performed using security modules certified up to **FIPS 140-2 Level 3**, ensuring physical and logical protection against key tampering.
-*   **Performance Impact:** Cryptographic operations are executed at the hardware/block layer of the storage infrastructure. This isolates the operation, ensuring **zero line-rate performance degradation** for applications or databases.
+*   **Target Scope:** Databases, block volumes, object storage buckets, physical backups, and local file systems.
+*   **Primary Risks Mitigated:** Physical theft of data center hardware, unauthorized infrastructure layer access, misconfigured cloud storage permissions, and malicious insider threats.
+*   **Common Mechanisms:** 
+    *   **AES-256:** The industry-standard symmetric encryption algorithm used for block and object storage.
+    *   **TDE (Transparent Data Encryption):** Used inside database engines to encrypt tablespaces, datafiles, and backups automatically.
+    *   **Envelope Encryption:** Utilizing a local Data Encryption Key (DEK) to encrypt actual assets, while wrapping that DEK inside a master Key Encryption Key (KEK) managed via a centralized Key Management Service (KMS) or Vault.
 
-### 2. Envelope Encryption Mechanics
+### 2. Encryption in Transit (Data in Motion)
 
-To maximize security and scale efficiently, OCI handles data-at-rest encryption using a two-tiered architectural concept known as **Envelope Encryption**.
-```
-┌─────────────────────────────────────────────────────────────┐
-│                       OCI VAULT (HSM)                       │
-│  [ Master Encryption Key (MEK) ]  <── User Controls This    │
-└──────────────────────────────┬──────────────────────────────┘
-│ (Wraps / Encrypts)
-▼
-┌─────────────────────────────────────────────────────────────┐
-│                      STORAGE INFRASTRUCTURE                 │
-│  [ Data Encryption Key (DEK) ]   <── System Uses For Data   │
-└──────────────────────────────┬──────────────────────────────┘
-│ (Encrypts)
-▼
-[ Actual Customer Data Blocks ]
-```
-1.  **Data Encryption Key (DEK):** The storage service generates a unique, low-level symmetric key (the DEK) to encrypt the actual chunks of data writing to disk.
-2.  **Master Encryption Key (MEK):** The DEK is never stored in plaintext on disk. Instead, it is encrypted (wrapped) using a higher-level Master Encryption Key (MEK) stored securely inside **OCI Vault**.
-3.  **The Decryption Path:** When a service reads data, it sends the encrypted DEK to OCI Vault. The Vault decrypts the DEK using the MEK, sends the plaintext DEK back to the storage service memory layer, and the data block is decrypted for reading.
+Encryption in Transit safeguards data while it is **actively moving** across a network—whether traveling over the public internet or passing internally between isolated cloud services and private subnets.
 
-### 3. Storage Service Implementation Matrix
+*   **Target Scope:** Network packets, API calls, web traffic (HTTPS), database connection sessions, and active file mounts (SMB/NFS).
+*   **Primary Risks Mitigated:** Man-in-the-middle (MITM) attacks, network packet sniffing, eavesdropping, and active session hijacking.
+*   **Common Mechanisms:**
+    *   **TLS 1.2 / TLS 1.3:** The primary cryptographic protocols used to secure web endpoints and modern application network paths.
+    *   **IPsec / VPNs:** Encrypted network tunnels utilized for secure site-to-site or client-to-gateway data pathways.
 
-While encryption is mandatory across the board, how it is deployed varies slightly based on the OCI resource type:
+## Technical Comparison Matrix
 
-| OCI Service | Default State | Key Options Supported | Operational Behavior |
-| :--- | :--- | :--- | :--- |
-| **Block Volumes & Boot Volumes** | **Always Encrypted** | Oracle-Managed (OMK)<br>Customer-Managed (CMK) | Encrypts unique volume blocks at rest. Key rotation updates metadata; historical blocks use historical key versions dynamically. |
-| **Object Storage** | **Always Encrypted** | Oracle-Managed (OMK)<br>Customer-Managed (CMK) | Encrypts each object independently upon upload. Buckets can be assigned a CMK to strictly isolate different business units. |
-| **File Storage Service (FSS)** | **Always Encrypted** | Oracle-Managed (OMK)<br>Customer-Managed (CMK) | Encrypts file system data and file metadata (such as file names, directory structures, and symlinks) at the file-system layer. |
-| **Oracle Databases (Base DB, ExaCS)** | **Always Encrypted** | Oracle-Managed (OMK)<br>Customer-Managed (CMK) | Leverages **Transparent Data Encryption (TDE)**. The MEK secures the container database's software wallet, which governs the active Tablespace Keys. |
+| Evaluation Vector | 💾 Encryption at Rest | ⚡ Encryption in Transit |
+| :--- | :--- | :--- |
+| **Data State** | **Static / Inactive** <br>💡 *Stored on persistent media* | **Dynamic / Active** <br>💡 *Moving across a network wire* |
+| **Primary Goal** | Prevent unauthorized data exfiltration, physical drive theft, and cloud storage exposure. | Prevent interception, data tampering, packet sniffing, and Man-in-the-Middle (MITM) exploits. |
+| **Core Protocols** | `AES-256`, `TDE` (Transparent Data Encryption), `FDE` (Full-Disk Encryption) | `TLS 1.2 / 1.3`, `IPsec`, `SSH`, `HTTPS` |
+| **Key Components** | Centralized KMS, HSMs (Hardware Security Modules), Storage Volume Encryption Keys. | Public/Private Key Pairs, SSL/TLS Handshakes, CA-signed Digital Certificates. |
+| **Infrastructure Example** | Encrypting a database `.dbf` file on a block volume or locking down an Object Storage bucket. | Enforcing TLS encryption on an API endpoint or forcing SQL*Net encrypted database connections. |
 
-### 4. Operational Choice: OMK vs. CMK
+> [!IMPORTANT]
+> **The Security Gap**
+> Implementing only one layer leaves a massive vulnerability in your environment. For example, encrypting a database *at rest* keeps it safe on disk, but if your connection string doesn't force encryption *in transit*, queries sent over the network can still be intercepted in plaintext. True end-to-end data security requires both layers to be active concurrently.
+
+### Visual Representation 
+
+<img width="749" height="379" alt="image" src="https://github.com/user-attachments/assets/9a75598d-4914-42bf-a43f-0a7a59fb0221" />
+
+## Operational Choice: OMK vs. CMK
 
 When setting up your OCI infrastructure components, you must choose who controls the Master Encryption Keys:
 
@@ -56,8 +54,6 @@ When setting up your OCI infrastructure components, you must choose who controls
 *   **The Compliance Path:** Requires provisioning keys inside an **OCI Vault**.
 *   **Management:** Your security team maintains explicit ownership over key lifetimes, rotation parameters, and absolute access control policies via OCI IAM.
 *   **The Kill-Switch:** Provides the ability to instantly lock down data access during an incident by disabling the master key resource.
-
-### 5. Security & Governance Compliance
 
 > [!IMPORTANT]
 > **Audit Trail Invariance:**
@@ -98,42 +94,3 @@ If an application suffers from an exploit (such as a local file inclusion or dir
 > [!IMPORTANT]
 > **Proving Data Integrity:**
 > When encryption at rest is paired with **Customer-Managed Keys (CMK)**, every single administrative or storage system request to read a data block forces an API call to the OCI Vault. These calls generate an immutable trail in **OCI Audit**. Security Operations Centers (SOC) can use these logs to prove mathematically to auditors that data was never accessed or tampered with improperly.
-
-## Data Encryption: At Rest vs. In Transit
-
-To secure an infrastructure ecosystem comprehensively, data must be protected across all states. While both encryption types convert readable plaintext into unreadable ciphertext using cryptographic keys, they protect against entirely different threat vectors.
-
-### 1. Encryption at Rest (Data at Rest)
-
-Encryption at Rest secures **inactive data** that is physically stored on a persistent storage medium. It ensures that if the physical hardware, disk, or underlying storage layer is compromised, the data remains unreadable without the proper decryption keys.
-
-*   **Target Scope:** Databases, block volumes, object storage buckets, physical backups, and local file systems.
-*   **Primary Risks Mitigated:** Physical theft of data center hardware, unauthorized infrastructure layer access, misconfigured cloud storage permissions, and malicious insider threats.
-*   **Common Mechanisms:** 
-    *   **AES-256:** The industry-standard symmetric encryption algorithm used for block and object storage.
-    *   **TDE (Transparent Data Encryption):** Used inside database engines to encrypt tablespaces, datafiles, and backups automatically.
-    *   **Envelope Encryption:** Utilizing a local Data Encryption Key (DEK) to encrypt actual assets, while wrapping that DEK inside a master Key Encryption Key (KEK) managed via a centralized Key Management Service (KMS) or Vault.
-
-### 2. Encryption in Transit (Data in Motion)
-
-Encryption in Transit safeguards data while it is **actively moving** across a network—whether traveling over the public internet or passing internally between isolated cloud services and private subnets.
-
-*   **Target Scope:** Network packets, API calls, web traffic (HTTPS), database connection sessions, and active file mounts (SMB/NFS).
-*   **Primary Risks Mitigated:** Man-in-the-middle (MITM) attacks, network packet sniffing, eavesdropping, and active session hijacking.
-*   **Common Mechanisms:**
-    *   **TLS 1.2 / TLS 1.3:** The primary cryptographic protocols used to secure web endpoints and modern application network paths.
-    *   **IPsec / VPNs:** Encrypted network tunnels utilized for secure site-to-site or client-to-gateway data pathways.
-
-## Technical Comparison Matrix
-
-| Evaluation Vector | 💾 Encryption at Rest | ⚡ Encryption in Transit |
-| :--- | :--- | :--- |
-| **Data State** | **Static / Inactive** <br>💡 *Stored on persistent media* | **Dynamic / Active** <br>💡 *Moving across a network wire* |
-| **Primary Goal** | Prevent unauthorized data exfiltration, physical drive theft, and cloud storage exposure. | Prevent interception, data tampering, packet sniffing, and Man-in-the-Middle (MITM) exploits. |
-| **Core Protocols** | `AES-256`, `TDE` (Transparent Data Encryption), `FDE` (Full-Disk Encryption) | `TLS 1.2 / 1.3`, `IPsec`, `SSH`, `HTTPS` |
-| **Key Components** | Centralized KMS, HSMs (Hardware Security Modules), Storage Volume Encryption Keys. | Public/Private Key Pairs, SSL/TLS Handshakes, CA-signed Digital Certificates. |
-| **Infrastructure Example** | Encrypting a database `.dbf` file on a block volume or locking down an Object Storage bucket. | Enforcing TLS encryption on an API endpoint or forcing SQL*Net encrypted database connections. |
-
-> [!IMPORTANT]
-> **The Security Gap**
-> Implementing only one layer leaves a massive vulnerability in your environment. For example, encrypting a database *at rest* keeps it safe on disk, but if your connection string doesn't force encryption *in transit*, queries sent over the network can still be intercepted in plaintext. True end-to-end data security requires both layers to be active concurrently.
