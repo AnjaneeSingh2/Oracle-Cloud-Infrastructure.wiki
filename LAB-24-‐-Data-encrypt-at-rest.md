@@ -137,6 +137,3 @@ Encryption in Transit safeguards data while it is **actively moving** across a n
 > [!IMPORTANT]
 > **The Security Gap**
 > Implementing only one layer leaves a massive vulnerability in your environment. For example, encrypting a database *at rest* keeps it safe on disk, but if your connection string doesn't force encryption *in transit*, queries sent over the network can still be intercepted in plaintext. True end-to-end data security requires both layers to be active concurrently.
-
-## Steps to create Encryption Key
-
