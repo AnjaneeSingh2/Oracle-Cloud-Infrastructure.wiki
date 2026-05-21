@@ -2,7 +2,7 @@
 
 Navigate to storage and then select the option bucket
 
-### Case -A 
+### ✅ Case A: Assigned at Creation (Preferred)
 
 To assign Custom managed Keys before creating Object storage
 
@@ -21,7 +21,7 @@ Now, let's try to assign Custom managed Keys
 <img width="914" height="195" alt="image" src="https://github.com/user-attachments/assets/6ed7d13b-c277-4371-91a0-b926cb2fb8b3" />
 <img width="917" height="363" alt="image" src="https://github.com/user-attachments/assets/a77d8faa-d3d1-48d5-a84d-c7c0a0831edb" />
 
-### Case -B
+### 🚫 Case B: Assigned Post-Creation (Avoid)
 
 To assign Custom managed Keys to existing object storage
 
@@ -36,12 +36,28 @@ Now, assign vault key existing bucket
 
 ## Architectural Choice: Case A vs. Case B
 
-| Metric | Case A (At Creation) | Case B (Post-Creation / Existing) |
+| Security & Operational Vectors | Case A: Assigned at Creation (Preferred) | Case B: Assigned Post-Creation (Avoid) |
 | :--- | :--- | :--- |
-| **Operational State** | 🟢 **Ideal Best Practice** | 🟢 **Fully Supported (Zero Downtime)** |
-| **Downtime** | **Zero.** Built natively during bucket creation. | **Zero.** Live-updates the encryption pointer. |
-| **Complexity** | **Single Step.** Passed during the initial API/UI call. | **Single Step.** Assigned via the bucket's details page. |
-| **Data Impact** | Applies to all newly uploaded objects. | Applies to all **newly uploaded objects** post-assignment. Existing objects retain their original encryption unless re-encrypted. |
+| **Encryption Coverage** | 100% of objects covered from byte zero. | Only new objects covered; existing data remains un-rotated. |
+| **Compliance & Audit Trail** | Immutable, seamless lineage of corporate key use. | Requires verification gaps to prove no data leaked pre-assignment. |
+| **Security Guardrails** | Fails-fast if IAM permissions to the Vault key are missing. | Bucket is created anyway, failing silent-to-policy compliance. |
+| **Operational Effort** | Zero remediation overhead. | High; requires manual object copying to force re-encryption. |
 
-> ### 🧠 Key Architectural Difference: Object vs. Block Storage
-> While a Block/Boot volume requires instance shutdown, manual backup, and volume swapping to switch to a CMK (Case B), an Object Storage bucket can be upgraded to a CMK instantly while remaining active and online.
+## ⚖️ Detailed Justification
+
+### 1. The Retroactive Encryption Trap (Zero Object Remediation)
+The most critical technical reason to avoid Case B is how OCI handles key assignment updates. 
+* When you assign a CMK to an existing bucket (**Case B**), **OCI does not retroactively encrypt existing data**. 
+* The old objects remain encrypted under standard, Oracle-Managed Keys. To achieve compliance for those files, an engineering team must manually download/copy/overwrite every pre-existing object to force OCI to apply the new CMK context. 
+* **Case A** completely eliminates this operational risk.
+
+### 2. Eliminating the "Window of Vulnerability"
+If a bucket is created without a CMK, it defaults to Oracle-Managed Keys. Even if an automated script applies the CMK 30 seconds after creation, that 30-second window is a gap in strict data sovereignty enforcement. Automated ingestion pipelines running concurrently could dump unapproved or highly sensitive data into the bucket during this lapse.
+
+### 3. Clean Compliance Auditing
+Regulators and automated security compliance tools (like OCI Cloud Guard or third-party posture managers) look for immutable security states.
+* **Case A** generates a continuous ledger proving that data was never, even for a millisecond, exposed to infrastructure provider keys.
+* **Case B** flags compliance exceptions, forcing teams to perform log analysis to prove no data transfers occurred prior to the configuration change.
+
+### 4. Enforcing Separation of Duties (Fail-Fast IAM)
+By binding the Vault Key to the bucket generation logic, you validate IAM security context upfront. If the entity (user, pipeline, or instance principal) lacks the `use` permission on the specific OCI Vault Key, **the bucket creation immediately fails**. This prevents broken or misconfigured shadow IT infrastructure from deploying silently without proper encryption.
