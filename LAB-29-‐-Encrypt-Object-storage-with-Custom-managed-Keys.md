@@ -10,6 +10,9 @@ To assign Custom managed Keys before creating Object storage
 <img width="950" height="356" alt="image" src="https://github.com/user-attachments/assets/1bc427c4-ab15-4b51-881c-330e4a715c75" />
 
 we got the below error because we don't have policy assigned, so let's create the policy first
+
+<img width="748" height="59" alt="image" src="https://github.com/user-attachments/assets/68082f35-3713-46e7-800a-0d0bea931214" />
+
 ```
 allow service objectstorage-us-ashburn-1 to use keys in compartment hub-compute-and-storage-compartment
 ```
