@@ -49,3 +49,11 @@ Because OCI block storage does not support **live, in-place re-keying**, you can
 
 * **Why it is problematic:** To execute Case-B, you must clone or back up the entire existing disk, trigger a new volume restoration to inject the CMK, shut down the application server, detach the old block storage, and attach the newly encrypted drive.
 * **Risk Factor:** For production database instances or core application clusters, this introduces unnecessary maintenance windows, configuration risk during the disk swap, and temporary storage cost bloat.
+
+> ### 💡 Pro-Tip: Service-Level Policy Reuse
+> 
+> If you have already configured the IAM policy for your **Boot Volumes**, you can successfully assign Customer-Managed Keys (CMK) to your data **Block Volumes** without writing any new policies. 
+>
+> **Why this works:** In OCI's backend architecture, both Boot Volumes and Block Volumes are managed by the exact same **Block Storage service principal** (`service blockstorage`). A single policy at the compartment or tenancy level covers both resource types.
+>
+> **When a new policy *is* required:** You will only need to author a new IAM policy when expanding custom key encryption to a completely different OCI service backend, such as Object Storage (`service objectstorage`) for buckets or File Storage (`service fss`) for file systems.
