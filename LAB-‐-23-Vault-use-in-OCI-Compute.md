@@ -135,6 +135,61 @@ By default, all data at rest within Oracle Cloud Infrastructure (OCI) is encrypt
 > *   **Data Sovereignty:** You need to implement **BYOK** (Bring Your Own Key) to import keys generated from an on-premises HSM.
 > *   **Kill-Switch Requirement:** You require the ability to instantly lock down or "shred" access to a database or storage volume by disabling its master key during a security incident.
 
+### ✅ Key Lifecycle Diagram
+
+```
+┌──────────────┐
+│ 1. CREATE    │
+│    NEW KEY   │
+└──────────────┘
+       │
+       │ New key generated
+       ↓
+┌──────────────┐
+│ 2. ENABLE    │
+│    & USE     │
+└──────────────┘
+       │
+       │ Key active, applications use it
+       ├── Encrypt data
+       ├── Sign messages
+       └── Secure communications
+       ↓
+┌──────────────┐
+│ 3. ROTATE    │
+│    KEYS      │
+└──────────────┘
+       │
+       │ Create new version
+       ├── Old key still decrypts old data
+       ├── New key encrypts new data
+       └── Gradual transition
+       ↓
+┌──────────────┐
+│ 4. DISABLE   │
+│    OLD KEY   │
+└──────────────┘
+       │
+       │ Prevent new operations
+       ├── Old data still decryptable
+       ├── No new encryption with it
+       └── Security best practice
+       ↓
+┌──────────────┐
+│ 5. DELETE    │
+│ (Scheduled)  │
+└──────────────┘
+       │
+       │ 7-30 day waiting period
+       ├── Can cancel deletion
+       ├── Audit trail recorded
+       └── Permanent removal option
+       ↓
+┌──────────────┐
+│ 6. DELETED   │
+└──────────────┘
+```
+
 ## Steps to create Vault
 
 Step 1- Click on the Burger Menu in left side, select Identity & Security than go to the Key Management and select the option vault.
