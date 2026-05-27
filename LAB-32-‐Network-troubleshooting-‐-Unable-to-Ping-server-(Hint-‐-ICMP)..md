@@ -16,3 +16,6 @@
 <img width="828" height="445" alt="image" src="https://github.com/user-attachments/assets/76b8e18c-8291-4fb0-bda5-11afc4a955d3" />
 
 ## To perform private connectivity from [prod_app_server] to [dev_app_server]
+
+<img width="618" height="154" alt="image" src="https://github.com/user-attachments/assets/f535ab7e-cc2d-4777-86a8-a00aaae81a76" />
+
