@@ -11,3 +11,8 @@ As we can see we're not able to download package because we don't have TCP proto
 <img width="704" height="111" alt="image" src="https://github.com/user-attachments/assets/797d5d6d-33bb-4d60-80d5-f7f02b021a3e" />
 <img width="762" height="432" alt="image" src="https://github.com/user-attachments/assets/a203a9ec-3666-4c1c-b2a8-6acdd1e6af5f" />
 <img width="643" height="83" alt="image" src="https://github.com/user-attachments/assets/eae0f2f9-4f9f-409a-8d81-fc3e2decd028" />
+
+## To perform private connectivity from [prod_app_server] to [dev_app_server] via telnet
+
+<img width="633" height="75" alt="image" src="https://github.com/user-attachments/assets/3bab8c78-6ce7-4cc0-bde6-e7d34b2b5df4" />
+
