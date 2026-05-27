@@ -5,4 +5,4 @@ yum install telnet
 
 As we can see we're not able to download package because we don't have TCP protocol in egress rule, so let's add it.
 <img width="995" height="598" alt="image" src="https://github.com/user-attachments/assets/63d74fa8-137b-4a94-9ea1-540243bb06c1" />
-<img width="958" height="476" alt="image" src="https://github.com/user-attachments/assets/38a50156-c8f8-4f4b-a419-de9feea32de2" />
+<img width="765" height="419" alt="image" src="https://github.com/user-attachments/assets/459e83d0-9c24-475b-99e2-53843baa2395" />
