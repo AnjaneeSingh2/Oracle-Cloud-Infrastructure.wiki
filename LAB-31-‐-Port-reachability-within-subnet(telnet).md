@@ -1,4 +1,5 @@
 <img width="642" height="75" alt="image" src="https://github.com/user-attachments/assets/ebf7581c-a80f-4f64-832c-7ac868957d1b" />
+
 ```
 yum install telnet
 ```
@@ -6,3 +7,5 @@ yum install telnet
 As we can see we're not able to download package because we don't have TCP protocol in egress rule, so let's add it.
 <img width="995" height="598" alt="image" src="https://github.com/user-attachments/assets/63d74fa8-137b-4a94-9ea1-540243bb06c1" />
 <img width="765" height="419" alt="image" src="https://github.com/user-attachments/assets/459e83d0-9c24-475b-99e2-53843baa2395" />
+<img width="1149" height="864" alt="image" src="https://github.com/user-attachments/assets/2b7ef02b-d0f6-44d6-9d2a-7a561ebf1a13" />
+<img width="704" height="111" alt="image" src="https://github.com/user-attachments/assets/797d5d6d-33bb-4d60-80d5-f7f02b021a3e" />
