@@ -1,3 +1,6 @@
+Step 1- Let's try to ping my PC IP Address,
+
+
 <img width="642" height="75" alt="image" src="https://github.com/user-attachments/assets/ebf7581c-a80f-4f64-832c-7ac868957d1b" />
 
 ```
