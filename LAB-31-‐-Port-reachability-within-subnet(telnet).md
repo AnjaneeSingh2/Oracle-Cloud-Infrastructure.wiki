@@ -1,6 +1,6 @@
 ****> URL uses the protocol STTPS and it runs on a default port 443****
 
-Step 1- Let's try to telnet on ip 103.218.237.109, as we can see it doen't work because we have tenet software installed
+Step 1- Let's try to telnet on ip 103.218.237.109 for checking port connectivity, as we can see it doen't work because we have tenet software installed
 
 <img width="642" height="75" alt="image" src="https://github.com/user-attachments/assets/ebf7581c-a80f-4f64-832c-7ac868957d1b" />
 
@@ -19,7 +19,7 @@ Step 4- Now we can see we're able to download the software
 
 <img width="1149" height="864" alt="image" src="https://github.com/user-attachments/assets/2b7ef02b-d0f6-44d6-9d2a-7a561ebf1a13" />
 
-Step 5- Now let's try to run the telnet command again and it works
+Step 5- Now let's try to run the telnet command again for port connectivity and it works
 
 <img width="704" height="111" alt="image" src="https://github.com/user-attachments/assets/797d5d6d-33bb-4d60-80d5-f7f02b021a3e" />
 
@@ -30,7 +30,7 @@ Step 6- Let's try to make it little restrictive, so let's add egress rule and gi
 
 ## To perform private connectivity from [prod_app_server] to [dev_app_server] via telnet
 
-Step 1- Let's try to telnet our target server ip, and we can see it doesn't work because we don't have the ingress rule added
+Step 1- Let's try to telnet {our target server ip} for checking port connectivity, and we can see it doesn't work because we don't have the ingress rule added
 
 <img width="633" height="75" alt="image" src="https://github.com/user-attachments/assets/3bab8c78-6ce7-4cc0-bde6-e7d34b2b5df4" />
 
