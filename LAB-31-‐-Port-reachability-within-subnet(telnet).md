@@ -1,4 +1,4 @@
-URL uses the protocol STTPS and it runs on a default port 443
+****> URL uses the protocol STTPS and it runs on a default port 443****
 
 Step 1- Let's try to telnet on ip 103.218.237.109, as we can see it doen't work because we have tenet software installed
 
