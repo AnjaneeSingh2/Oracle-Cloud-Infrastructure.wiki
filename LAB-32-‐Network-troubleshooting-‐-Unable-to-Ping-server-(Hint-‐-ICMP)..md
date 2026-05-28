@@ -1,3 +1,133 @@
+## ✅ Why We Avoid Default Security List in OCI
+
+🔴 **1. Default Security List is Overly Permissive**
+
+* By default, OCI often allows:
+  * All **egress traffic (0.0.0.0/0)**
+  * Common inbound rules
+* This violates the principle of least privilege
+
+👉 Risk:
+
+* Unnecessary exposure to the internet
+* Potential security vulnerabilities
+
+🔴 2. Shared Across Entire Subnet
+
+* Default security list is attached to the whole subnet
+
+👉 Problem:
+
+* Any change affects **all instances**
+* Hard to manage different access needs
+
+✅ Example:
+
+* Web server needs port 80/443
+* DB server needs port 3306 only
+
+🔴 3. Not Application-Specific
+
+* Different workloads require different rules
+
+→ Default list cannot separate these cleanly
+
+👉 Default SL:
+
+* ❌ Cannot isolate traffic per application
+* ❌ Leads to broad rules instead of precise control
+
+🔴 4. Hard to Audit & Maintain
+
+* Over time, rules get added for different needs
+
+👉 Result:
+
+* Messy rule set
+* Difficult to track “why a rule exists”
+* Increased risk of misconfiguration
+
+🔴 5. Security Best Practice Violation
+
+OCI and cloud security best practices recommend:
+
+* ✅ **Segmentation**
+* ✅ **Fine-grained access control**
+* ✅ **Minimal exposure**
+
+Default SL:
+
+* ❌ Opposite of these principles
+
+## ✅ Why We Create Custom Security Lists
+
+🟢 1. Fine-Grained Control
+
+* Define rules per application or tier
+
+Example:
+
+* Web Tier → Allow HTTP/HTTPS
+* App Tier → Allow only internal traffic
+* DB Tier → Allow only DB port from app tier 
+
+🟢 2. Better Security (Least Privilege)
+
+* Only required ports & IPs are allowed
+
+✅ Reduces attack surface significantly
+
+🟢 3. Easier Troubleshooting
+
+* Clear separation of rules
+
+👉 If something fails:
+
+* Quickly identify which security list is responsible
+
+🟢 4. Environment Separation
+
+* Dev / Test / Prod can have different rules
+
+🟢 5. Aligns with NSG-Based Design
+
+* Modern OCI design prefers:
+  * **NSG (Network Security Groups) + Custom SL**
+
+### ✅ Real OCI Example
+
+❌ Using Default Security List
+
+```
+Subnet: Public-Subnet
+
+Rules:
+- Allow TCP 22 from 0.0.0.0/0
+- Allow TCP 80 from 0.0.0.0/0
+- Allow TCP 3306 from 0.0.0.0/0
+```
+👉 Problem:
+
+* DB exposed to internet ❌
+
+✅ Using Custom Security Lists
+
+```
+Web-SL:
+- Allow 80/443 from Internet
+
+App-SL:
+- Allow traffic from Web subnet only
+
+DB-SL:
+- Allow 3306 from App subnet only
+```
+👉 Result:
+
+* Secure layered architecture ✅
+
+## Steps to create security list
+
 Step 1- Navigate to security list under hub network to create a new security list
 
 <img width="959" height="481" alt="image" src="https://github.com/user-attachments/assets/5258813b-950c-43a7-9c54-0db071779cd6" />
