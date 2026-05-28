@@ -25,6 +25,7 @@ ping 10.0.0.10
 ```
 
 ✅ Reply → Network path is OK
+
 ❌ No reply → Could be ICMP blocked, routing issue, or instance down
 
 
