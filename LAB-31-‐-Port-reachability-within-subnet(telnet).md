@@ -2,7 +2,7 @@
 
 ****> URL uses the protocol STTPS and it runs on a default port 443****
 
-Step 1- Let's try to telnet on ip 103.218.237.109 for checking port connectivity, as we can see it doen't work because we have don't have telnet software installed
+Step 1- Let's try to telnet on ip 103.218.237.109 for checking port connectivity, as we can see it doen't work because we don't have telnet software installed
 
 <img width="642" height="75" alt="image" src="https://github.com/user-attachments/assets/ebf7581c-a80f-4f64-832c-7ac868957d1b" />
 
