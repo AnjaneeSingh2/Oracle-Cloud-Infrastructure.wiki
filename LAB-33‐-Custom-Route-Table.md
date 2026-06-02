@@ -69,7 +69,9 @@ Step 3- To add a rule to the route table, click on the newly created custom rout
 Step 4- Go to Route Rules and add a new rule with these settings:
 
 • **Destination CIDR Block**: 0.0.0.0/0
+
 • **Target Type**: NAT Gateway
+
 • **Target**: Select the appropriate Internet Gateway compartment
 
 <img width="956" height="473" alt="image" src="https://github.com/user-attachments/assets/89db6744-6887-407d-840e-47210624819c" />
