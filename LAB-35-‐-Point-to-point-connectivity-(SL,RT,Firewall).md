@@ -17,7 +17,7 @@ This guide outlines the standard operating procedure (SOP) for diagnosing and re
 * **Details:** Determine if this is a new deployment issue or a sudden drop in connectivity for an existing instance.
 
 ### 2. Gather Network Details
-* **Action:** Request the **Source IP** (requestor's public/corporate IP) and the **Destination IP** (target instance IP).
+* **Action:** Request the **Source IP** (requestor's publicIP) and the **Destination IP** (target instance IP).
 * **Action:** Confirm whether the user is attempting to connect via the **Public IP** or **Private IP** (e.g., via VPN/Bastion).
 
 ### 3. Check Instance & Region Status
