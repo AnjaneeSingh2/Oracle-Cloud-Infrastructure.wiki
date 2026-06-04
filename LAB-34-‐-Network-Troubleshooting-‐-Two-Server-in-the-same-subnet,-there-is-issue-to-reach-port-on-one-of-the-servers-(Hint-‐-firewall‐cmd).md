@@ -87,5 +87,6 @@ telnet 129.153.141.18 80
 ```
 <img width="638" height="103" alt="image" src="https://github.com/user-attachments/assets/2ea2065d-7136-49d9-a608-c4d1f9b410ba" />
 
-Note: 
+> **`Note: This troubleshooting scenario highlights that even when network-level configurations (such as OCI Security Lists and NSGs) are correctly set and basic connectivity (ping) is successful, port access issues can still occur due to host-level firewalls like firewalld.`
+> `It is important to verify and manage firewall rules on the target server, as blocked or missing ports in firewalld can prevent application access. Ensuring the required ports are added and the firewall is properly configured resolves the issue and restores connectivity.`**
 
