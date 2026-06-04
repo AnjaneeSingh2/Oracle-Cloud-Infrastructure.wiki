@@ -20,6 +20,25 @@ Step 4- Inside hub-custom-vcn navigate to security list and click on create secu
 <img width="959" height="343" alt="image" src="https://github.com/user-attachments/assets/e5238617-b3b3-4414-bf91-da503f7eb9c1" />
 <img width="958" height="461" alt="image" src="https://github.com/user-attachments/assets/3786a637-4cb6-4ceb-910e-ea4d76d815a2" />
 
-Step 5- Under newly created security list go to security rules and incoming and outgoing traffic rules
+Step 5- Under seurity rules add ingress and egress rules
 
-<img width="953" height="482" alt="image" src="https://github.com/user-attachments/assets/a85e7592-89ff-44c1-918b-288153acb3cc" />
+<img width="731" height="308" alt="image" src="https://github.com/user-attachments/assets/76c425ec-1323-4c8a-8cb0-9f20e3495a85" />
+<img width="754" height="248" alt="image" src="https://github.com/user-attachments/assets/5d29dc00-c232-401f-b87b-0e3fff9f8fce" />
+
+Step 6- click Create Route Table. Provide the required details and create the Route Table.
+
+<img width="956" height="476" alt="image" src="https://github.com/user-attachments/assets/8eb0a6b4-8ca7-49a4-9a42-e214784a80c2" />
+
+Step 7- Add Custom route rules to our route table
+
+<img width="959" height="485" alt="image" src="https://github.com/user-attachments/assets/48732ecb-acde-431b-9a00-3fd6d8eb02bd" />
+<img width="957" height="476" alt="image" src="https://github.com/user-attachments/assets/6617e6b0-56cc-4870-a09a-fac540a90d8a" />
+
+Step 8- To create a public subnet, navigate to VCN and go to subnet tab and click on create subnet
+
+<img width="956" height="433" alt="image" src="https://github.com/user-attachments/assets/2a1a473d-9d92-4bad-9f46-087c4289b188" />
+<img width="959" height="352" alt="image" src="https://github.com/user-attachments/assets/06999d9d-7ddb-4f11-b7bd-7de996b69ef6" />
+<img width="956" height="416" alt="image" src="https://github.com/user-attachments/assets/c9e78619-f387-455c-8975-6333cc99e6da" />
+<img width="958" height="362" alt="image" src="https://github.com/user-attachments/assets/43521f9e-78d0-4d33-bfe9-6522b66a3a4a" />
+
+
