@@ -10,7 +10,82 @@
 
 **1. Verify Basic Connectivity**
 
-From Server A, check connectivity to Server B:
+```
+ping 129.153.141.18
+```
+
+We can see the ping works, which means our host ip is reachable
+
+<img width="806" height="511" alt="image" src="https://github.com/user-attachments/assets/3d25f728-2562-4517-a84f-22c37c48ae37" />
+
+**2. Verify Port Connectivity**
+
+From source IP
 
 ```
-ping 
+telnet 129.153.141.18 22
+```
+<img width="638" height="103" alt="image" src="https://github.com/user-attachments/assets/2ea2065d-7136-49d9-a608-c4d1f9b410ba" />
+
+**3. To check firewalld status**
+
+To check status of firewalld
+```
+systemctl status firewalld
+```
+
+<img width="1008" height="315" alt="image" src="https://github.com/user-attachments/assets/cb43d371-fcf3-4a68-bc75-283ade49c8e7" />
+
+To enable firewalld
+```
+systemctl enable firewalld
+```
+To start firewalld
+```
+Systemctl enable firewalld
+```
+To disable firewalld
+```
+systemctl disable firewalld
+```
+To stop firewalld
+```
+systemctl stop firewalld
+```
+
+**4. To check which ports are allowed**
+
+```
+firewall-cmd --list-ports
+```
+If the port is not listed, it is either blocked by the firewall or not added into it
+
+<img width="708" height="74" alt="image" src="https://github.com/user-attachments/assets/26a1ed60-2f97-46fb-a4f3-9d2a33a69cb2" />
+
+**5. To add port**
+
+example-
+```
+firewall-cmd --permanent --zone=public --add-port=80/tcp
+```
+
+<img width="926" height="92" alt="image" src="https://github.com/user-attachments/assets/8405d1c3-5861-4dbd-b54c-44e9b777c5b6" />
+
+Reload the firewalld
+```
+firewall-cmd --reload
+```
+
+<img width="692" height="107" alt="image" src="https://github.com/user-attachments/assets/45f7121e-36b3-430b-b5b1-c6e8cac07cdf" />
+
+We can see our port is added in firewalld
+
+**6. Let's check port reachability again**
+
+```
+telnet 129.153.141.18 80
+```
+<img width="638" height="103" alt="image" src="https://github.com/user-attachments/assets/2ea2065d-7136-49d9-a608-c4d1f9b410ba" />
+
+Note: 
+
