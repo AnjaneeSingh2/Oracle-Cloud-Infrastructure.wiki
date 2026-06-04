@@ -70,3 +70,16 @@ Check active allowed ports
 ```
 firewall-cmd --list-all
 ```
+## Phase 5: Communicating Client-Side Issues 
+
+When diagnostics prove the issue lies within the requestor's local environment (PC firewall, local ISP, or corporate endpoint security), use the following guidelines to handle the ticket:
+
+### 1. Provide Evidence (The "Proof of Sanity")
+
+Provide the outputs of the checks we did in Phase 2 and 3:
+* Show them the successful internal `ping` or `telnet` results from the instance.
+* Confirm that the OCI Region Health dashboard is completely green.
+
+### 2. Use the "Outbound vs. Inbound" Explanation
+Explain to the user that their corporate laptop has **Outbound Rules** that restrict what servers they can talk to. 
+* *Analogy:* "Our OCI security rules are configured to let you in (Inbound), but your laptop's firewall is blocking your application from reaching out (Outbound)."
