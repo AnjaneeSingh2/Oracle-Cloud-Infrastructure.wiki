@@ -91,4 +91,23 @@ As, we can see the port connectivity is not working, let's try to troubleshoot f
 
 Pre-checks- We have verified that port 80 was added in ingress rule of our security list, and the port has been added to our firewall as well.
 
+A **"Connection refused"** error indicates - 
+
+✅ Network is reachable
+
+❌ No service is listening on the destination port (port 80 here)
+
+Verification Command Used
+
+```
+ss -tulnp | grep :80
+```
+
+As the command returns nothing, it confirms:
+
+* No process is listening on port 80
+* This is the exact reason for the Connection refused error
+
+
+
 
