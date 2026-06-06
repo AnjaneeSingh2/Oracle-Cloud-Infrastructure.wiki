@@ -102,6 +102,7 @@ Verification Command Used
 ```
 ss -tulnp | grep :80
 ```
+<img width="552" height="83" alt="image" src="https://github.com/user-attachments/assets/79b9008d-060e-4b1c-979c-b20b0fcba057" />
 
 As the command returns nothing, it confirms:
 
