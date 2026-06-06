@@ -117,6 +117,8 @@ As the command returns nothing, it confirms:
 ```
 sudo yum install httpd -y
 ```
+<img width="1776" height="791" alt="image" src="https://github.com/user-attachments/assets/b183494e-adc9-4e64-b16a-c28f44aa391d" />
+
 * Downloads and installs the Apache HTTP Server
 * Provides a service that can listen on port 80
 
@@ -125,6 +127,8 @@ sudo yum install httpd -y
 ```
 sudo systemctl start httpd
 ```
+<img width="973" height="544" alt="image" src="https://github.com/user-attachments/assets/f6db8b31-31db-4563-a425-bec5a22866a9" />
+
 * Starts the web server
 * Begins listening on port 80
 
@@ -133,6 +137,8 @@ sudo systemctl start httpd
 ```
 sudo systemctl enable httpd
 ```
+<img width="1171" height="442" alt="image" src="https://github.com/user-attachments/assets/2ee0fb4c-5c49-47f9-adc9-02a74d6323b0" />
+
 * Ensures Apache starts automatically after reboot
 
 ✅ Verification Steps
@@ -146,6 +152,8 @@ systemctl status httpd
 ```
 ss -tulnp | grep :80
 ```
+<img width="1733" height="65" alt="image" src="https://github.com/user-attachments/assets/a69951ab-d73e-49e1-b21b-ebcc8cdf2a2c" />
+
 ✔ Confirms:
 
 * Apache is successfully bound to port 80
@@ -154,8 +162,10 @@ ss -tulnp | grep :80
 After starting Apache:
 
 ```
-telnet <target-private-ip> 80
+telnet 129.213.176.52 80
 ```
+<img width="525" height="82" alt="image" src="https://github.com/user-attachments/assets/4d774efb-460c-41d6-a433-2212ca5c4b65" />
+
 ✔ This confirms:
 
 * The service is reachable
