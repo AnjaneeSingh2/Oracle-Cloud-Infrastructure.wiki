@@ -85,8 +85,10 @@ We can see our port is added in firewalld
 ```
 telnet 129.153.141.18 80
 ```
-<img width="638" height="103" alt="image" src="https://github.com/user-attachments/assets/2ea2065d-7136-49d9-a608-c4d1f9b410ba" />
+<img width="717" height="90" alt="image" src="https://github.com/user-attachments/assets/04142ddc-9e8a-486f-b33a-37307786f2da" />
 
-> **`Note: This troubleshooting scenario highlights that even when network-level configurations (such as OCI Security Lists and NSGs) are correctly set and basic connectivity (ping) is successful, port access issues can still occur due to host-level firewalls like firewalld.`
-> `It is important to verify and manage firewall rules on the target server, as blocked or missing ports in firewalld can prevent application access. Ensuring the required ports are added and the firewall is properly configured resolves the issue and restores connectivity.`**
+As, we can see the port connectivity is not working, let's try to troubleshoot further.
+
+Pre-checks- We have verified that port 80 was added in ingress rule of our security list, and the port has been added to our firewall as well.
+
 
