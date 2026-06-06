@@ -110,5 +110,54 @@ As the command returns nothing, it confirms:
 * This is the exact reason for the Connection refused error
 
 
+✅ Solution Steps
 
+1️⃣ Install Apache Web Server (httpd)
+
+```
+sudo yum install httpd -y
+```
+* Downloads and installs the Apache HTTP Server
+* Provides a service that can listen on port 80
+
+2️⃣ Start Apache Service
+
+```
+sudo systemctl start httpd
+```
+* Starts the web server
+* Begins listening on port 80
+
+3️⃣ Enable Service at Boot 
+
+```
+sudo systemctl enable httpd
+```
+* Ensures Apache starts automatically after reboot
+
+✅ Verification Steps
+
+```
+systemctl status httpd
+
+```
+🔍 Verify Port 80 is Listening
+
+```
+ss -tulnp | grep :80
+```
+✔ Confirms:
+
+* Apache is successfully bound to port 80
+* The server is ready to accept HTTP connections
+
+After starting Apache:
+
+```
+telnet <target-private-ip> 80
+```
+✔ This confirms:
+
+* The service is reachable
+* Port 80 is open and actively listening
 
