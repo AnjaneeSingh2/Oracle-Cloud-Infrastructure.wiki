@@ -171,3 +171,49 @@ telnet 129.213.176.52 80
 * The service is reachable
 * Port 80 is open and actively listening
 
+### Scenario Analysis
+
+🔹 **Scenario A: Port 22 (SSH) – Works by Default**
+
+* Cloud instances are pre-configured with **SSH enabled**
+* An SSH service (**sshd**) is **already installed and running**
+* Both conditions are satisfied:
+  * ✅ Network allows traffic (OCI ingress rules)
+  * ✅ Service is actively listening on port 22
+
+✅ Result:
+
+> `Connection succeeds because:`
+
+> `A client request reaches the server and there is an active process ready to respond.`
+
+🔹 **Scenario B: Port 80 (HTTP) – Fails Initially**
+
+* Even though:
+  * ✅ OCI ingress rules allow port 80
+  * ✅ OS firewall (firewalld) allows port 80
+
+* The critical issue:
+  * ❌ No HTTP service (Apache/Nginx) is running
+  * ❌ No process is bound to port 80
+
+🎯 Core Concept
+
+Think of ports like **service endpoints:**
+
+* Opening a port in OCI + firewall = **making the endpoint reachable**
+* Running a service = **activating the endpoint**
+
+👉 In Scenario B:
+
+* The endpoint (port 80) was reachable
+* But it was **inactive (no service attached)**
+
+
+
+
+
+
+
+
+
