@@ -102,6 +102,53 @@ Allow outbound TCP traffic to destination subnet on port 80
 
 **Validation Step**
 
+```
+telnet 10.0.0.163 80
+```
+<img width="602" height="84" alt="image" src="https://github.com/user-attachments/assets/911c25da-6c8b-4dfb-bed3-70a487cc1b0b" />
 
+* If successful → Proceed to confirmation
+* If unsuccessful → Move to Step 3
 
- 
+**Step 3: Check server level firewall configuration**
+
+**Objective**
+
+Ensure that the operating system firewall allows traffic on port 80
+
+1. Check currently allowed ports
+
+```
+firewall-cmd --list-ports
+```
+<img width="580" height="65" alt="image" src="https://github.com/user-attachments/assets/9c38cfaf-e79f-40d1-9802-158d53bed9c1" />
+
+2. If port 80 is not listed, add it
+
+```
+firewall-cmd --permanent --zone=public --add-port=80/tcp
+```
+<img width="832" height="75" alt="image" src="https://github.com/user-attachments/assets/f4c18fae-7183-4205-820e-136385352748" />
+
+3. Reload the firewall configuration
+
+```
+firewall-cmd --reload
+```
+<img width="503" height="74" alt="image" src="https://github.com/user-attachments/assets/defe54e5-3ee7-4b8f-a141-5b218572b610" />
+
+4. Verify the port is successfully added.
+
+```
+firewall-cmd --list-ports
+```
+<img width="537" height="67" alt="image" src="https://github.com/user-attachments/assets/564bbd26-06db-4e4d-8d5f-293c86ce35ee" />
+
+**Final Validation**
+
+Request the user to check connectivity again 
+
+```
+telnet 10.0.0.163 80
+```
+<img width="511" height="84" alt="image" src="https://github.com/user-attachments/assets/5462b814-604d-4eb5-aead-f10a5e99421e" />
