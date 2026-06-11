@@ -1,8 +1,9 @@
-## Steps to Troubleshoot an Application Outage
+## Overview
 
-The setup includes two servers: one acting as the application server and the other as the user-facing server.
+The environment consists of two instances:
 
-The application instance is referred to as **prod_app_server**, while the user-facing instance is called **user_app_server**.
+* prod_app_server – Hosts the application
+* user_app_server – Used to access the application
 
 ### Issue Description
 The user is unable to establish a connection to the application server using its IP address over port 80.
@@ -152,3 +153,16 @@ Request the user to check connectivity again
 telnet 10.0.0.163 80
 ```
 <img width="511" height="84" alt="image" src="https://github.com/user-attachments/assets/5462b814-604d-4eb5-aead-f10a5e99421e" />
+
+### Conclusion
+
+This troubleshooting approach validates the issue across three layers:
+
+1. **Application Layer** – Service status and port binding
+2. **Network Layer** – OCI security rules (Ingress/Egress)
+3. **Host Layer** – OS firewall configuration
+
+### Troubleshooting Flowchart
+
+<img width="399" height="2268" alt="image" src="https://github.com/user-attachments/assets/e878c5d6-d473-44ff-8e91-db75fdd28422" />
+
