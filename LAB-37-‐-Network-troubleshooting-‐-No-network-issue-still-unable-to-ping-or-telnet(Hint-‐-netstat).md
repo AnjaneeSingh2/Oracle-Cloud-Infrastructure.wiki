@@ -21,4 +21,19 @@ Application Instance                                       |                    
 
 <img width="604" height="89" alt="image" src="https://github.com/user-attachments/assets/a2118aba-effc-4406-845e-1c0dee7e7a8a" />
 
+**Step 1: Verify Application Status and Port Listening**
+
+**Objective**
+
+Ensure that the application service is running and actively listening on port 80.
+
+**Procedure**
+
+1. Check whether the application is listening on port 80:
+
+```
+netstat -plan | grep -i 80
+```
+
+
 
