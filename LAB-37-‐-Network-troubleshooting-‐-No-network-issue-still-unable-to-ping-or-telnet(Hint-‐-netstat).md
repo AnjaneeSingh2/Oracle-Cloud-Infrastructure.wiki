@@ -34,6 +34,33 @@ Ensure that the application service is running and actively listening on port 80
 ```
 netstat -plan | grep -i 80
 ```
+<img width="829" height="444" alt="image" src="https://github.com/user-attachments/assets/e98c0857-2cd1-465e-ade4-4a0e45eed49f" />
 
+As, we can see no output returned, it indicates that there is no application running on port 80
 
+2. Verify the application status 
 
+```
+systemctl status httpd
+```
+<img width="921" height="137" alt="image" src="https://github.com/user-attachments/assets/295d72c7-0352-4f6f-b944-d3cc8df50571" />
+
+3. If the service is inactive or stopped, start the application
+
+```
+systemctl start httpd
+```
+```
+systemctl status httpd
+```
+<img width="1031" height="464" alt="image" src="https://github.com/user-attachments/assets/ba71d069-7335-4306-8e4d-f0988c88a23b" />
+
+4. Reconfirm that the application is listening to port 80:
+```
+netstat -plan | grep -i 80
+```
+<img width="1089" height="293" alt="image" src="https://github.com/user-attachments/assets/4453a6fd-6481-448a-8524-c2b2be2a5137" />
+
+**Expected Result**
+
+<img width="523" height="50" alt="image" src="https://github.com/user-attachments/assets/22193d01-c1e6-425b-8468-02933188b69b" />
