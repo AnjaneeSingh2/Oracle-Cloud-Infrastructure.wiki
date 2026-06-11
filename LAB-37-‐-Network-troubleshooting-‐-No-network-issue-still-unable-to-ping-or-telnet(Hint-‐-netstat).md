@@ -63,4 +63,45 @@ netstat -plan | grep -i 80
 
 **Expected Result**
 
+The application should be in an active state and listening on port 80.
+
+**Validation Step**
+
+Request the user to test connectivity using:
+
+```
+telnet 10.0.0.163 80
+```
+
 <img width="523" height="50" alt="image" src="https://github.com/user-attachments/assets/22193d01-c1e6-425b-8468-02933188b69b" />
+
+* If successful → Proceed to confirmation
+* If unsuccessful → Move to Step 2
+
+**Step 2: Validate OCI Network Security Rules**
+
+**Objective**
+
+Verify that network-level access to port 80 is permitted.
+
+**Procedure**
+
+1. Ensure the following rules are configured:
+
+ * Ingress Rule (Destination Subnet):
+
+Allow TCP port 80 from the source subnet CIDR
+
+<img width="713" height="299" alt="image" src="https://github.com/user-attachments/assets/74a5b986-3325-49b8-a385-0ba9c31cad94" />
+
+ * Egress Rule (Source Subnet):
+
+Allow outbound TCP traffic to destination subnet on port 80
+
+<img width="745" height="246" alt="image" src="https://github.com/user-attachments/assets/d76656aa-df6d-44ad-85ec-645d16765863" />
+
+**Validation Step**
+
+
+
+ 
