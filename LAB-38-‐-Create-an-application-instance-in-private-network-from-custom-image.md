@@ -211,3 +211,4 @@ To verify installation
 ```
 yum list installed unzip curl telnet httpd
 ```
+<img width="831" height="169" alt="image" src="https://github.com/user-attachments/assets/5d2ccf94-5f38-4873-a1cf-1b24c013dc94" />
