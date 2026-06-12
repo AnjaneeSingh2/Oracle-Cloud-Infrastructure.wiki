@@ -148,6 +148,7 @@ yum list installed unzip curl telnet httpd
 ```
 <img width="761" height="143" alt="image" src="https://github.com/user-attachments/assets/224431d9-a8c0-4ea9-a6cc-75bb7fa4d0fb" />
 
+📦 Briefing of Installed Packages
 
 📂 unzip
 
