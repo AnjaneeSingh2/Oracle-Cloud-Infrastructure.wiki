@@ -121,11 +121,31 @@ Custom Images consume storage in the cloud environment.
 Step 1- Install a security software on our instance.
 
 ```
+ yum install unzip
+```
+<img width="798" height="274" alt="image" src="https://github.com/user-attachments/assets/5907f179-c2bf-4bd8-92b5-36dff86bffa9" />
+
+```
 yum install curl
 ```
+<img width="801" height="159" alt="image" src="https://github.com/user-attachments/assets/deba0050-6cd9-4d38-b25b-524cd5c64157" />
+
 ```
 yum install telnet
 ```
+<img width="851" height="684" alt="image" src="https://github.com/user-attachments/assets/59c20218-1784-4e25-aadc-f64b1c1ad8f7" />
+
 ```
 yum install httpd
 ```
+<img width="969" height="559" alt="image" src="https://github.com/user-attachments/assets/996f9db3-5fae-48eb-a055-0168db39b50f" />
+<img width="953" height="901" alt="image" src="https://github.com/user-attachments/assets/05604f07-5fcc-4d2d-b7a7-c1f36a81337b" />
+<img width="934" height="194" alt="image" src="https://github.com/user-attachments/assets/bd0b7ccd-5e87-4a21-bff5-e5ff157d7651" />
+
+To verify installation
+```
+yum list installed unzip curl telnet httpd
+```
+<img width="761" height="143" alt="image" src="https://github.com/user-attachments/assets/224431d9-a8c0-4ea9-a6cc-75bb7fa4d0fb" />
+
+
