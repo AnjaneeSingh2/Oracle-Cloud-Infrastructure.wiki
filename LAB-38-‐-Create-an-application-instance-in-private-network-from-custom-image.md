@@ -149,3 +149,65 @@ yum list installed unzip curl telnet httpd
 <img width="761" height="143" alt="image" src="https://github.com/user-attachments/assets/224431d9-a8c0-4ea9-a6cc-75bb7fa4d0fb" />
 
 
+📂 unzip
+
+**Overview:**  
+`unzip` is a utility used to extract files from compressed `.zip` archives.
+
+**Use Cases:**
+- Extract application packages  
+- Restore backups  
+- Manage compressed files  
+
+🌐 curl
+
+**Overview:**  
+`curl` is a command-line tool used for transferring data to and from servers using multiple protocols.
+
+**Use Cases:**
+* API interaction (HTTP/HTTPS)
+* Download/upload files
+* Test service endpoints
+
+🔌 telnet
+
+**Overview:**  
+`Telnet` is a network diagnostic utility used to test TCP connectivity between systems.
+
+**Use Cases:**
+* Verify if a port is reachable
+* Check service availability
+* Troubleshoot connectivity issues
+
+🌍 httpd (Apache HTTP Server)
+
+**Overview:**  
+`httpd` is the Apache HTTP Server package used to serve web applications and content over HTTP/HTTPS.
+
+**Use Cases:**
+* Host websites
+* Serve static and dynamic content
+* Configure web server environments
+
+Step 2- Create the Custom Image via OCI Console
+
+Once all required applications and configurations have been successfully implemented on the source instance, a **Custom Image** can be created using the OCI Console.
+
+<img width="755" height="388" alt="image" src="https://github.com/user-attachments/assets/2fdeda7f-4eaa-4468-ab33-60ed5861e4df" />
+<img width="947" height="472" alt="image" src="https://github.com/user-attachments/assets/64150b3a-4369-4cf1-9bd6-33ca0ec5ce43" />
+<img width="959" height="392" alt="image" src="https://github.com/user-attachments/assets/b8ab01ce-b557-4df4-8851-aa91543d02f2" />
+
+Step 3- Let's create a New Instance using Custom Image
+
+<img width="740" height="383" alt="image" src="https://github.com/user-attachments/assets/78027eba-b948-4775-97cd-614551746581" />
+<img width="744" height="389" alt="image" src="https://github.com/user-attachments/assets/ca66116b-2ada-4402-8e9c-59cc11aa01e2" />
+<img width="843" height="201" alt="image" src="https://github.com/user-attachments/assets/42919f70-9ef2-48a6-83bd-371353294446" />
+
+Step 4- Validate the Custom Image Configuration
+
+After launching a new instance using the Custom Image, log in to the system and verify that all required software packages and configurations are correctly applied.
+
+To verify installation
+```
+yum list installed unzip curl telnet httpd
+```
