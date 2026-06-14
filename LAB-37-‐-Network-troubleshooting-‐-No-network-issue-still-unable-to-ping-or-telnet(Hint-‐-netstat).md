@@ -52,6 +52,9 @@ systemctl status httpd
 systemctl start httpd
 ```
 ```
+systemctl start httpd
+```
+```
 systemctl status httpd
 ```
 <img width="1031" height="464" alt="image" src="https://github.com/user-attachments/assets/ba71d069-7335-4306-8e4d-f0988c88a23b" />
