@@ -52,7 +52,7 @@ systemctl status httpd
 systemctl start httpd
 ```
 ```
-systemctl start httpd
+systemctl enable httpd
 ```
 ```
 systemctl status httpd
