@@ -76,6 +76,7 @@ Step 6- We can see telnet on port 22 is working now means connection is establis
 Step 7 - To configure the private instance first generate private key on jump server
 
 Now create a directory named Keys
+
 <img width="456" height="105" alt="image" src="https://github.com/user-attachments/assets/3e76f414-f3d4-4fb8-8f63-46450ab41509" />
 
 Step 8 - Now let's create a file named private key in pem format (like privatekey.pem) and paste the key in edit format inside the file
