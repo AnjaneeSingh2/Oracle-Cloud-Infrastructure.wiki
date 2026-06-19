@@ -59,6 +59,8 @@ Use Network Visualizer in scenarios such as:
 * Security rule verification
 * Routing path analysis
 
+<img width="666" height="491" alt="image" src="https://github.com/user-attachments/assets/8c1e1598-dbf1-4606-9c83-4eb5599a6224" />
+
 ## 🪜 Step-by-Step Usage Guide
 
 Step 1- Navigate to Network Visualizer via Networking → Network Command Center → Network Visualizer
