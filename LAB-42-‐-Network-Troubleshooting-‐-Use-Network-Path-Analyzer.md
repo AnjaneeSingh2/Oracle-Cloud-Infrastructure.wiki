@@ -147,7 +147,23 @@ Step 2- Set up Network Path Analyzer policies and select Root Compartment before
 Step 3- Click on Create Path Analysis
 
 <img width="721" height="188" alt="image" src="https://github.com/user-attachments/assets/1cfaeb15-f5c3-4ac7-b0dd-fd7264db9dd8" />
+<img width="953" height="423" alt="image" src="https://github.com/user-attachments/assets/80f57d6b-5330-4dfc-95bf-674eee3ee80e" />
 
+Step 4- Give Source Ip (jump-server) private IP
+
+<img width="700" height="380" alt="image" src="https://github.com/user-attachments/assets/62994511-df41-4712-aa5b-38cb951e32c2" />
+
+Step 5- Give Destination IP (app-server) Private IP
+
+<img width="763" height="386" alt="image" src="https://github.com/user-attachments/assets/8e1895a2-090c-4896-be27-609bc8f8fcd1" />
+
+Step 6 - Select the option bi-directional and then run the analysis.
+
+<img width="927" height="295" alt="image" src="https://github.com/user-attachments/assets/fa78875d-1dc4-4071-b2e2-713c61b627b1" />
+<img width="906" height="442" alt="image" src="https://github.com/user-attachments/assets/df6dafbd-3dd6-4fd3-909c-9851fa6a0682" />
+<img width="922" height="281" alt="image" src="https://github.com/user-attachments/assets/ab4f1926-a7f0-4ada-aee7-8570b0d08204" />
+<img width="948" height="238" alt="image" src="https://github.com/user-attachments/assets/4d016d8e-3ff8-4cea-8e09-626fca782ba4" />
+<img width="932" height="275" alt="image" src="https://github.com/user-attachments/assets/223f8794-b0a7-490b-9df0-9da89ca9c6ac" />
 
 
 
