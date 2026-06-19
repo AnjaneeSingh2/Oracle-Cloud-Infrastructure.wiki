@@ -81,6 +81,28 @@ Now create a directory named Keys
 
 Step 8 - Now let's create a file named private key in pem format (like privatekey.pem) and paste the key in edit format inside the file
 
+<img width="559" height="81" alt="image" src="https://github.com/user-attachments/assets/b2b540df-de8d-4bf8-a005-0b67e546ede5" />
+<img width="710" height="1018" alt="image" src="https://github.com/user-attachments/assets/544e89a3-7f97-4e09-bf6e-98243bdb143b" />
+<img width="661" height="87" alt="image" src="https://github.com/user-attachments/assets/c698355b-2fa0-4f16-a337-a01b77378ba7" />
+
+Step 9 - To check location of our private key and grant it read and write access give
+
+```
+pwd
+```
+
+```
+chmod 600 privatekey.pem
+```
+<img width="675" height="254" alt="image" src="https://github.com/user-attachments/assets/cbad2a32-4417-44e8-b437-5c2d8dd6db90" />
+
+Step 10 - Now, try to access the private application server(app-server) by executing the following command.
+
+```
+ssh -i /root/keys/privatekey.pem opc@10.0.1.87
+```
+
+<img width="761" height="180" alt="image" src="https://github.com/user-attachments/assets/6a5b660b-43cf-4540-a4f0-bc0f2b2f5b3a" />
  
 
 
