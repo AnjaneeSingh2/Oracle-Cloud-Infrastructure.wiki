@@ -179,7 +179,9 @@ terraform.tfstate
 6. terraform destroy   # Cleanup resources
 ```
 
+## Steps to Create Instance via Terraform & Stack
 
+Step 1- Create Instance via OCI console and the last page select the option "Save as stack"
 
 
 
