@@ -265,14 +265,28 @@ Next, update your Terraform provider block to include the path to this private k
 
 <img width="215" height="296" alt="image" src="https://github.com/user-attachments/assets/ffdfbc72-49c3-4f30-b325-32e8ff3a423c" />
 <img width="760" height="332" alt="image" src="https://github.com/user-attachments/assets/32f60864-9254-4d53-85d6-e9bc9a4a83c8" />
-<img width="772" height="444" alt="image" src="https://github.com/user-attachments/assets/10d05dcc-2460-446f-8df6-00f531638db8" />
+<img width="1537" height="806" alt="image" src="https://github.com/user-attachments/assets/1360c08d-7e60-4958-aa93-2fed0796db97" />
 <img width="761" height="440" alt="image" src="https://github.com/user-attachments/assets/1d505243-8d42-43dd-8afd-866e1ef3f2c9" />
 
 again terraform plan command will stuck
 
 Now add this line
 
+<img width="1152" height="256" alt="image" src="https://github.com/user-attachments/assets/2387fad1-6c9f-4492-bcd7-e1cafa09873d" />
 
+Step 11- create a new file in code editor with name privatekey.pem and add the pv key
+
+<img width="1172" height="543" alt="image" src="https://github.com/user-attachments/assets/ee025232-c6b5-42c9-a1a7-78e3a906dab2" />
+
+Step 12- Execute terraform apply, review the plan, and type yes to confirm. This will successfully provision your OCI resources using the API key authentication method.
+**Earlier it was not working because didn't had setting auth = "APIKey" in the OCI provider configuration resolved the issue and Terraform was able to generate the execution plan successfully.**
+
+<img width="1524" height="261" alt="image" src="https://github.com/user-attachments/assets/6e57be66-3661-4559-a80c-643b72dca344" />
+<img width="785" height="172" alt="image" src="https://github.com/user-attachments/assets/d6d87369-bf79-4be2-ba13-5b1f88848611" />
+<img width="1484" height="138" alt="image" src="https://github.com/user-attachments/assets/5b18b197-c38a-43c2-82cd-82f678b86b6e" />
+<img width="1485" height="262" alt="image" src="https://github.com/user-attachments/assets/35812034-883d-4eac-860e-8994b351eb81" />
+
+Step 13- Our instance has been successfully created let's validate via console
 
 
 
