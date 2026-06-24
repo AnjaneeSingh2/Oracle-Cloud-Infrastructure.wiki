@@ -272,7 +272,7 @@ again terraform plan command will stuck
 
 Now add this line
 
-<img width="1152" height="256" alt="image" src="https://github.com/user-attachments/assets/2387fad1-6c9f-4492-bcd7-e1cafa09873d" />
+<img width="1524" height="261" alt="image" src="https://github.com/user-attachments/assets/6e57be66-3661-4559-a80c-643b72dca344" />
 
 Step 11- create a new file in code editor with name privatekey.pem and add the pv key
 
@@ -288,12 +288,84 @@ Step 12- Execute terraform apply, review the plan, and type yes to confirm. This
 
 Step 13- Our instance has been successfully created let's validate via console
 
+<img width="739" height="140" alt="image" src="https://github.com/user-attachments/assets/51958168-2333-493c-83e8-86634d71ca2b" />
 
+Step 14- Modify your existing Terraform script to deploy a database server in a private subnet by ensuring the instance is created without a public IP, using a private subnet configuration. Update the VNIC settings (assign_public_ip = false), verify the subnet is private, and reuse the existing script structure to provision the new instance entirely through Terraform without relying on the OCI Console.
 
+<img width="764" height="396" alt="image" src="https://github.com/user-attachments/assets/fb387835-da95-440e-be2b-602674278dd1" />
+<img width="777" height="323" alt="image" src="https://github.com/user-attachments/assets/b36b6a06-93d6-4803-97e4-ed2ed12dde1a" />
 
+Step 15- Remove the duplicate provider "oci" block from this file because Terraform treats all .tf files in the same directory as a single configuration, and only one default provider definition is allowed. Keeping multiple provider blocks will cause a Duplicate Provider Configuration error.
+Also, assign a unique Terraform resource name for the instance (used internally in code, not the OCI Console display name), and save the updated file.
 
+<img width="481" height="126" alt="image" src="https://github.com/user-attachments/assets/3ff542ee-6fc1-4654-8c73-80cc55bc8e91" />
+<img width="734" height="71" alt="image" src="https://github.com/user-attachments/assets/d70658f0-5638-459c-8c75-19569dbc5522" />
+<img width="720" height="106" alt="image" src="https://github.com/user-attachments/assets/d347eeee-790e-4555-82e5-9d069496b4e7" />
 
+Terraform Apply
 
+<img width="728" height="160" alt="image" src="https://github.com/user-attachments/assets/e0c7887f-e1a0-4cc7-90ed-71cbb0835eaf" />
+<img width="916" height="323" alt="image" src="https://github.com/user-attachments/assets/be654594-75c2-40c2-9034-15156bf5e46a" />
+
+Step 16 - Instance has been created successfully let's validate from console
+
+<img width="760" height="133" alt="image" src="https://github.com/user-attachments/assets/2397f933-e58e-4d12-95eb-fd20156d2388" />
+
+## ✅ Destroying a Specific Resource
+
+Before running terraform destroy, always preview what will be deleted using:
+
+```
+terraform plan -destroy
+```
+This command shows all resources Terraform plans to remove based on the current state file (terraform.tfstate).
+
+✅ Why This Is Important
+
+* Terraform tracks all resources in a single state file
+* Running terraform destroy will delete everything in that state
+* Example: If your setup has both:
+          * Terraform Server
+          * Database Server
+
+👉 **Then terraform destroy will remove both instances**
+
+Preview deletion:
+
+```
+terraform plan -destroy
+```
+
+<img width="730" height="149" alt="image" src="https://github.com/user-attachments/assets/f27c1b2c-90bf-47ba-be02-47684f9776b4" />
+
+Then execute:
+```
+terraform destroy
+```
+
+<img width="734" height="143" alt="image" src="https://github.com/user-attachments/assets/84eb5961-fa08-48c4-921a-1b8f4bb12fbb" />
+<img width="672" height="58" alt="image" src="https://github.com/user-attachments/assets/55df097f-3651-42f2-a485-014e9227d2e6" />
+<img width="735" height="67" alt="image" src="https://github.com/user-attachments/assets/d6a33324-c9c2-4d3e-8622-d35c6811559a" />
+
+If you need to delete only one resource during lab practice, use the -target option:
+
+```
+terraform destroy -target=oci_core_instance.database_server
+```
+👉 **This command will destroy only the database_server instance, keeping all other resources unchanged.**
+
+✅ Another Example
+
+```
+terraform destroy -target=oci_core_instance.terraform_server
+```
+👉 **Only the terraform_server instance will be removed**.
+
+### ✅ Why This Is Important
+
+* Review what will be deleted before execution
+* Avoid deleting unintended resources
+* Helps practice safe Terraform usage
 
 
 
