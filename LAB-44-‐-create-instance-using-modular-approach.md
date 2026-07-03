@@ -59,11 +59,12 @@ A common question arises regarding the replication of authentication keys, such 
 
 ```
 provider "oci" {
-  tenancy_ocid     = var.tenancy_ocid
-  user_ocid        = var.user_ocid
-  fingerprint      = var.fingerprint
+  auth             = "APIKey"
+  tenancy_ocid     = "var.tenancy_ocid"
+  user_ocid        = "var.user_ocid"
+  fingerprint      = "var.fingerprint"
   private_key_path = "./privkey.pem"   # Strict localized context
-  region           = var.region
+  region           = "var.region"
 }
 ```
 
