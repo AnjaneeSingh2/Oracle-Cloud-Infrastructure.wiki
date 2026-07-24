@@ -95,9 +95,9 @@ To enforce strict isolation during initial provisioning, the Route Table is crea
 > * **Outbound Internet:** Route `0.0.0.0/0` via **NAT Gateway** for secure OS patch downloads without exposing public IP addresses.
 > * **Hub / On-Premises Interconnect:** Route target ranges (e.g., `10.0.0.0/24`) via **DRG** or **LPG** to establish private inter-VCN peering.
 
-## 7. Security Rules Design (`app_spoke_sl`)
+## 7. Security Rules Design 
 
-The Security List acts as a stateful virtual firewall attached directly to `app_pvt_subnet`.
+The Security List acts as a stateful virtual firewall attached directly to `app_private_subnet`.
 
 ### 📥 Ingress Rules (Incoming Traffic)
 
