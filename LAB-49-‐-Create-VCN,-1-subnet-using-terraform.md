@@ -5,7 +5,7 @@ Step 1- Click on Create Virtual Cloud Network and click on save as stack to get 
 <img width="959" height="434" alt="image" src="https://github.com/user-attachments/assets/b54dc1ab-361c-4f96-8be5-7a08ace86a41" />
 <img width="755" height="434" alt="image" src="https://github.com/user-attachments/assets/806bb876-7a77-426c-92fa-54c2f2b0be51" />
 
-Step 2- Create template Directory Network
+Step 2- Create template Directory terraform_network_template
 
 <img width="141" height="184" alt="image" src="https://github.com/user-attachments/assets/964409b6-0904-4a0c-9997-bbb53f122e0a" />
 
