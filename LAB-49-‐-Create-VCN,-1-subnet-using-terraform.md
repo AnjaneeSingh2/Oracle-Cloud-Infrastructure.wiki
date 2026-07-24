@@ -79,11 +79,9 @@ A uniform prefix-based naming structure is applied across all OCI network primit
 | Primitive Type | Planned Name | Target Environment | Scope |
 | :--- | :--- | :--- | :--- |
 | **VCN** | `app_spoke_vcn` *(or `amazon_vcn`)* | Application Layer | Regional |
-| **Private Subnet** | `app_pvt_subnet` | Application Compute | Regional |
-| **Route Table** | `app_spoke_rt` | Custom Route Table | Regional |
-| **Security List** | `app_spoke_sl` | Stateful Ruleset | Regional |
-
-## 6. Route Table Specification (`app_spoke_rt`)
+| **Private Subnet** | `app_private_subnet` | Application Compute | Regional |
+| **Route Table** | `app_spoke_route_table` | Custom Route Table | Regional |
+| **Security List** | `app_spoke_security_list` | Stateful Ruleset | Regional |
 
 ### Current Phase (Isolated Baseline)
 
@@ -483,4 +481,5 @@ Step 8- Verify Resources in OCI Console
 
 <img width="890" height="395" alt="image" src="https://github.com/user-attachments/assets/17ed43ca-d0b5-4ab9-81ec-291ca4871a29" />
 <img width="884" height="373" alt="image" src="https://github.com/user-attachments/assets/f1c8967b-9f0f-4f9b-bea7-1c3b94b595cb" />
-<img width="902" height="429" alt="image" src="https://github.com/user-attachments/assets/6b300122-05f0-493a-a712-e789c4ad2e3a" />
+<img width="956" height="388" alt="image" src="https://github.com/user-attachments/assets/d4d72d28-1cef-4ac2-97ec-8a88c8685d59" />
+<img width="911" height="287" alt="image" src="https://github.com/user-attachments/assets/9cb8653a-95f7-44a0-ad5a-837bf26e729c" />
