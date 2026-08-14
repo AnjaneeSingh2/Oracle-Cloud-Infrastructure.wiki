@@ -1,7 +1,14 @@
 # Dynamic Routing Gateway (DRG) Overview
 
 > [!NOTE]
-> This documentation outlines the core concepts, routing mechanics, and architectural topology for using Dynamic Routing Gateways (DRG) within Oracle Cloud Infrastructure (OCI).
+> This document demonstrates the implementation of a Hub-and-Spoke network architecture using Oracle Cloud Infrastructure (OCI) Dynamic Routing Gateway (DRG). The objective is to establish secure private connectivity between two Virtual Cloud Networks (VCNs) located in different compartments, enabling communication between resources without traversing the public internet.
+
+In this setup:
+
+* **MANUAL_VCN** acts as the **Hub VCN**, hosted in the HUB_NETWORK_COMPARTMENT.
+* **AMAZON_VCN** acts as the **Spoke VCN**, hosted in the AMAZON_NETWORK_COMPARTMENT.
+* A **Dynamic Routing Gateway (DRG)** serves as the central routing component, providing transit connectivity between the Hub and Spoke networks.
+* A **Bastion Server** in the Hub VCN is used to validate connectivity to a private instance located in the Spoke VCN.
 
 ## 🌐 Executive Overview
 
