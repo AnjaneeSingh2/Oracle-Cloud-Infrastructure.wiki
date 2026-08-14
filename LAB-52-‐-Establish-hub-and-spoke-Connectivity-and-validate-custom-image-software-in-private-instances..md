@@ -278,3 +278,11 @@ ssh -i ~/.ssh/pvtkey.pem opc@10.0.0.117
 
 Step 5 - Validate the Custom Image Software
 
+After launching a new instance using the Custom Image, log in to the system and verify that all required software packages and configurations are correctly applied.
+
+To verify installation
+
+```
+ yum list installed unzip curl
+```
+<img width="944" height="79" alt="image" src="https://github.com/user-attachments/assets/affd1a6a-daee-47df-a5f0-3755debca1f0" />
