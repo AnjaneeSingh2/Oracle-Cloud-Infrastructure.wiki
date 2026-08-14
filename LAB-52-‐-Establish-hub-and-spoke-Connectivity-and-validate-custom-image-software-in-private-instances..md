@@ -274,3 +274,7 @@ Step 4- SSH from Bastion Server to the Private Instance
 ```
 ssh -i ~/.ssh/pvtkey.pem opc@10.0.0.117
 ```
+<img width="761" height="180" alt="image" src="https://github.com/user-attachments/assets/97aa9ded-c4da-4ca3-bff6-48fb207a452b" />
+
+Step 5 - Validate the Custom Image Software
+
