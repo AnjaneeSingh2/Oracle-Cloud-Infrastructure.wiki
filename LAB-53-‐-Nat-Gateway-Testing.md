@@ -21,8 +21,11 @@ When a compute instance in a private subnet initiates an outbound network reques
 ### 🛠️ Key Architectural Capabilities
 
 * 🔒 **One-Way Statefulness**: Supports client-initiated outbound connections (TCP, UDP, ICMP) while preventing internet hosts from establishing direct sessions back to the instance.
+
 *🛡️ **Network Isolation**: Eliminates the need to assign public IPs to instances within the `10.0.0.0/16` space, keeping private resources isolated.
+
 ⚡ **Managed Redundancy**: Operates as a cloud-managed service with built-in fault tolerance across Availability Domains and automatic scaling.
+
 🏷️ **Reserved Public IP Support**: Can be provisioned with a static reserved public IP, enabling external partners to whitelist your outbound egress traffic.
 
 ### 📋 Essential Configuration Matrix
@@ -50,9 +53,8 @@ Since the ping test was unsuccessful, verify whether a default route (0.0.0.0/0)
 
 Step 3- In the OCI Console:
 
-``
 VCN → Private Subnet → Route Table
-```
+
 <img width="803" height="440" alt="image" src="https://github.com/user-attachments/assets/031a457c-917c-4684-ae79-0023427fcfaa" />
 
 If there is no `0.0.0.0/0` route, the Private Instance does not have a route to the Internet.
@@ -70,9 +72,8 @@ Step 5- Create the NAT Gateway
 
 After reviewing the current connectivity, Route Table, and Security List/NSG configuration, the next step is to create a NAT Gateway to enable outbound internet access for resources in the private subnet.
 
-```
 VCN → Resources → NAT Gateways
-```
+
 <img width="959" height="474" alt="image" src="https://github.com/user-attachments/assets/2f28b6d2-00f7-4c49-ac31-d41682ea2996" />
 <img width="772" height="268" alt="image" src="https://github.com/user-attachments/assets/2d6634e8-da14-42b5-8691-a97dd94887f2" />
 
@@ -82,18 +83,19 @@ Now we need to tell the Private Subnet to send Internet-bound traffic through th
 
 Go to:
 
-```
 VCN → Private Subnet → Route Table → Route Rules → Add Route Rules
-```
+
 <img width="955" height="440" alt="image" src="https://github.com/user-attachments/assets/9f1cc9f5-046b-4a93-99c6-2ed026264a6a" />
 <img width="791" height="391" alt="image" src="https://github.com/user-attachments/assets/c149042e-cc28-4ea7-966f-65677db6fa7b" />
 
 Step 7- Check the Internet Connectivity
 
 After configuring the NAT Gateway and adding the `0.0.0.0/0` route to the Private Subnet's Route Table, verify internet connectivity from the private instance.
+
 ```
 ping google.com
 ```
+
 <img width="549" height="190" alt="image" src="https://github.com/user-attachments/assets/ae9f28c5-a6a5-4f4f-9940-a99e80297211" />
 
 The ping is now successful, and we receive replies from google.com
@@ -103,6 +105,7 @@ Step 8- Let's Install a Package to Verify Outbound Connectivity
 ```
 yum install -y oracle-database-preinstall-19c
 ```
+
 <img width="953" height="562" alt="image" src="https://github.com/user-attachments/assets/97bb2424-e4b2-46f2-af1a-645dde9a7a40" />
 <img width="947" height="455" alt="image" src="https://github.com/user-attachments/assets/e9f67c3c-d77a-4fe5-b06c-8dad8e75d559" />
 
@@ -125,6 +128,5 @@ yum install -y oracle-database-preinstall-19c
      ↓
 Package Installation Success ✅
 ```
-
 
 
