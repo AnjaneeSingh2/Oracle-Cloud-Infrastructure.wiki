@@ -286,6 +286,73 @@ ssh -i <private-key> opc@<private-instance-private-ip>
 ```
 Step 2- After logging in to the Private Instance, verify the existing backup files.
 
+Expected Result:
+
+The existing backup files should be displayed with their file name, size, and timestamp.
+
+<img width="830" height="136" alt="image" src="https://github.com/user-attachments/assets/dd93bc58-d572-47cd-8014-0f36e48cb21e" />
+
+Step 3- Push the Backup Files to the Bucket
+
+Upload the backup file from the Private Instance to the Object Storage bucket using the OCI CLI.
+
+```
+oci os object put -bn <bucket_name> --file <file_path>
+```
+<img width="917" height="101" alt="image" src="https://github.com/user-attachments/assets/809a8a31-5962-4ad4-954a-f7c9ba81a1b6" />
+
+Step 4- Check the Route Table associated with the Private Subnet to verify whether a route to the Oracle Services Network through the Service Gateway is configured.
+
+``
+In OCI Console: VCN → Private Subnet → Route Table → Route Rules
+```
+Look for a route similar to:
+
+```
+Destination: All <Region> Services in Oracle Services Network
+
+Target: Service Gateway
+```
+<img width="806" height="470" alt="image" src="https://github.com/user-attachments/assets/446314d2-c3ff-4b50-a6dc-3319d36da59e" />
+
+We can see the required Service Gateway route is not present in the Route Table.
+
+Step 5- Create a Service Gateway in the VCN.
+```
+In OCI Console: VCN → Resources → Service Gateways → Create Service Gateway
+```
+<img width="800" height="267" alt="image" src="https://github.com/user-attachments/assets/537b2a37-7174-4a64-b18a-f80f55bbb043" />
+<img width="959" height="476" alt="image" src="https://github.com/user-attachments/assets/4aab860c-1125-49ab-9c3a-4c93d7bfae5a" />
+<img width="802" height="253" alt="image" src="https://github.com/user-attachments/assets/20badd78-9644-4833-a3f1-75f0daa8879f" />
+
+The Service Gateway is created successfully and its status shows Available.
+
+Step 6 - Configure the Route Table associated with the Private Subnet to use the Service Gateway.
+
+In OCI Console: VCN → Private Subnet → Route Table → Route Rules → Add Route Rules
+
+<img width="956" height="478" alt="image" src="https://github.com/user-attachments/assets/f8ce3bd1-f828-4bf9-abe5-babf1541fecf" />
+<img width="804" height="452" alt="image" src="https://github.com/user-attachments/assets/9d0be1a0-e9f3-45ea-9a94-215193713741" />
+
+Step 7- After configuring the Service Gateway and adding the required route to the Route Table, upload the backup file from the Private Instance to the Object Storage bucket using the OCI CLI.
+```
+oci os object put -bn <bucket_name> --file <file_path>
+```
+<img width="494" height="128" alt="image" src="https://github.com/user-attachments/assets/ebd96e7b-08b8-4fb7-9e69-866dd1416cf6" />
+<img width="830" height="130" alt="image" src="https://github.com/user-attachments/assets/79e3158b-793b-49c6-8f1c-9d9a01526a89" />
+
+After configuring the Service Gateway and the required Route Table rule, the Private Instance successfully accessed Object Storage and the backup file was uploaded successfully.
+
+Step 8- erify that the backup file has been successfully uploaded to the Object Storage bucket.
+
+```
+In OCI Console: Object Storage → Buckets → Select the Bucket → Objects
+```
+Check whether the uploaded backup file is present in the bucket.
+
+<img width="956" height="481" alt="image" src="https://github.com/user-attachments/assets/f8b3d232-d3da-4a20-8139-b8bd59ddfe06" />
+
+
 
 
 
