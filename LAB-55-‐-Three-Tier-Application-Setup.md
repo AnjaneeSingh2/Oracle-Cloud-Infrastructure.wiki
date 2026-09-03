@@ -166,3 +166,5 @@ A 3-tier model prevents mass security failures through Defense-in-Depth—it sto
 * **Enforces Centralized Sanitization**: Because all database queries must pass through the Application Tier, developers can enforce parameterized queries, ORMs, and strict input-validation rules in one place to neutralize **SQL Injection** before it hits the database.
 * **Hides Database Endpoints**: The Database Layer runs on a private subnet with no public IP address, blocking external brute-force, port-scanning, and automated exploit scanners from discovering database ports like `3306` (MySQL) or `5432` (PostgreSQL).
 * **Restricts Privileges via IAM**: In cloud environments, the Presentation Tier is granted zero access permissions to data storage. Only the Application Tier holds restricted roles to interact with specific database tables.
+
+## Create first Application on Bastion server(ITSM Application)
