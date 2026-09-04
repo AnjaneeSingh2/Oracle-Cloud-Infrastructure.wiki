@@ -167,4 +167,130 @@ A 3-tier model prevents mass security failures through Defense-in-Depth—it sto
 * **Hides Database Endpoints**: The Database Layer runs on a private subnet with no public IP address, blocking external brute-force, port-scanning, and automated exploit scanners from discovering database ports like `3306` (MySQL) or `5432` (PostgreSQL).
 * **Restricts Privileges via IAM**: In cloud environments, the Presentation Tier is granted zero access permissions to data storage. Only the Application Tier holds restricted roles to interact with specific database tables.
 
-## Create first Application on Bastion server(ITSM Application)
+### Web Application Firewall (WAF)
+
+A Web Application Firewall (WAF) is a security barrier designed specifically to protect web applications and APIs from malicious internet traffic.
+
+Unlike standard firewalls that filter general network traffic (ip addresses and ports), a WAF inspects Layer 7 (Application Layer) traffic—analyzing HTTP and HTTPS web requests before they reach your web servers.
+
+**Core Responsibilities**
+
+* **Blocks Common Attacks**: Filters out malicious requests, including SQL Injection (database tampering), Cross-Site Scripting (XSS) (script hijacking), and CSRF.
+* **Covers OWASP Top 10**: Delivers a baseline defense against the web's most critical security risks.
+* **Stop Malicious Bots**: Blocks credential stuffing, scrapers, and automated botnets.
+* **Layer 7 DDoS Protection**: Shields app servers from high-volume HTTP floods intended to crash the application.
+
+**Where It Fits in the Architecture**
+
+A WAF sits directly at the outer edge of your infrastructure as a reverse proxy, filtering incoming requests before they reach your Load Balancer or Application Servers:
+
+<img width="580" height="64" alt="image" src="https://github.com/user-attachments/assets/7ce000a7-24a0-41f3-8c39-f847150d57e3" />
+
+By intercepting attacks early, the WAF prevents malicious traffic from consuming application resources or exploiting code vulnerabilities.
+
+### OCI Application Traffic Flow
+
+```
+[ Client / User ]
+        │
+        │ https://myapplication.com (DNS -> Public IP)
+        ▼
+ ┌──────────────┐
+ │   OCI WAF    │  ◄── Layer 7 Inspection (SQLi, XSS, Bot filtering)
+ └──────┬───────┘
+        │ (Valid Traffic)
+        ▼
+ ┌──────────────┐
+ │ Public Load  │  ◄── SSL Termination & Health Checks
+ │   Balancer   │      (Port 80 / 443 Listener)
+ └──────┬───────┘
+        │
+   [ Internet Gateway / Public Subnet ]
+ ═══════╪═════════════════════════════════════════════════ Boundary
+   [ VCN / Private Subnets ]
+        │
+        ├───────────────────────────┐
+        ▼                           ▼
+ ┌──────────────┐            ┌──────────────┐
+ │ App Server 1 │            │ App Server 2 │  (Private App Subnet)
+ └──────┬───────┘            └──────┬───────┘
+        │                           │
+        └─────────────┬─────────────┘
+                      │ Security List / NSG Rules
+                      │ (Port 1521 / 3306 / 5432)
+                      ▼
+             ┌─────────────────┐
+             │ Database Server │  (Private DB Subnet)
+             └─────────────────┘
+```
+
+## Provisioning Multi-Tier Subnets, Route Tables, and Custom Security Lists
+
+* Created three separate subnets for the three-tier architecture:
+
+<img width="788" height="335" alt="image" src="https://github.com/user-attachments/assets/eee81779-da70-4f97-a1fe-859574390623" />
+
+* Created a dedicated route table and custom security list for each subnet and attached them to their respective subnets.
+
+<img width="800" height="296" alt="image" src="https://github.com/user-attachments/assets/09872456-8479-4453-8467-bfeca342d412" />
+<img width="803" height="279" alt="image" src="https://github.com/user-attachments/assets/c28dedd9-d5dc-4ae8-9538-6a12325b2f15" />
+
+### Provisioning the Public Load Balancer
+
+Created a public load balancer in the [Web_Subnet] to distribute incoming client traffic across the web tier instances.
+
+<img width="955" height="408" alt="image" src="https://github.com/user-attachments/assets/8c3c3562-b9bc-4f8f-96e1-1b1f84dc432f" />
+<img width="935" height="480" alt="image" src="https://github.com/user-attachments/assets/4efd632d-3fb2-4bb6-83a5-2d2add9f2b83" />
+<img width="956" height="438" alt="image" src="https://github.com/user-attachments/assets/87bac2d2-9f58-410c-8762-eb86d2900d19" />
+<img width="958" height="356" alt="image" src="https://github.com/user-attachments/assets/55fd5bc9-b752-4650-bc35-93229b9f3e41" />
+<img width="953" height="389" alt="image" src="https://github.com/user-attachments/assets/fdead3cf-a376-4c2a-8182-8219f3c7b80d" />
+<img width="772" height="455" alt="image" src="https://github.com/user-attachments/assets/b32a4e22-27bb-4f65-8f9f-1a3c2762e111" />
+<img width="764" height="445" alt="image" src="https://github.com/user-attachments/assets/c59d9573-9c5f-4ee0-9429-d20c45e5013b" />
+<img width="957" height="299" alt="image" src="https://github.com/user-attachments/assets/0139414a-ae9d-4973-a6e9-9e121c91ec18" />
+<img width="956" height="348" alt="image" src="https://github.com/user-attachments/assets/83a2c744-c169-4b7b-abab-38da20238709" />
+<img width="954" height="404" alt="image" src="https://github.com/user-attachments/assets/2c402a9c-db70-4bdd-b4b3-ad8cd216b758" />
+Log retention period for non-prod one month and for prod three month
+<img width="935" height="407" alt="image" src="https://github.com/user-attachments/assets/7b2e93ae-8b40-4b6e-ac5e-6fbe88e71a1b" />
+<img width="954" height="296" alt="image" src="https://github.com/user-attachments/assets/78c61fff-f9ab-404f-8374-417171451061" />
+<img width="956" height="484" alt="image" src="https://github.com/user-attachments/assets/a807bc3c-d4e9-4ae8-a5ed-e87a091d01f8" />
+
+load balancer is now created and showing the backend server health as critical
+
+<img width="799" height="467" alt="image" src="https://github.com/user-attachments/assets/07da190f-bc89-4bfe-a177-ccf5ecd1642b" />
+
+now when I am am opening the public ip of load balancer on browser it is giving an error mentioned below
+
+<img width="959" height="534" alt="image" src="https://github.com/user-attachments/assets/3eb782ad-57af-418d-896c-03b06d5feb50" />
+
+Let's Troubleshoot to fix our load balancer
+
+first we will check in that VCN(hub_network) internet gateway is there or not if not create it
+
+<img width="791" height="260" alt="image" src="https://github.com/user-attachments/assets/eba4a5ee-637b-464e-907d-971b13d10330" />
+
+now attach internet gateway to route rule of web subnet custom route table [web_route_table]
+
+<img width="799" height="445" alt="image" src="https://github.com/user-attachments/assets/a863b89d-bc28-40b1-b838-1eae362bb962" />
+
+now again check the url and its still showing the same error
+
+<img width="959" height="533" alt="image" src="https://github.com/user-attachments/assets/89877c7c-4192-4757-b94a-a8ddf14a1402" />
+
+Lets validate, whether my web subnet custom security list is listening ingress on port 80 or not
+
+<img width="952" height="495" alt="image" src="https://github.com/user-attachments/assets/fa7501e7-b057-4773-84db-43bcd9fee844" />
+<img width="798" height="379" alt="image" src="https://github.com/user-attachments/assets/a82b2427-c6d7-4b6b-8957-a6b40f301b8c" />
+
+now again checked the url and found that its still not running but the error is changed now its showing 502 bad gateway
+
+<img width="959" height="539" alt="image" src="https://github.com/user-attachments/assets/ad2e6fac-8e26-4b6a-a8d5-94746eeb424e" />
+
+
+
+
+
+
+
+
+
+
