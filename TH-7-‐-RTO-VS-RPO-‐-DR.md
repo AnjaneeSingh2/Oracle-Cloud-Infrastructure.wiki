@@ -102,7 +102,7 @@ PRIMARY REGION (Active)
 * **Database Layer**: Configure continuous WAL (Write-Ahead Log) streaming or asynchronous replication from the primary region to a secondary disaster recovery region, maintaining a lag metric $< 15$ minutes.
 * **File Storage**: Utilize cross-region storage replication with event-driven object versioning enabled.
 
-2.** Meeting the RTO (1 Hour)**:
+2.**Meeting the RTO (1 Hour)**:
 
 * **Infrastructure Automation**: Maintain pre-provisioned infrastructure templates using Infrastructure-as-Code (Terraform / CloudFormation) or run a warm standby footprint.
 
