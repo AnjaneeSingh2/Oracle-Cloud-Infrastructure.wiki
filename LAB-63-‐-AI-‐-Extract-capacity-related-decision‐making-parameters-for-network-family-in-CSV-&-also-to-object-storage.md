@@ -43,6 +43,6 @@ Load balancing | Load Balancer, Network Load Balancer
 <img width="631" height="205" alt="image" src="https://github.com/user-attachments/assets/93ff26be-28e0-45c4-b795-8c3382e8f50e" />
 <img width="959" height="488" alt="image" src="https://github.com/user-attachments/assets/0ca2fc54-7b45-4b8c-8202-e7e9ab13e84b" />
 <img width="950" height="208" alt="image" src="https://github.com/user-attachments/assets/9d334ce4-1340-4437-8e5a-8e25944cc106" />
-
+<img width="950" height="208" alt="image" src="https://github.com/user-attachments/assets/fc4553c1-f1b7-4e92-b817-b1756978a4cf" />
 
 **Note : For python script refer to codes section and the file is named as oci_vcn_inventory.py**
