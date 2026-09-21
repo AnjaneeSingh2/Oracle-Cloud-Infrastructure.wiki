@@ -24,7 +24,7 @@ Step 3- Configure Budget Details
 
 * 📝 **Name**: Provide a clear name (e.g., prod-monthly-budget).
 * 📄 **Description**: (Optional) Describe the purpose or owner of this budget.
-* 🎯 **Target Type**: Choose **Compartment **or **Cost Tracking Tag**.
+* 🎯 **Target Type**: Choose **Compartment** or **Cost Tracking Tag**.
 * 📁 **Target Compartment**: Select the specific compartment to monitor.
 * 🔄 **Processing Period**: Choose **Monthly** (resets on the 1st of each month).
 * 💵 **Monthly Budget Amount**: Enter your spending limit in your local currency (e.g., 100).
