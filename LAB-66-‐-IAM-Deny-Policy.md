@@ -132,10 +132,19 @@ The above would block **all** access to compartment X, including for the person 
 Deny policies are **disabled by default** and must be turned on once per tenancy.
 
 1. Go to **Identity & Security → Policies** in the OCI Console.
+
+<img width="959" height="437" alt="image" src="https://github.com/user-attachments/assets/52cd9ce2-693a-43b2-8fa0-f34099293826" />
+
 2. From the **Actions** menu, select **Policy Settings**.
+
+<img width="959" height="377" alt="image" src="https://github.com/user-attachments/assets/bd932e0a-aff2-4dee-b9e5-956fdd466a32" />
+
 3. Click **Enable IAM Deny Policy**.
 4. ⚠️ **Read carefully:** enabling this feature is **permanent** — it cannot be turned off once enabled. You can only restrict it further with additional deny policies.
 5. Confirm by selecting **Enable**.
+
+<img width="767" height="425" alt="image" src="https://github.com/user-attachments/assets/40d5d4f2-729d-43ca-a3ca-7538abcc51a8" />
+
 6. When prompted, select **Yes** to let OCI automatically create a default system deny policy:
 
 ```text
@@ -144,6 +153,7 @@ deny any-user to manage policies in tenancy where all {
   request.principal.id!='[your-ocid]'
 }
 ```
+<img width="768" height="202" alt="image" src="https://github.com/user-attachments/assets/c5e52083-3366-44a9-bb67-b548606c275f" />
 
    This default policy ensures that **only** the admin who enabled the feature and members of the default administrators group can author further deny policies. 🔑
 
@@ -177,6 +187,10 @@ deny group SampleGroup to manage policies in tenancy where target.policy.type = 
 3. Click **Create Policy**.
 4. Give it a **name** and **description** 📝.
 5. Toggle to the **manual editor** (or policy builder, if available) and paste your `deny` statement(s).
+
+<img width="959" height="289" alt="image" src="https://github.com/user-attachments/assets/c8968948-0950-405d-bb78-5ec82e995864" />
+<img width="944" height="248" alt="image" src="https://github.com/user-attachments/assets/ccf488d8-3154-4a13-9d7b-58c127ae106f" />
+
 6. Click **Create**.
 
 **Results:** ✅ The policy details page shows the OCID, the compartment it applies to, and the creation date.
