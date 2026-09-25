@@ -1,18 +1,7 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>🌐 Prepare DR &amp; Establish Inter-Region Hub Connectivity Using DRG and RPC</h1>
-<blockquote>
-<p>🧪 <strong>Hands-on OCI Lab:</strong> Build a Disaster Recovery (DR) environment in a secondary region and connect it privately to the primary region over the <strong>OCI backbone network</strong>.</p>
-</blockquote>
-<p><img src="https://img.shields.io/badge/Cloud-OCI-red" alt="Cloud">
-<img src="https://img.shields.io/badge/Topic-Disaster%20Recovery-blue" alt="Topic">
-<img src="https://img.shields.io/badge/Networking-DRG%20%7C%20RPC-orange" alt="Networking">
-<img src="https://img.shields.io/badge/Lab-Completed-brightgreen" alt="Status"></p>
-<hr>
-<blockquote>
+# 🌐 Prepare DR & Establish Inter-Region Hub Connectivity Using DRG and RPC
 
 > [!NOTE]
-> 📝 **Lab Note:** For this lab, **Ashburn** was used as the **Primary** region and **Hyderabad** as the **DR (Secondary)** region, because Hyderabad had already been subscribed for testing and learning purposes.
+> 📝 **Lab Note:** For this lab, **Ashburn** was used as the **Primary** region and **Phoenix** as the **DR (Phoenix)** region, because **Phoenix** is closest to our **Ashburn** region
 >
 > 🏢 In a **production** environment, the DR region should be chosen based on business requirements, compliance, latency, disaster recovery strategy, and regulatory considerations.
 
@@ -20,7 +9,7 @@
 
 The goal of this lab is to:
 
-1. 🏗️ **Prepare** a Disaster Recovery (DR) environment in a secondary OCI region (**Hyderabad**)
+1. 🏗️ **Prepare** a Disaster Recovery (DR) environment in a secondary OCI region (**Phoenix**)
 2. 🔗 **Establish** private connectivity between the primary region (**Ashburn**) and the DR region using **DRG** and **Remote Peering Connection (RPC)**
 3. ✅ **Validate** connectivity using private IP communication
 
@@ -30,16 +19,16 @@ The goal of this lab is to:
 
 | Resource | CIDR |
 |---|---|
-| 🌐 Hub VCN | `10.0.0.0/24` |
-| 🌍 Public Subnet | `10.0.0.0/25` |
-| 🔒 Private Subnet | `10.0.0.128/25` |
-| 🖥️ Bastion VM | `10.0.0.x` |
+| 🌐 Hub_Network | `10.0.0.0/24` |
+| 🌍 Public_Subnet | `10.0.0.0/25` |
+| 🔒 Private_Subnet | `10.0.0.128/25` |
+| 🖥️ Bastion_Server | `10.0.0.x` |
 
-### 🇮🇳 DR Region (Hyderabad)
+### 🇺🇸 DR Region (Phoenix)
 
 | Resource | CIDR |
 |---|---|
-| 🌐 Hub VCN | `10.0.2.0/24` |
+| 🌐 Hub_Network | `10.0.2.0/24` |
 | 🌍 Public Subnet | `10.0.2.0/25` |
 | 🔒 Private Subnet | `10.0.2.128/25` |
 | 🖥️ Test VM | `10.0.2.x` |
@@ -50,14 +39,14 @@ The goal of this lab is to:
 flowchart TB
     subgraph ASH["🇺🇸 Ashburn Region (Primary)"]
         AVCN["🌐 Hub VCN<br/>10.0.0.0/24"] --- ADRG["🔀 DRG"]
-        ADRG --- ARPC["🔗 RPC<br/>ash-to-hyd-rpc"]
+        ADRG --- ARPC["🔗 RPC<br/>ash-to-phx-rpc"]
     end
 
-    ARPC <== "🛤️ OCI Backbone Network<br/>(Private)" ==> HRPC
+    ARPC <== "🛤️ OCI Backbone Network<br/>(Private)" ==> PRPC
 
-    subgraph HYD["🇮🇳 Hyderabad Region (DR)"]
-        HRPC["🔗 RPC<br/>hyd-to-ash-rpc"] --- HDRG["🔀 DRG<br/>hyd-drg"]
-        HDRG --- HVCN["🌐 Hub VCN<br/>10.0.2.0/24"]
+    subgraph PHX["🇺🇸 Phoenix Region (DR)"]
+        PRPC["🔗 RPC<br/>phx-to-ash-rpc"] --- PDRG["🔀 DRG<br/>phx-drg"]
+        PDRG --- PVCN["🌐 Hub VCN<br/>10.0.2.0/24"]
     end
 ```
 
@@ -79,7 +68,7 @@ Hub VCN (10.0.0.0/24)
       |
 Hub VCN (10.0.2.0/24)
 ------------------------------------------------
-Hyderabad Region (DR)
+Phoenix Region (DR)
 ```
 
 </details>
@@ -98,7 +87,7 @@ Hyderabad Region (DR)
 
 📍 **Navigate to:** `Identity & Security` → `Regions`
 
-- 🌏 Subscribe to: **`ap-hyderabad-1`**
+- 🌏 Subscribe to: **`us-phoenix-1`**
 - ⏳ Wait until the region becomes **active**
 
 #### 2️⃣ Create DR Hub VCN
@@ -107,7 +96,7 @@ Hyderabad Region (DR)
 
 | Parameter | Value |
 |---|---|
-| VCN Name | `hyd-hub-vcn` |
+| VCN Name | `phx-hub-vcn` |
 | CIDR Block | `10.0.2.0/24` |
 
 #### 3️⃣ Create Public Subnet
@@ -116,7 +105,7 @@ Hyderabad Region (DR)
 
 | Parameter | Value |
 |---|---|
-| Name | `hyd-hub-public-subnet` |
+| Name | `phx-hub-public-subnet` |
 | CIDR | `10.0.2.0/25` |
 | Type | 🌍 Public |
 
@@ -126,18 +115,18 @@ Hyderabad Region (DR)
 
 | Parameter | Value |
 |---|---|
-| Name | `hyd-hub-private-subnet` |
+| Name | `phx-hub-private-subnet` |
 | CIDR | `10.0.2.128/25` |
 | Type | 🔒 Private |
 
 ### 🔌 Phase 2 – DRG & RPC Setup
 
-#### 5️⃣ Create DRG in Hyderabad
+#### 5️⃣ Create DRG in Phoenix
 
 📍 **Navigate to:** `Networking` → `Dynamic Routing Gateways` → `Create DRG`
 
 ```text
-hyd-drg
+phx-drg
 ```
 
 #### 6️⃣ Attach Hub VCN to DRG
@@ -147,16 +136,16 @@ hyd-drg
 | Parameter | Value |
 |---|---|
 | Attachment Type | VCN |
-| VCN | `hyd-hub-vcn` |
+| VCN | `phx-hub-vcn` |
 
 ✅ Verify attachment status: **`Attached`**
 
-#### 7️⃣ Create RPC in Hyderabad
+#### 7️⃣ Create RPC in Phoenix
 
 📍 **Navigate to:** `DRG` → `Remote Peering Connections` → `Create RPC`
 
 ```text
-hyd-to-ash-rpc
+phx-to-ash-rpc
 ```
 
 💾 Save the RPC.
@@ -166,19 +155,19 @@ hyd-to-ash-rpc
 📍 **Navigate to:** `Ashburn Region` → `DRG` → `Remote Peering Connections` → `Create RPC`
 
 ```text
-ash-to-hyd-rpc
+ash-to-phx-rpc
 ```
 
 #### 9️⃣ Establish RPC Peering
 
-1. 📋 Copy the **Hyderabad RPC OCID**
+1. 📋 Copy the **Phoenix RPC OCID**
 2. 🔁 Go to the **Ashburn RPC**
 3. ⚙️ Click `Actions` → `Establish Connection`
 
 | Parameter | Value |
 |---|---|
-| Region | `ap-hyderabad-1` |
-| Remote RPC OCID | Hyderabad RPC OCID |
+| Region | `us-phoenix-1` |
+| Remote RPC OCID | Phoenix RPC OCID |
 
 4. 🖱️ Click **Establish Connection**
 
@@ -193,7 +182,7 @@ ash-to-hyd-rpc
 
 ```text
 Ashburn RPC     → PEERED ✅
-Hyderabad RPC   → PEERED ✅
+Phoenix RPC     → PEERED ✅
 ```
 
 ---
@@ -209,7 +198,7 @@ Hyderabad RPC   → PEERED ✅
 |---|---|
 | `10.0.2.0/24` | 🔀 DRG |
 
-#### 1️⃣2️⃣ Configure Route Table (Hyderabad)
+#### 1️⃣2️⃣ Configure Route Table (Phoenix)
 
 📍 **Navigate to:** `Hub Public Subnet` → `Route Table`
 
@@ -225,7 +214,7 @@ Hyderabad RPC   → PEERED ✅
 |---|---|
 | `10.0.2.0/24` | 📶 ICMP |
 
-#### 1️⃣4️⃣ Configure Security Rules (Hyderabad)
+#### 1️⃣4️⃣ Configure Security Rules (Phoenix)
 
 📍 **Navigate to:** `Security List` → `Ingress Rules`
 
@@ -235,18 +224,18 @@ Hyderabad RPC   → PEERED ✅
 
 ### ✅ Phase 4 – Test & Validate
 
-#### 1️⃣5️⃣ Launch Test VM in Hyderabad Hub VCN
+#### 1️⃣5️⃣ Launch Test VM in Phoenix Hub VCN
 
 📍 **Navigate to:** `Compute` → `Create Instance`
 
 | Parameter | Value |
 |---|---|
-| VCN | `hyd-hub-vcn` |
-| Subnet | `hyd-hub-public-subnet` |
+| VCN | `phx-hub-vcn` |
+| Subnet | `phx-hub-public-subnet` |
 | Public IP | ✅ Yes |
 
 ```text
-hyd-test-vm
+phx-test-vm
 ```
 
 #### 1️⃣6️⃣ Connectivity Validation
@@ -257,7 +246,7 @@ hyd-test-vm
 ssh opc@<Ashburn-Public-IP>
 ```
 
-📡 Ping the Hyderabad VM using its **Private IP**:
+📡 Ping the Phoenix VM using its **Private IP**:
 
 ```bash
 ping 10.0.2.x
@@ -275,7 +264,7 @@ ping 10.0.2.x
 
 | # | Action | Expected Result |
 |:-:|---|---|
-| 1 | ❌ Remove ICMP ingress rule from Hyderabad Security List | — |
+| 1 | ❌ Remove ICMP ingress rule from Phoenix Security List | — |
 | 2 | 📡 Retry ping | 🔴 `100% packet loss` |
 | 3 | ➕ Re-add ICMP rule | — |
 | 4 | 📡 Retry ping | 🟢 Ping successful |
@@ -287,8 +276,8 @@ ping 10.0.2.x
 | | Details |
 |---|---|
 | 🐞 **Issue** | Ping failed after successful RPC peering |
-| 🔍 **Root Cause** | Test VM was deployed in the Hyderabad **Spoke VCN** instead of the Hyderabad **Hub VCN** |
-| 🛠️ **Resolution** | Recreated the VM in `hyd-hub-vcn` and configured the Route Table, Security List, and DRG Route |
+| 🔍 **Root Cause** | Test VM was deployed in the Phoenix **Spoke VCN** instead of the Phoenix **Hub VCN** |
+| 🛠️ **Resolution** | Recreated the VM in `phx-hub-vcn` and configured the Route Table, Security List, and DRG Route |
 | ✅ **Outcome** | Connectivity was restored successfully |
 
 > [!WARNING]
@@ -296,14 +285,14 @@ ping 10.0.2.x
 
 ## 📋 Validation Checklist
 
-- [x] 🌏 Hyderabad Region Subscribed
+- [x] 🌏 Phoenix Region Subscribed
 - [x] 🌐 DR Hub VCN Created
 - [x] 🌍 Public Subnet Created
 - [x] 🔒 Private Subnet Created
 - [x] 🔀 DRG Created
 - [x] 🔗 DRG Attached to VCN
 - [x] 🇺🇸 RPC Created in Ashburn
-- [x] 🇮🇳 RPC Created in Hyderabad
+- [x] 🇺🇸 RPC Created in Phoenix
 - [x] 🤝 RPC Peering Established
 - [x] 🛣️ Route Tables Configured
 - [x] 🛡️ Security Lists Configured
@@ -313,7 +302,7 @@ ping 10.0.2.x
 
 ## 🏆 Result
 
-🎉 Successfully prepared a **Disaster Recovery environment** in the Hyderabad region and established **private inter-region connectivity** between Ashburn and Hyderabad using **DRG** and **Remote Peering Connection (RPC)**.
+🎉 Successfully prepared a **Disaster Recovery environment** in the Phoenix region and established **private inter-region connectivity** between Ashburn and Phoenix using **DRG** and **Remote Peering Connection (RPC)**.
 
 📡 Connectivity was validated using **private IP communication** over the **OCI backbone network**.
 
@@ -351,7 +340,7 @@ ping 10.0.2.x
 
 <br>
 
-✅ I configured DRG route rules, established RPC peering, configured security rules, and verified communication using a **private IP ping** between VMs in the Ashburn and Hyderabad regions.
+✅ I configured DRG route rules, established RPC peering, configured security rules, and verified communication using a **private IP ping** between VMs in the Ashburn and Phoenix regions.
 
 </details>
 
@@ -360,6 +349,6 @@ ping 10.0.2.x
 
 <br>
 
-🔧 Initially, the test VM was deployed in the Hyderabad **Spoke VCN**. After identifying the issue, I deployed the VM in the Hyderabad **Hub VCN**, verified routing and security configurations, and successfully established connectivity.
+🔧 Initially, the test VM was deployed in the Phoenix **Spoke VCN**. After identifying the issue, I deployed the VM in the Phoenix **Hub VCN**, verified routing and security configurations, and successfully established connectivity.
 
 </details>
