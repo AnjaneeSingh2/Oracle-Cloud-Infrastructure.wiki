@@ -1,59 +1,6 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>🔐 IAM Deny Policy in OCI</h1>
-<h2>📖 Overview</h2>
-<p>Oracle Cloud Infrastructure (OCI) Identity and Access Management (IAM) traditionally works on a <strong>default-deny, explicit-allow</strong> model — access is granted only through <code>allow</code> policy statements. 🧩</p>
-<p><strong>IAM Deny Policies</strong> flip that around: they let administrators write explicit <code>deny</code> statements that <strong>block</strong> specific actions, even if another policy would otherwise allow them. Think of it as a security override switch. 🛑</p>
-<blockquote>
-<p>⚠️ <strong>Deny policies always win.</strong> If a deny statement and an allow statement conflict, the deny statement takes precedence.</p>
-</blockquote>
-<p>This feature is part of OCI's broader Zero Trust strategy, and is designed for large, multi-compartment tenancies where teams need tighter, more explicit guardrails. 🏢🔒</p>
-<hr>
-<h2>✨ Why Use Deny Policies?</h2>
-
-Benefit | Description
--- | --
-🚪 Opt-In Protection | Disabled by default — must be deliberately enabled by a tenancy admin
-🎯 Precise Restriction | Block specific actions/resources even for otherwise-privileged users
-🧱 Stronger Guardrails | Root/tenancy admins can enforce broad, tenancy-wide restrictions
-🔁 Delegation Control | Prevent child compartment admins from doing things you don't want them to
-✅ Compliance Friendly | Makes it easier to prove least-privilege enforcement
-
-
-<pre><code class="language-text"># ✅ Only allow this group to create ALLOW policies (not deny)
-allow group SampleGroup to manage policies in tenancy where sets-equal(target.policy.type, 'allow')
-</code></pre>
-<blockquote>
-<p>⚠️ Note: Use <code>sets-equal</code> or <code>!=</code> for this comparison in allow policies — a plain <code>=</code> won't behave as expected since a policy can contain both allow and deny statements.</p>
-</blockquote>
-<hr>
-<h2>✅ Best Practices</h2>
-<ul>
-<li>🚦 <strong>Start narrow.</strong> Apply deny policies to specific compartments/groups before going tenancy-wide.</li>
-<li>🔐 <strong>Protect the deny-policy authors list.</strong> Limit who can create/edit deny policies using <code>target.policy.type</code>.</li>
-<li>🧯 <strong>Never delete the default system deny policy</strong> created during setup.</li>
-<li>🔔 <strong>Enable change notifications</strong> for deny policies.</li>
-<li>🧑‍🤝‍🧑 <strong>Remember the admin exemption</strong> — the default administrators group is always exempt, so don't rely on denying them as a security boundary.</li>
-<li>📚 <strong>Document every deny policy</strong> — since they silently override allow policies, undocumented deny rules can cause confusing troubleshooting sessions later. 🕵️</li>
-</ul>
-<hr>
-<h2>⚠️ Known Considerations</h2>
-<ul>
-<li>Enabling IAM Deny is <strong>irreversible</strong> through the Console.</li>
-<li>Metaverb inversion (see above) is the #1 source of confusion — double check whether you meant to deny just one level or the whole hierarchy.</li>
-<li>Admins in <strong>child compartments</strong> can write deny policies that block <strong>parent-level</strong> access — plan your compartment hierarchy and permissions carefully.</li>
-<li>Review Oracle's official <strong>Known Issues</strong> page for deny policies (tag-based deny policies &amp; dynamic group identifiers have some edge cases).</li>
-</ul>
-<hr>
-<h2>📚 References</h2>
-<ul>
-<li><a href="https://docs.oracle.com/en-us/iaas/Content/Identity/policysyntax/denypolicies.htm">OCI Documentation – Deny Policies</a></li>
-<li><a href="https://blogs.oracle.com/cloud-infrastructure/announcing-support-for-iam-deny-policies-in-oci">OCI Blog – Announcing Support for IAM Deny Policies</a></li>
-</ul>
-<hr>
-<p><em>🖊️ Last updated: September 2026</em></p></body></html><!--EndFragment-->
-</body>
-</html># 🔐 IAM Deny Policy in OCI
 
 ## 📖 Overview
 
