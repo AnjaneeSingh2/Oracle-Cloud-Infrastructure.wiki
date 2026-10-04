@@ -356,10 +356,4 @@ sync && /usr/sbin/reboot -f
 
 ---
 
-## 🏆 Outcome
-
-✅ Regained SSH access to the `opc` user on `OPC_VM` (Oracle Linux 9) using an **OCI console connection + GRUB `init=/bin/bash`**. No instance rebuild and no data loss. 🎯
-
----
-
 <p align="center">🛠️ Built while learning OCI • 🐧 Oracle Linux • ☁️ Oracle Cloud Infrastructure</p>
