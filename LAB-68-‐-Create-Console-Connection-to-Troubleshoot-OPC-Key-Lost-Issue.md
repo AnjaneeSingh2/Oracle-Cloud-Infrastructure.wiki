@@ -334,3 +334,180 @@ ssh -i ~/.ssh/opc-rescue-key opc@<PUBLIC_IP>
 ---
 
 <p align="center">🛠️ Built while learning OCI • 🐧 Oracle Linux • ☁️ Oracle Cloud Infrastructure</p>
+
+<img width="1917" height="557" alt="image" src="https://github.com/user-attachments/assets/7b26af24-3d09-4d60-9fff-fc5955d30157" />
+<img width="1916" height="991" alt="image" src="https://github.com/user-attachments/assets/a54df580-721a-41fb-b59b-2f658099a44f" />
+
+2.click enter 2 or 3 times you will get the login prompt
+
+<img width="1907" height="987" alt="image" src="https://github.com/user-attachments/assets/0182023b-7892-4c0e-9668-6cb4246cf62b" />
+
+3.Duplicate the browser tab and keep the Cloud Shell session open. In the second tab, reboot the instance. Immediately return to the Cloud Shell console and press Esc repeatedly during startup until the GRUB boot menu appears.
+
+<img width="1917" height="997" alt="image" src="https://github.com/user-attachments/assets/9191ffc2-1134-4780-abd6-657e566cc019" />
+<img width="1525" height="927" alt="image" src="https://github.com/user-attachments/assets/58f43364-3a9c-479d-96b1-4a5f57f2ae78" />
+
+Accessing the Correct GRUB Menu
+Initially, after rebooting the instance and repeatedly pressing the Esc key, I was redirected to the GRUB command prompt (grub>) instead of the GRUB boot menu.
+
+The grub> prompt does not allow editing the Linux boot entry required for recovery using init=/bin/bash.
+
+The below screen shows the GRUB command prompt (grub>), which is not the menu required for SSH key recovery.
+<img width="1896" height="901" alt="image" src="https://github.com/user-attachments/assets/c226947d-a547-4c32-8533-f730675f63bb" />
+
+To access the correct GRUB boot menu, I rebooted the instance again. During the boot process, instead of continuously pressing Esc, I pressed the Up Arrow and Down Arrow keys repeatedly. This paused the automatic boot sequence and allowed me to capture the actual GRUB boot menu.
+
+From this menu, I was able to select the Oracle Linux boot entry and press e to edit the boot configuration.
+
+The below screen shows the actual GRUB boot menu used for troubleshooting and recovery. From this menu, the boot entry can be edited by pressing e and adding init=/bin/bash to boot into recovery mode.
+
+<img width="1900" height="935" alt="image" src="https://github.com/user-attachments/assets/1da905a4-3c39-4c1c-8e5a-8fd2a3da7a02" />
+
+To get this page press e
+<img width="1531" height="842" alt="image" src="https://github.com/user-attachments/assets/940480f0-e55b-4efd-b5af-0a634f73c71f" />
+
+To save click ctrl+x
+<img width="1086" height="596" alt="image" src="https://github.com/user-attachments/assets/6897e16b-7add-47ba-bcdf-09d528f1e23f" />
+
+Boot into the maintenance shell
+<img width="1322" height="857" alt="image" src="https://github.com/user-attachments/assets/84c3268e-ac3c-4686-b9d1-c1c4cc3f17e8" />
+
+Remount root as read/write
+
+```
+/usr/sbin/load_policy -i
+```
+
+```
+/bin/mount -o remount,rw /
+```
+```
+mount | grep " / "
+```
+```
+cd ~opc/.ssh
+```
+```
+ls -la
+```
+
+<img width="545" height="166" alt="image" src="https://github.com/user-attachments/assets/364ab8c2-0dc9-46a6-b65b-9fa1b3d0c535" />
+
+Backup the existing key file
+
+```
+cp authorized_keys authorized_keys.bak
+```
+
+<img width="545" height="252" alt="image" src="https://github.com/user-attachments/assets/ff13b67f-ec4a-4987-ad9e-fa3f93218307" />
+
+Generate a new RSA SSH key pair from the recovery shell using the following command:
+
+```
+ssh-keygen -t rsa -b 4096
+```
+<img width="876" height="425" alt="image" src="https://github.com/user-attachments/assets/364ca265-1f76-4f60-973e-e7a35a6c48a0" />
+
+Copy the Public Key
+Display and copy the newly generated public key:
+```
+cat /root/.ssh/id_rsa.pub
+```
+
+<img width="1896" height="130" alt="image" src="https://github.com/user-attachments/assets/1ba042e7-8415-4303-8782-f8f5f0a0c7d3" />
+
+Backup the Existing SSH Key
+Create a backup of the current authorized_keys file before replacing it with the new public key.
+
+```
+cd /home/opc/.ssh
+cp authorized_keys authorized_keys.bak
+mv authorized_keys authorized_keys.old
+```
+
+<img width="537" height="202" alt="image" src="https://github.com/user-attachments/assets/addb8a88-90b9-4326-ac16-c8120fedea4c" />
+
+Update the Authorized Keys File
+Replace the existing SSH public key with the newly generated public key.
+
+```
+cat /root/.ssh/id_rsa.pub > /home/opc/.ssh/authorized_keys
+```
+now verify
+
+```
+cat /home/opc/.ssh/authorized_keys
+```
+
+<img width="1887" height="172" alt="image" src="https://github.com/user-attachments/assets/68943b49-dbd7-411d-a28f-e89bf304bbda" />
+
+Verify the Updated Public Key
+Verify that the contents of the authorized_keys file match the newly generated public key.
+
+The output should be identical to the contents of /root/.ssh/id_rsa.pub, confirming that the new public key has been successfully updated.
+
+Permission Fix
+
+```
+chmod 600 /home/opc/.ssh/authorized_keys
+chown opc:opc /home/opc/.ssh/authorized_keys
+```
+
+chmod 600
+Sets secure permissions on the authorized_keys file so that only the owner can read and modify it.
+chown opc:opc
+
+Changes the ownership of the authorized_keys file to the opc user and group, ensuring SSH authentication works correctly for the OPC account.
+verify it
+
+```
+ls -l /home/opc/.ssh
+```
+<img width="552" height="125" alt="image" src="https://github.com/user-attachments/assets/7a24c5d3-e6c0-43e3-b616-b291521404f2" />
+
+Before Reboot
+Run:
+
+```
+cat /root/.ssh/id_rsa
+```
+
+<img width="767" height="852" alt="image" src="https://github.com/user-attachments/assets/9dab5e49-a20a-483f-b38e-30ddf2720a61" />
+
+Convert the Private Key to PPK Format
+Open PuTTYgen and select:
+
+Conversions → Import Key
+Import the saved private key file and click Save Private Key.
+
+Save the file as:
+
+new-opc-key.ppk
+No passphrase is required because no passphrase was configured during SSH key generation (Enter was pressed for all prompts).
+This creates a new .ppk file that can be used for PuTTY authentication.
+now reboot the server
+
+```
+/usr/sbin/reboot -f
+```
+
+<img width="1417" height="807" alt="image" src="https://github.com/user-attachments/assets/124e7cb1-b463-454d-9c5d-8ce4b532adbf" />
+
+verify SSH Key Recovery
+The previous PuTTY session will no longer work because it is still using the old private key.
+When attempting to reconnect, you may receive an error such as:
+Server refused our key
+or
+
+Key mismatch
+Open a new PuTTY session and configure it to use the newly created:
+
+privsec.ppk
+
+Connect using the new private key to regain SSH access to the instance.
+login successful with new opc private key
+
+<img width="1282" height="595" alt="image" src="https://github.com/user-attachments/assets/56307f2f-bbf8-4bd3-bdc3-60c95a563be9" />
+
+Note to remember :- PuTTY uses the private key for authentication, but the corresponding public key must be present in the server's authorized_keys file. During SSH authentication, the server validates the private key against the stored public key. Therefore, after generating a new key pair, I updated the authorized_keys file with the new public key and used the matching private key in PuTTY.
+
