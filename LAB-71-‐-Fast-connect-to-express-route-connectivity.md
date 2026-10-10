@@ -96,6 +96,9 @@ Let's create connection for ExpressRoute in Azure as for OCI we have connections
 
 We can see Azure ExpressRoute connection has been created.
 
+<img width="1912" height="1037" alt="image" src="https://github.com/user-attachments/assets/a3e30c4c-c890-4e0f-939c-38e7756eaf4a" />
+
+
 <img width="1915" height="982" alt="image" src="https://github.com/user-attachments/assets/743eba67-6f8e-44d5-96fb-f9f9438effed" />
 
 
