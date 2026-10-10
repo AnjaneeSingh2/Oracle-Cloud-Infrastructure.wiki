@@ -1,104 +1,387 @@
-Phase 1 - Create ExpressRoute in Azure
+# LAB 71 ‐ FastConnect to ExpressRoute Connectivity (Azure ↔ OCI)
 
-Create compartment in Azure.
+## Objective
 
-* We need to create Parent and Sub-Compartment, In Azure parent compartment is called subscription and Sub-Compartments are called Resource Group.
+Build a private, dedicated network link between **Microsoft Azure** and **Oracle Cloud Infrastructure (OCI)** using **Azure ExpressRoute** on the Azure side and **OCI FastConnect** on the OCI side. This interconnect is the network foundation for an Azure → OCI migration: traffic between the two clouds flows over a private link instead of the public internet, with low latency and predictable bandwidth.
+
+## Architecture overview
+
+Azure VM ➜ Azure VNet (Azure_Hub_Network) ➜ Virtual Network Gateway (To-OCI-VNG) ➜ ExpressRoute Circuit (To-OCI-ExRT) ➜ **Oracle–Microsoft interconnect (Washington DC / Ashburn)** ➜ FastConnect Virtual Circuit (To-Azure-FC) ➜ Dynamic Routing Gateway (DRG) ➜ OCI VCN
+
+## OCI vs Azure terminology
+
+| OCI | Azure | Purpose |
+|---|---|---|
+| Tenancy / Parent compartment | Subscription | Top-level billing and access boundary |
+| Compartment / Sub-compartment | Resource Group | Logical container for resources |
+| VCN (Virtual Cloud Network) | VNet (Virtual Network) | Private network |
+| Subnet | Subnet | IP range inside the network |
+| DRG (Dynamic Routing Gateway) | Virtual Network Gateway | Gateway for private / hybrid connectivity |
+| FastConnect | ExpressRoute | Dedicated private connection |
+| Partner Service Key | Service Key | Key that links the two sides |
+| Compute Instance | Virtual Machine | Server |
+
+## Prerequisites
+
+* An active Azure subscription and an OCI tenancy.
+* In OCI: a compartment (**Hub_Network_Compartment**), a VCN and a **DRG** (**Dynamic_Routing_Gateway**) attached to the VCN.
+* Use the same metro on both sides. In this lab: Azure **East US** with peering location **Washington DC**, and OCI **US East (Ashburn)**.
+* The Azure VNet and OCI VCN CIDR ranges must **not overlap** (Azure in this lab uses **172.16.0.0/16**).
+
+## Lab values used
+
+| Item | Value |
+|---|---|
+| Azure Resource Group | Hub_Network |
+| Azure Region | East US |
+| Azure VNet | Azure_Hub_Network – 172.16.0.0/16 |
+| Azure Subnets | Azure_Subnet – 172.16.0.0/24, GatewaySubnet – 172.16.1.0/24 |
+| Virtual Network Gateway | To-OCI-VNG (ExpressRoute, Standard SKU) |
+| ExpressRoute Circuit | To-OCI-ExRT (Provider: Oracle Cloud FastConnect, Washington DC, 1 Gbps, Local SKU, Unlimited) |
+| Azure VM | To-OCI-VM (Oracle Linux 8.10) |
+| OCI Virtual Circuit | To-Azure-FC (Partner: Microsoft Azure: ExpressRoute, Private, 1 Gbps) |
+| OCI DRG | Dynamic_Routing_Gateway |
+
+---
+
+# Phase 1 ‐ Create ExpressRoute in Azure
+
+## Step 1: Create the compartment (Resource Group) in Azure
+
+* We need to create a Parent and a Sub-Compartment. In Azure the parent compartment is called a **Subscription** and sub-compartments are called **Resource Groups**.
+* Go to **Subscriptions** and open **Azure subscription 1**.
 
 <img width="1892" height="1032" alt="image" src="https://github.com/user-attachments/assets/9be4da12-efbf-495c-a6e6-562b1d4df1f2" />
+
+* From the left menu select **Resource groups** and click **+ Create**.
+
 <img width="1905" height="1021" alt="image" src="https://github.com/user-attachments/assets/5f66ae6a-a073-4484-a1fa-5b7400875a27" />
+
+* Select the subscription, enter the Resource group name **Hub_Network** and choose Region **(US) East US**. Click **Review + create**.
+
 <img width="1902" height="1031" alt="image" src="https://github.com/user-attachments/assets/9a744f98-ea40-4ebd-9911-fceb352b31f8" />
+
+* Review the details and click **Create**.
+
 <img width="1912" height="1027" alt="image" src="https://github.com/user-attachments/assets/10c4350a-0dc9-43b5-adbe-f4d710da9f93" />
+
+* The resource group **Hub_Network** is now listed.
+
 <img width="1905" height="1031" alt="image" src="https://github.com/user-attachments/assets/5671bfd3-2a5a-4ea2-b775-eb60a921783e" />
 
-Let's Create Vnet (Network) in Azure
+## Step 2: Create the VNet (Network) in Azure
+
+The VNet is the Azure equivalent of an OCI VCN.
+
+* Search for **Virtual networks** and click **+ Create**.
 
 <img width="1911" height="1027" alt="image" src="https://github.com/user-attachments/assets/f44a41d5-c5eb-4e15-8e31-d7256d5e7019" />
+
+* **Basics** tab: Subscription **Azure subscription 1**, Resource group **Hub_Network**, Virtual network name **Azure_Hub_Network**, Region **(US) East US**.
+
 <img width="1912" height="1031" alt="image" src="https://github.com/user-attachments/assets/fccd7b9b-b033-4f48-9085-a96009456741" />
+
+* **Address space** tab: keep the address space **172.16.0.0/16** and the default subnet, renamed to **Azure_Subnet** (**172.16.0.0/24**). This subnet will host our workloads (VM).
+
 <img width="1901" height="1027" alt="image" src="https://github.com/user-attachments/assets/4e206168-fc30-4c6e-9e79-f57af2e1dd49" />
 
-Create one more subnet which will be dedicated for gateways which is called Virtual Network Gateway
+## Step 3: Create the Gateway Subnet
+
+Create one more subnet which will be dedicated to gateways. It is used by the **Virtual Network Gateway** and must be named exactly **GatewaySubnet**.
+
+* Click **+ Add a subnet**, set Subnet purpose to **Virtual Network Gateway** (the name is auto-filled as **GatewaySubnet**), Starting address **172.16.1.0**, Size **/24**, then click **Add**.
 
 <img width="1911" height="1022" alt="image" src="https://github.com/user-attachments/assets/1dbc6cc1-baba-491b-86da-a3bcc818bfbc" />
+
+* Both subnets are now visible: **Azure_Subnet (172.16.0.0/24)** and **GatewaySubnet (172.16.1.0/24)**.
+
 <img width="1912" height="1027" alt="image" src="https://github.com/user-attachments/assets/2003525f-5a9f-461c-89a2-fbee1905c45c" />
+
+* On **Review + create**, confirm "Validation passed" and click **Create**.
+
 <img width="1907" height="1025" alt="image" src="https://github.com/user-attachments/assets/36add094-9aa0-40ae-812d-9f12763f528b" />
+
+* The deployment completes successfully.
+
 <img width="1906" height="1036" alt="image" src="https://github.com/user-attachments/assets/55f8b3ca-6af3-4127-a2c7-a0bd68deac86" />
+
+* The VNet **Azure_Hub_Network** is now listed.
+
 <img width="1907" height="1030" alt="image" src="https://github.com/user-attachments/assets/02d3839a-8e7a-4094-b9fb-006d5cc94b9c" />
 
-Let's create a gateway similar to DRG in OCI for which we created a separate subnet above mentioned
+## Step 4: Create the Virtual Network Gateway (similar to DRG in OCI)
+
+Now let's create a gateway, similar to the **DRG in OCI**, which will use the separate GatewaySubnet created above.
+
+* First verify the subnets: open **Azure_Hub_Network ➜ Settings ➜ Subnets**.
 
 <img width="1912" height="1035" alt="image" src="https://github.com/user-attachments/assets/6fb04fe1-9aeb-4705-a0b9-79357cae6c1c" />
+
+* Confirm that **Azure_Subnet** and **GatewaySubnet** exist.
+
 <img width="1197" height="965" alt="image" src="https://github.com/user-attachments/assets/d8e3dfef-6283-4561-a7dd-843bf59cebfb" />
+
+> **Note:** In OCI it's **FastConnect** and in Azure it's **ExpressRoute**. The Virtual Network Gateway (type ExpressRoute) is what connects the VNet to the ExpressRoute circuit – just like a DRG connects a VCN to FastConnect.
+
+* Go to **Hybrid connectivity ➜ ExpressRoute gateways** and click **+ Create**.
+
 <img width="1905" height="1036" alt="image" src="https://github.com/user-attachments/assets/54f37609-a45e-4d30-8065-181404538967" />
 
-In OCI it's Fast Connect and in Azure it's ExpressRoute 
+* Fill in the details:
+  * Name: **To-OCI-VNG**
+  * Region: **East US**
+  * Gateway type: **ExpressRoute**
+  * SKU: **Standard**
+  * Virtual network: **Azure_Hub_Network** (the subnet **GatewaySubnet 172.16.1.0/24** is selected automatically)
 
 <img width="1907" height="1027" alt="image" src="https://github.com/user-attachments/assets/4c8a2cb2-9a8d-42e5-a239-fcd4fcc6a3fc" />
+
+* Review and click **Create**.
+
 <img width="1912" height="1032" alt="image" src="https://github.com/user-attachments/assets/ae1ef29f-f2d1-4ed6-a751-27c57ad27f10" />
+
+> Gateway creation can take **30–45 minutes**.
+
+* The Virtual Network Gateway **To-OCI-VNG** is created.
+
 <img width="1907" height="1037" alt="image" src="https://github.com/user-attachments/assets/cdb2a7a7-1a33-4d87-9cbf-abf56dd9bb4f" />
 
-Let's create ExpressRoute similar to Fast Connect in OCI
+## Step 5: Create the ExpressRoute Circuit (similar to FastConnect in OCI)
+
+Let's create the ExpressRoute circuit, which is similar to FastConnect in OCI.
+
+* Go to **Hybrid connectivity ➜ ExpressRoute circuits** and click **+ Create**.
 
 <img width="1907" height="1027" alt="image" src="https://github.com/user-attachments/assets/6d820039-7ad4-45b4-a382-936e74aac599" />
+
+* **Configuration** tab: Subscription **Azure subscription 1**, Resource group **Hub_Network**, Port type **Provider**.
+
 <img width="1912" height="962" alt="image" src="https://github.com/user-attachments/assets/679f1414-32c8-4e41-ad96-860efc6286a9" />
+
+* Circuit details:
+  * Use existing circuit or create new: **Create new**
+  * Region: **East US**
+  * Circuit name: **To-OCI-ExRT**
+  * Port type: **Provider**
+  * Peering location: **Washington DC**
+  * Provider: **Oracle Cloud FastConnect**
+
 <img width="1902" height="967" alt="image" src="https://github.com/user-attachments/assets/b3055e78-8534-452f-8a2e-daa348b51020" />
+
+* Bandwidth **1 Gbps**, SKU **Local**, Billing model **Unlimited**. Click **Review + create**.
+
 <img width="1907" height="1012" alt="image" src="https://github.com/user-attachments/assets/353e47b3-1f5c-4cb6-843f-47a05491500d" />
+
+> **Tip:** The **Local** SKU works here because Azure East US and OCI Ashburn are in the same metro (Washington DC) and it includes unlimited data transfer.
+
+* Review the configuration (Resiliency: Standard) and click **Create**.
+
 <img width="1891" height="877" alt="image" src="https://github.com/user-attachments/assets/a99feecc-4d6c-499d-b564-4444111b791f" />
 
-Let's create instance now
+## Step 6: Create a test instance (VM) in Azure
+
+Let's create a virtual machine now. It will be used to test the connectivity to OCI.
+
+* Go to **Virtual machines** and click **+ Create ➜ Virtual machine**.
 
 <img width="1907" height="1031" alt="image" src="https://github.com/user-attachments/assets/6e1795b8-7efe-4b1a-86d8-ed1460aa9db5" />
+
+* **Basics** tab: Resource group **Hub_Network**, VM name **To-OCI-VM**, Region **(US) East US**, Availability zone, Security type **Trusted launch virtual machines**.
+
 <img width="1907" height="1035" alt="image" src="https://github.com/user-attachments/assets/b1319a5f-7c78-4306-b9cd-4b9d64289a2b" />
+
+* Authentication type **Password**, Username **azureuser**, and allow inbound ports **HTTP (80), HTTPS (443), SSH (22)**.
+
 <img width="1907" height="1027" alt="image" src="https://github.com/user-attachments/assets/25cf855e-f066-40b6-8204-2b4faf4855f3" />
+
+* **Disks** tab: OS disk type **Standard SSD**.
+
 <img width="1912" height="1027" alt="image" src="https://github.com/user-attachments/assets/7f385c59-3701-4509-8b4e-7d404dc4d35d" />
+
+* **Networking** tab: select the virtual network and subnet, and create a public IP (**To-OCI-VM-ip**).
+
 <img width="1912" height="977" alt="image" src="https://github.com/user-attachments/assets/309bf932-90b4-4a92-a67e-1beb16839935" />
+
+> **Note:** For the VM to use the ExpressRoute path, make sure it is placed in **Azure_Hub_Network / Azure_Subnet** (the VNet connected to the gateway). A VM in a different VNet will need VNet peering (with gateway transit) to reach OCI.
+
+* Keep public inbound ports as selected and Load balancing as **None**.
+
 <img width="1907" height="1036" alt="image" src="https://github.com/user-attachments/assets/8d7e0fe1-d1a5-4bef-aa8b-ad54d083098b" />
+
+* **Management** tab: keep the defaults.
+
 <img width="1905" height="1031" alt="image" src="https://github.com/user-attachments/assets/c78e6193-8261-493c-becc-8af6218b30e4" />
+
+* **Monitoring** tab: Boot diagnostics **Enable with managed storage account (recommended)**.
+
 <img width="1915" height="1032" alt="image" src="https://github.com/user-attachments/assets/9a23726c-9c46-407b-be6a-9764a866e3cd" />
+
+* **Review + create**: verify the details (Image **Oracle Linux 8.10**, Size **Standard D2nlds v6**) and click **Create**.
+
 <img width="1902" height="1026" alt="image" src="https://github.com/user-attachments/assets/b5f7a2cf-5744-4eb5-b745-83f0ef058d21" />
+
+* The VM **To-OCI-VM** is **Running**. Note its public and private IP address.
+
 <img width="1911" height="1030" alt="image" src="https://github.com/user-attachments/assets/8cc356ed-9d62-48f4-bb02-cc1641403327" />
+
+* To log in, click **Connect**.
+
 <img width="1915" height="1036" alt="image" src="https://github.com/user-attachments/assets/aea2d2eb-834c-4aa1-82ac-5fb2dea1e52a" />
+
+* The Connect page shows the SSH command and confirms port 22 is accessible.
+
 <img width="1907" height="1035" alt="image" src="https://github.com/user-attachments/assets/b6c3ad07-0dc4-4884-962b-a9ce2e413c2d" />
+
+* Under **SSH using Azure CLI**, click **Connect** (Connect using Cloud Shell).
+
 <img width="1911" height="1047" alt="image" src="https://github.com/user-attachments/assets/e90213fa-73e5-4c6c-a0a0-5ba1684441c7" />
+
+* Choose **Bash** in Azure Cloud Shell.
+
 <img width="1482" height="340" alt="image" src="https://github.com/user-attachments/assets/efe6ba57-d0f0-4edc-a13b-8707fc1f082f" />
+
+* We are logged in to the VM through **az ssh vm**.
+
 <img width="1912" height="1027" alt="image" src="https://github.com/user-attachments/assets/b8c0cd72-117b-4e4a-a581-07fa04887362" />
+
+* Open the ExpressRoute circuit **To-OCI-ExRT**. At this stage the **Provider status is NotProvisioned** because the OCI side is not configured yet. Copy the **Service key** – we need it in OCI.
+
 <img width="1906" height="1025" alt="image" src="https://github.com/user-attachments/assets/537a5172-79cf-4160-9481-922e7015d370" />
 
-Phase 2- Let's Create Fast Connect in OCI
+---
+
+# Phase 2 ‐ Create FastConnect in OCI
+
+## Step 7: Create the FastConnect connection
+
+* In the OCI Console (region **US East (Ashburn)**) go to **Networking ➜ Customer connectivity ➜ FastConnect**.
 
 <img width="1917" height="882" alt="image" src="https://github.com/user-attachments/assets/1b4fba3a-11db-4b17-af28-ccb4e5b550d9" />
+
+* Select the compartment **Hub_Network_Compartment** and click **Create FastConnect**.
+
 <img width="1917" height="1002" alt="image" src="https://github.com/user-attachments/assets/7c395663-91cf-409f-b9dc-b8beff2c57b0" />
+
+* Connection type: **FastConnect partner**. Redundancy level: **Single virtual circuit**. Click **Next**.
+
 <img width="1917" height="986" alt="image" src="https://github.com/user-attachments/assets/2907e316-c4e4-45b4-859a-d89f81db33a6" />
+
+* Virtual circuit configuration:
+  * Name: **To-Azure-FC**
+  * Compartment: **Hub_Network_Compartment**
+  * Partner: **Microsoft Azure: ExpressRoute**
+  * Virtual circuit type: **Private virtual circuit**
+
 <img width="1917" height="836" alt="image" src="https://github.com/user-attachments/assets/9e362010-7a1a-4635-a768-50d8b4385f2c" />
 
-Below mentioned is our Partner Service Key which we can get from Azure ExpressRoute Circuit
+## Step 8: Add the Partner Service Key
+
+Below is our **Partner Service Key**, which we get from the Azure ExpressRoute circuit (Overview ➜ **Service key**).
 
 <img width="1912" height="1030" alt="image" src="https://github.com/user-attachments/assets/0a07a320-e206-418b-bf3d-fe89ac066c52" />
+
+* Traffic: **All traffic**. Select the DRG compartment **Hub_Network_Compartment** and DRG **Dynamic_Routing_Gateway**, Provisioned bandwidth **1 Gbps**, and paste the **Partner service key**.
+
 <img width="1905" height="540" alt="image" src="https://github.com/user-attachments/assets/9c3661d4-4817-4e6b-a2d7-dc2fc8be9a84" />
+
+* Enter the **BGP IP addresses** (two /30 subnets, one for primary and one for secondary) and keep MTU **1500**:
+  * Customer primary BGP IPv4: **10.255.255.2/30**
+  * Oracle primary BGP IPv4: **10.255.255.1/30**
+  * Customer secondary BGP IPv4: **10.255.255.6/30**
+  * Oracle secondary BGP IPv4: **10.255.255.5/30**
+
 <img width="1902" height="761" alt="image" src="https://github.com/user-attachments/assets/6c5d3090-435e-4f2f-a31c-322af22a680c" />
+
+* Review all the details and click **Create**.
+
 <img width="1910" height="991" alt="image" src="https://github.com/user-attachments/assets/f420fa23-5f8d-4eab-a7b4-36184c3b0c35" />
+
+* The virtual circuit **To-Azure-FC** is provisioned (100% – Completed).
+
 <img width="1916" height="985" alt="image" src="https://github.com/user-attachments/assets/d2f0614b-2818-4205-af24-8cabda83e3b8" />
+
+* The virtual circuit shows **Provisioning** state while Oracle and Microsoft complete the setup.
+
 <img width="1917" height="1021" alt="image" src="https://github.com/user-attachments/assets/603cf551-016d-4dfe-aafd-bcac6b849425" />
 
-Explain BGP here
+## Step 9: Understand BGP
+
+**BGP (Border Gateway Protocol)** is the dynamic routing protocol used between OCI and Azure over this link. Instead of adding static routes, each side **advertises its own network prefixes** to the other side through the BGP session, so Azure learns the OCI VCN CIDR and OCI learns the Azure VNet CIDR (172.16.0.0/16) automatically.
+
+* **ASN (Autonomous System Number)** identifies each side of the session. Here the **Customer BGP ASN is 12076 (Microsoft)** and the **Oracle BGP ASN is 31898**.
+* **Two BGP sessions (Primary and Secondary)** are created for redundancy, each on its own **/30 subnet**:
+  * Primary: 10.255.255.0/30 ➜ Oracle **.1**, Azure **.2**
+  * Secondary: 10.255.255.4/30 ➜ Oracle **.5**, Azure **.6**
+* These addresses are only for the BGP peering (they must not overlap with your VCN or VNet ranges).
+* When the session is established, the **IPv4 BGP state** changes from **Down** to **Up**.
 
 <img width="1917" height="1026" alt="image" src="https://github.com/user-attachments/assets/11e5b5d9-a0c2-4160-a554-e282188cd3d0" />
+
+* The **Dynamic routing gateway attachment** tab shows the virtual circuit attached to **Dynamic_Routing_Gateway**.
+
 <img width="1917" height="937" alt="image" src="https://github.com/user-attachments/assets/c1166238-7771-42b7-abc8-c6feee17a4c0" />
 
-Let's create connection for ExpressRoute in Azure as for OCI we have connections configured in Fastconnect
+---
+
+# Phase 3 ‐ Connect the Azure VNet Gateway to the ExpressRoute Circuit
+
+## Step 10: Create the ExpressRoute connection in Azure
+
+As in OCI, where the connection is configured in FastConnect, in Azure we now create a **connection** between the ExpressRoute circuit and the Virtual Network Gateway.
+
+* Open **To-OCI-ExRT ➜ Settings ➜ Connections** and click **+ Add**.
 
 <img width="1916" height="1037" alt="image" src="https://github.com/user-attachments/assets/70092f7e-7959-468a-b34f-ec1ac1a70189" />
+
+* **Basics** tab: Resource group **Hub_Network**, Connection type **ExpressRoute**.
+
 <img width="1902" height="1025" alt="image" src="https://github.com/user-attachments/assets/e1d5b7d4-92af-4599-a3ea-d6fcabc68365" />
+
+* **Settings** tab: Resiliency **Standard Resiliency**.
+
 <img width="1482" height="587" alt="image" src="https://github.com/user-attachments/assets/8ee49246-024e-4aad-9895-bb2036048d8d" />
+
+* Virtual network gateway **To-OCI-VNG**, Name **To-OCI-Connection-Request-1**, ExpressRoute circuit **To-OCI-ExRT**, Routing weight **0**.
+
 <img width="1917" height="517" alt="image" src="https://github.com/user-attachments/assets/f67f0ff5-2ccc-4645-83af-1473e684890a" />
+
+* **Monitoring** tab: keep the defaults.
+
 <img width="1906" height="1027" alt="image" src="https://github.com/user-attachments/assets/62a04eec-4282-4bd5-80b0-2e76b1b86953" />
+
+* **Review + create**: confirm "Validation passed" and click **Create**.
+
 <img width="1897" height="1032" alt="image" src="https://github.com/user-attachments/assets/189c5b7f-7378-4f69-b46a-c445709bd70b" />
+
+## Step 11: Verify the connectivity
+
+* We can see the Azure ExpressRoute connection has been created with status **Succeeded**.
+
 <img width="1910" height="1032" alt="image" src="https://github.com/user-attachments/assets/f9d44920-9bc5-4d70-9c2d-3a5cbc5d510b" />
 
-We can see Azure ExpressRoute connection has been created.
+* On the ExpressRoute circuit Overview, the **Provider status** is now **Provisioned**.
 
 <img width="1912" height="1037" alt="image" src="https://github.com/user-attachments/assets/a3e30c4c-c890-4e0f-939c-38e7756eaf4a" />
 
+* In OCI, the FastConnect virtual circuit **To-Azure-FC** is **Provisioned** and the **IPv4 BGP state is Up**. The private connection between Azure and OCI is established. ✅
 
 <img width="1915" height="982" alt="image" src="https://github.com/user-attachments/assets/743eba67-6f8e-44d5-96fb-f9f9438effed" />
 
+---
 
+## Summary
+
+| Side | Resource | Status |
+|---|---|---|
+| Azure | ExpressRoute circuit To-OCI-ExRT | Provider status: Provisioned |
+| Azure | Connection To-OCI-Connection-Request-1 | Succeeded |
+| OCI | FastConnect virtual circuit To-Azure-FC | Provisioned, IPv4 BGP: Up |
+
+## Next steps / Troubleshooting
+
+* Test connectivity by pinging an OCI instance's **private IP** from the Azure VM (and vice versa).
+* In OCI, add a route rule in the VCN route table for **172.16.0.0/16 ➜ DRG**, and allow the Azure CIDR in the **Security List / NSG**.
+* In Azure, allow the OCI VCN CIDR in the VM's **NSG**.
+* If BGP stays **Down**, check that the service key and BGP IP addresses match on both sides.
+
+> **Cost tip:** ExpressRoute and the Virtual Network Gateway are billed as soon as they are created. Delete the connection, circuit and gateway (and the OCI virtual circuit) after the lab if you don't need them.
