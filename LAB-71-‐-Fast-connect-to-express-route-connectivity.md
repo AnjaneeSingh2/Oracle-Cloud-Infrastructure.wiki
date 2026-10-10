@@ -1,14 +1,53 @@
-# LAB 71 ‐ FastConnect to ExpressRoute Connectivity (Azure ↔ OCI)
+# 🌐 LAB 71 ‐ FastConnect to ExpressRoute Connectivity (Azure ↔ OCI) 🔗
 
-## Objective
+> ☁️ **Azure ExpressRoute** 🤝 **OCI FastConnect** — a private, dedicated cross-cloud link for Azure → OCI migration 🚀
+
+## 🎯 Objective
 
 Build a private, dedicated network link between **Microsoft Azure** and **Oracle Cloud Infrastructure (OCI)** using **Azure ExpressRoute** on the Azure side and **OCI FastConnect** on the OCI side. This interconnect is the network foundation for an Azure → OCI migration: traffic between the two clouds flows over a private link instead of the public internet, with low latency and predictable bandwidth.
 
-## Architecture overview
+## 🏗️ Architecture overview
 
 Azure VM ➜ Azure VNet (Azure_Hub_Network) ➜ Virtual Network Gateway (To-OCI-VNG) ➜ ExpressRoute Circuit (To-OCI-ExRT) ➜ **Oracle–Microsoft interconnect (Washington DC / Ashburn)** ➜ FastConnect Virtual Circuit (To-Azure-FC) ➜ Dynamic Routing Gateway (DRG) ➜ OCI VCN
 
-## OCI vs Azure terminology
+### 🗺️ Architecture diagram
+
+```mermaid
+flowchart LR
+    subgraph AZ["☁️ Microsoft Azure - East US"]
+        direction TB
+        VM["🖥️ To-OCI-VM<br/>Azure_Subnet 172.16.0.0/24"]
+        VNET["🌐 Azure_Hub_Network<br/>VNet 172.16.0.0/16"]
+        GW["🚪 To-OCI-VNG<br/>Virtual Network Gateway<br/>GatewaySubnet 172.16.1.0/24"]
+        ER["🔌 To-OCI-ExRT<br/>ExpressRoute Circuit<br/>1 Gbps - Local SKU"]
+        VM --> VNET --> GW --> ER
+    end
+
+    IC{{"🤝 Oracle - Microsoft Interconnect<br/>Washington DC / Ashburn<br/>BGP Primary + Secondary"}}
+
+    subgraph OCI["🔴 Oracle Cloud - US East Ashburn"]
+        direction TB
+        FC["⚡ To-Azure-FC<br/>FastConnect Virtual Circuit<br/>Private - 1 Gbps"]
+        DRG["🔀 Dynamic_Routing_Gateway<br/>DRG"]
+        VCN["🌐 OCI VCN<br/>Subnets / Instances / DB"]
+        FC --> DRG --> VCN
+    end
+
+    ER <==> IC <==> FC
+```
+
+### 🔁 Traffic flow (Azure VM ➜ OCI instance)
+
+```mermaid
+flowchart LR
+    A["🖥️ Azure VM"] -->|"1 Route table: OCI CIDR via gateway"| B["🚪 VNet Gateway"]
+    B -->|"2 Private peering"| C["🔌 ExpressRoute"]
+    C -->|"3 Interconnect"| D["⚡ FastConnect VC"]
+    D -->|"4 DRG attachment"| E["🔀 DRG"]
+    E -->|"5 VCN route table + Security List"| F["🖥️ OCI Instance"]
+```
+
+## 📖 OCI vs Azure terminology
 
 | OCI | Azure | Purpose |
 |---|---|---|
@@ -21,14 +60,14 @@ Azure VM ➜ Azure VNet (Azure_Hub_Network) ➜ Virtual Network Gateway (To-OCI-
 | Partner Service Key | Service Key | Key that links the two sides |
 | Compute Instance | Virtual Machine | Server |
 
-## Prerequisites
+## ✅ Prerequisites
 
 * An active Azure subscription and an OCI tenancy.
 * In OCI: a compartment (**Hub_Network_Compartment**), a VCN and a **DRG** (**Dynamic_Routing_Gateway**) attached to the VCN.
 * Use the same metro on both sides. In this lab: Azure **East US** with peering location **Washington DC**, and OCI **US East (Ashburn)**.
 * The Azure VNet and OCI VCN CIDR ranges must **not overlap** (Azure in this lab uses **172.16.0.0/16**).
 
-## Lab values used
+## 🧾 Lab values used
 
 | Item | Value |
 |---|---|
@@ -42,11 +81,39 @@ Azure VM ➜ Azure VNet (Azure_Hub_Network) ➜ Virtual Network Gateway (To-OCI-
 | OCI Virtual Circuit | To-Azure-FC (Partner: Microsoft Azure: ExpressRoute, Private, 1 Gbps) |
 | OCI DRG | Dynamic_Routing_Gateway |
 
+## 🧭 Lab workflow at a glance
+
+```mermaid
+flowchart TD
+    S(["🚀 Start"]) --> P1
+    subgraph P1["🟦 Phase 1 - Azure"]
+        A1["📁 Resource Group<br/>Hub_Network"] --> A2["🌐 VNet + Azure_Subnet"]
+        A2 --> A3["🧱 GatewaySubnet"]
+        A3 --> A4["🚪 Virtual Network Gateway<br/>To-OCI-VNG"]
+        A4 --> A5["🔌 ExpressRoute Circuit<br/>To-OCI-ExRT"]
+        A5 --> A6["🖥️ Test VM<br/>To-OCI-VM"]
+        A6 --> A7["🔑 Copy Service Key"]
+    end
+    P1 --> P2
+    subgraph P2["🟥 Phase 2 - OCI"]
+        B1["⚡ Create FastConnect<br/>Partner: Microsoft Azure"] --> B2["🔑 Paste Service Key<br/>+ select DRG"]
+        B2 --> B3["📡 BGP IP addresses"]
+        B3 --> B4["✅ Virtual circuit provisioned"]
+    end
+    P2 --> P3
+    subgraph P3["🟩 Phase 3 - Link and Verify"]
+        C1["🔗 Azure Connection<br/>Circuit ↔ Gateway"] --> C2["🟢 Provider status: Provisioned"]
+        C2 --> C3["🟢 OCI BGP: Up"]
+        C3 --> C4["🏓 Ping test"]
+    end
+    P3 --> E(["🎉 Done"])
+```
+
 ---
 
-# Phase 1 ‐ Create ExpressRoute in Azure
+# 🟦 Phase 1 ‐ Create ExpressRoute in Azure
 
-## Step 1: Create the compartment (Resource Group) in Azure
+## 📁 Step 1: Create the compartment (Resource Group) in Azure
 
 * We need to create a Parent and a Sub-Compartment. In Azure the parent compartment is called a **Subscription** and sub-compartments are called **Resource Groups**.
 * Go to **Subscriptions** and open **Azure subscription 1**.
@@ -69,7 +136,7 @@ Azure VM ➜ Azure VNet (Azure_Hub_Network) ➜ Virtual Network Gateway (To-OCI-
 
 <img width="1905" height="1031" alt="image" src="https://github.com/user-attachments/assets/5671bfd3-2a5a-4ea2-b775-eb60a921783e" />
 
-## Step 2: Create the VNet (Network) in Azure
+## 🌐 Step 2: Create the VNet (Network) in Azure
 
 The VNet is the Azure equivalent of an OCI VCN.
 
@@ -85,7 +152,7 @@ The VNet is the Azure equivalent of an OCI VCN.
 
 <img width="1901" height="1027" alt="image" src="https://github.com/user-attachments/assets/4e206168-fc30-4c6e-9e79-f57af2e1dd49" />
 
-## Step 3: Create the Gateway Subnet
+## 🧱 Step 3: Create the Gateway Subnet
 
 Create one more subnet which will be dedicated to gateways. It is used by the **Virtual Network Gateway** and must be named exactly **GatewaySubnet**.
 
@@ -109,7 +176,7 @@ Create one more subnet which will be dedicated to gateways. It is used by the **
 
 <img width="1907" height="1030" alt="image" src="https://github.com/user-attachments/assets/02d3839a-8e7a-4094-b9fb-006d5cc94b9c" />
 
-## Step 4: Create the Virtual Network Gateway (similar to DRG in OCI)
+## 🚪 Step 4: Create the Virtual Network Gateway (similar to DRG in OCI)
 
 Now let's create a gateway, similar to the **DRG in OCI**, which will use the separate GatewaySubnet created above.
 
@@ -121,7 +188,7 @@ Now let's create a gateway, similar to the **DRG in OCI**, which will use the se
 
 <img width="1197" height="965" alt="image" src="https://github.com/user-attachments/assets/d8e3dfef-6283-4561-a7dd-843bf59cebfb" />
 
-> **Note:** In OCI it's **FastConnect** and in Azure it's **ExpressRoute**. The Virtual Network Gateway (type ExpressRoute) is what connects the VNet to the ExpressRoute circuit – just like a DRG connects a VCN to FastConnect.
+> 📝 **Note:** In OCI it's **FastConnect** and in Azure it's **ExpressRoute**. The Virtual Network Gateway (type ExpressRoute) is what connects the VNet to the ExpressRoute circuit – just like a DRG connects a VCN to FastConnect.
 
 * Go to **Hybrid connectivity ➜ ExpressRoute gateways** and click **+ Create**.
 
@@ -140,13 +207,13 @@ Now let's create a gateway, similar to the **DRG in OCI**, which will use the se
 
 <img width="1912" height="1032" alt="image" src="https://github.com/user-attachments/assets/ae1ef29f-f2d1-4ed6-a751-27c57ad27f10" />
 
-> Gateway creation can take **30–45 minutes**.
+> ⏳ Gateway creation can take **30–45 minutes**.
 
 * The Virtual Network Gateway **To-OCI-VNG** is created.
 
 <img width="1907" height="1037" alt="image" src="https://github.com/user-attachments/assets/cdb2a7a7-1a33-4d87-9cbf-abf56dd9bb4f" />
 
-## Step 5: Create the ExpressRoute Circuit (similar to FastConnect in OCI)
+## 🔌 Step 5: Create the ExpressRoute Circuit (similar to FastConnect in OCI)
 
 Let's create the ExpressRoute circuit, which is similar to FastConnect in OCI.
 
@@ -172,13 +239,13 @@ Let's create the ExpressRoute circuit, which is similar to FastConnect in OCI.
 
 <img width="1907" height="1012" alt="image" src="https://github.com/user-attachments/assets/353e47b3-1f5c-4cb6-843f-47a05491500d" />
 
-> **Tip:** The **Local** SKU works here because Azure East US and OCI Ashburn are in the same metro (Washington DC) and it includes unlimited data transfer.
+> 💡 **Tip:** The **Local** SKU works here because Azure East US and OCI Ashburn are in the same metro (Washington DC) and it includes unlimited data transfer.
 
 * Review the configuration (Resiliency: Standard) and click **Create**.
 
 <img width="1891" height="877" alt="image" src="https://github.com/user-attachments/assets/a99feecc-4d6c-499d-b564-4444111b791f" />
 
-## Step 6: Create a test instance (VM) in Azure
+## 🖥️ Step 6: Create a test instance (VM) in Azure
 
 Let's create a virtual machine now. It will be used to test the connectivity to OCI.
 
@@ -202,7 +269,7 @@ Let's create a virtual machine now. It will be used to test the connectivity to 
 
 <img width="1912" height="977" alt="image" src="https://github.com/user-attachments/assets/309bf932-90b4-4a92-a67e-1beb16839935" />
 
-> **Note:** For the VM to use the ExpressRoute path, make sure it is placed in **Azure_Hub_Network / Azure_Subnet** (the VNet connected to the gateway). A VM in a different VNet will need VNet peering (with gateway transit) to reach OCI.
+> 📝 **Note:** For the VM to use the ExpressRoute path, make sure it is placed in **Azure_Hub_Network / Azure_Subnet** (the VNet connected to the gateway). A VM in a different VNet will need VNet peering (with gateway transit) to reach OCI.
 
 * Keep public inbound ports as selected and Load balancing as **None**.
 
@@ -250,9 +317,9 @@ Let's create a virtual machine now. It will be used to test the connectivity to 
 
 ---
 
-# Phase 2 ‐ Create FastConnect in OCI
+# 🟥 Phase 2 ‐ Create FastConnect in OCI
 
-## Step 7: Create the FastConnect connection
+## ⚡ Step 7: Create the FastConnect connection
 
 * In the OCI Console (region **US East (Ashburn)**) go to **Networking ➜ Customer connectivity ➜ FastConnect**.
 
@@ -274,7 +341,7 @@ Let's create a virtual machine now. It will be used to test the connectivity to 
 
 <img width="1917" height="836" alt="image" src="https://github.com/user-attachments/assets/9e362010-7a1a-4635-a768-50d8b4385f2c" />
 
-## Step 8: Add the Partner Service Key
+## 🔑 Step 8: Add the Partner Service Key
 
 Below is our **Partner Service Key**, which we get from the Azure ExpressRoute circuit (Overview ➜ **Service key**).
 
@@ -304,7 +371,7 @@ Below is our **Partner Service Key**, which we get from the Azure ExpressRoute c
 
 <img width="1917" height="1021" alt="image" src="https://github.com/user-attachments/assets/603cf551-016d-4dfe-aafd-bcac6b849425" />
 
-## Step 9: Understand BGP
+## 📡 Step 9: Understand BGP
 
 **BGP (Border Gateway Protocol)** is the dynamic routing protocol used between OCI and Azure over this link. Instead of adding static routes, each side **advertises its own network prefixes** to the other side through the BGP session, so Azure learns the OCI VCN CIDR and OCI learns the Azure VNet CIDR (172.16.0.0/16) automatically.
 
@@ -315,6 +382,41 @@ Below is our **Partner Service Key**, which we get from the Azure ExpressRoute c
 * These addresses are only for the BGP peering (they must not overlap with your VCN or VNet ranges).
 * When the session is established, the **IPv4 BGP state** changes from **Down** to **Up**.
 
+### 📡 BGP peering diagram
+
+```mermaid
+flowchart LR
+    subgraph MS["☁️ Microsoft Edge - ASN 12076"]
+        M1["MSEE Primary<br/>10.255.255.2/30"]
+        M2["MSEE Secondary<br/>10.255.255.6/30"]
+    end
+    subgraph OR["🔴 Oracle Edge - ASN 31898"]
+        O1["Oracle Primary<br/>10.255.255.1/30"]
+        O2["Oracle Secondary<br/>10.255.255.5/30"]
+    end
+    M1 <-->|"🟢 BGP session 1"| O1
+    M2 <-->|"🟢 BGP session 2"| O2
+```
+
+### 🔄 How routes are exchanged
+
+```mermaid
+sequenceDiagram
+    participant AZ as ☁️ Azure (VNet Gateway)
+    participant MS as 🔌 Microsoft Edge (ASN 12076)
+    participant OR as ⚡ Oracle Edge (ASN 31898)
+    participant DRG as 🔀 OCI DRG
+    MS->>OR: BGP OPEN (peering on 10.255.255.0/30)
+    OR->>MS: BGP OPEN / KEEPALIVE
+    Note over MS,OR: 🟢 Session Established (BGP state: Up)
+    AZ->>MS: VNet prefix 172.16.0.0/16
+    MS->>OR: Advertise 172.16.0.0/16
+    OR->>DRG: Install route to Azure
+    DRG->>OR: VCN prefix (OCI CIDR)
+    OR->>MS: Advertise OCI CIDR
+    MS->>AZ: Install route to OCI
+```
+
 <img width="1917" height="1026" alt="image" src="https://github.com/user-attachments/assets/11e5b5d9-a0c2-4160-a554-e282188cd3d0" />
 
 * The **Dynamic routing gateway attachment** tab shows the virtual circuit attached to **Dynamic_Routing_Gateway**.
@@ -323,9 +425,9 @@ Below is our **Partner Service Key**, which we get from the Azure ExpressRoute c
 
 ---
 
-# Phase 3 ‐ Connect the Azure VNet Gateway to the ExpressRoute Circuit
+# 🟩 Phase 3 ‐ Connect the Azure VNet Gateway to the ExpressRoute Circuit
 
-## Step 10: Create the ExpressRoute connection in Azure
+## 🔗 Step 10: Create the ExpressRoute connection in Azure
 
 As in OCI, where the connection is configured in FastConnect, in Azure we now create a **connection** between the ExpressRoute circuit and the Virtual Network Gateway.
 
@@ -353,7 +455,24 @@ As in OCI, where the connection is configured in FastConnect, in Azure we now cr
 
 <img width="1897" height="1032" alt="image" src="https://github.com/user-attachments/assets/189c5b7f-7378-4f69-b46a-c445709bd70b" />
 
-## Step 11: Verify the connectivity
+## 🔍 Step 11: Verify the connectivity
+
+### 🔄 Provisioning status flow
+
+```mermaid
+sequenceDiagram
+    actor U as 👩‍💻 Admin
+    participant AZ as ☁️ Azure ExpressRoute
+    participant OCI as ⚡ OCI FastConnect
+    U->>AZ: Create circuit To-OCI-ExRT
+    AZ-->>U: 🔑 Service key (Provider status: NotProvisioned)
+    U->>OCI: Create virtual circuit + paste service key
+    OCI->>AZ: Provision circuit with Microsoft
+    AZ-->>OCI: ✅ Provider status: Provisioned
+    OCI-->>U: Lifecycle: Provisioned, BGP: Up
+    U->>AZ: Create connection (Circuit ↔ To-OCI-VNG)
+    AZ-->>U: ✅ Connection Succeeded
+```
 
 * We can see the Azure ExpressRoute connection has been created with status **Succeeded**.
 
@@ -369,19 +488,257 @@ As in OCI, where the connection is configured in FastConnect, in Azure we now cr
 
 ---
 
-## Summary
+## 📊 Summary
 
 | Side | Resource | Status |
 |---|---|---|
-| Azure | ExpressRoute circuit To-OCI-ExRT | Provider status: Provisioned |
-| Azure | Connection To-OCI-Connection-Request-1 | Succeeded |
-| OCI | FastConnect virtual circuit To-Azure-FC | Provisioned, IPv4 BGP: Up |
+| ☁️ Azure | ExpressRoute circuit To-OCI-ExRT | 🟢 Provider status: Provisioned |
+| ☁️ Azure | Connection To-OCI-Connection-Request-1 | 🟢 Succeeded |
+| 🔴 OCI | FastConnect virtual circuit To-Azure-FC | 🟢 Provisioned, IPv4 BGP: Up |
 
-## Next steps / Troubleshooting
+## 🏓 Step 12: Test end-to-end connectivity
 
-* Test connectivity by pinging an OCI instance's **private IP** from the Azure VM (and vice versa).
-* In OCI, add a route rule in the VCN route table for **172.16.0.0/16 ➜ DRG**, and allow the Azure CIDR in the **Security List / NSG**.
-* In Azure, allow the OCI VCN CIDR in the VM's **NSG**.
-* If BGP stays **Down**, check that the service key and BGP IP addresses match on both sides.
+1. 🔴 **OCI – VCN route table:** add a rule **Destination 172.16.0.0/16 ➜ Target: Dynamic Routing Gateway**.
+2. 🔴 **OCI – Security List / NSG:** add an ingress rule for source **172.16.0.0/16** (ICMP for ping, TCP 22 for SSH).
+3. ☁️ **Azure – NSG:** allow inbound from the **OCI VCN CIDR**.
+4. ☁️ **Azure – Effective routes:** on the VM's network interface open **Help ➜ Effective routes** and check that the OCI CIDR is learned with next hop type **Virtual network gateway**.
+5. 🖥️ From **To-OCI-VM**, test against the OCI instance's **private IP**:
 
-> **Cost tip:** ExpressRoute and the Virtual Network Gateway are billed as soon as they are created. Delete the connection, circuit and gateway (and the OCI virtual circuit) after the lab if you don't need them.
+```bash
+ping <OCI-instance-private-IP>
+ssh opc@<OCI-instance-private-IP>
+traceroute <OCI-instance-private-IP>
+```
+
+> 💡 A low, steady latency (typically a few ms between Azure East US and OCI Ashburn) confirms traffic is using the private link and not the internet.
+
+## 🛠️ Troubleshooting
+
+```mermaid
+flowchart TD
+    Q1{"Azure Provider status<br/>= Provisioned?"} -->|No| F1["🔑 Check the service key in OCI<br/>and the peering location / provider"]
+    Q1 -->|Yes| Q2{"OCI IPv4 BGP state<br/>= Up?"}
+    Q2 -->|No| F2["📡 Check BGP /30 addresses<br/>match on both sides"]
+    Q2 -->|Yes| Q3{"Azure connection<br/>= Succeeded?"}
+    Q3 -->|No| F3["🔗 Create the connection<br/>Circuit ↔ To-OCI-VNG"]
+    Q3 -->|Yes| Q4{"Ping works?"}
+    Q4 -->|No| F4["🛡️ Check VCN route table → DRG,<br/>Security List / NSG,<br/>Azure NSG, VM in the right VNet"]
+    Q4 -->|Yes| OK(["🎉 Connectivity working"])
+```
+
+| ❌ Problem | 🔎 Likely cause | ✅ Fix |
+|---|---|---|
+| Provider status stays **NotProvisioned** | OCI virtual circuit not created or wrong service key | Re-check the key in OCI FastConnect |
+| BGP state **Down** | BGP IPs mismatch / provisioning still in progress | Verify the /30 addresses, wait a few minutes |
+| IPv6 BGP **Down** / IPv6 redundancy "SLA not met" | IPv6 not configured in this lab | Expected – can be ignored for IPv4-only |
+| Ping fails, BGP Up | Missing route rule or security rule | Add route to DRG + Security List / NSG rules |
+| VM can't reach OCI | VM is in a different VNet | Place VM in Azure_Hub_Network or peer the VNets with gateway transit |
+| Overlapping IPs | Same CIDR used in Azure and OCI | Re-plan non-overlapping CIDRs |
+
+## 🆚 Extra: FastConnect / ExpressRoute vs Site-to-Site VPN
+
+| Feature | ⚡ FastConnect + ExpressRoute | 🔐 Site-to-Site VPN (IPSec) |
+|---|---|---|
+| Path | Private, dedicated link | Over the public internet (encrypted) |
+| Latency | Low and predictable | Variable |
+| Bandwidth | 1 Gbps – 10 Gbps+ | Limited by tunnel / internet |
+| Setup | Service key + BGP | IKE / IPSec + BGP or static routes |
+| Best for | Production, migration, Oracle DB ↔ Azure apps | Dev/test, backup path, small workloads |
+| Cost | Higher (circuit + gateway) | Lower |
+
+> 💡 A common design is **FastConnect/ExpressRoute as primary** and **Site-to-Site VPN as backup**.
+
+## 🚚 Extra: How this link is used in an Azure ➜ OCI migration
+
+```mermaid
+flowchart LR
+    A["☁️ Azure workloads<br/>VMs / SQL / Apps"] -->|"🔗 Private link<br/>ExpressRoute ⇄ FastConnect"| B["🔴 OCI<br/>Compute / Oracle DB / ADB"]
+    A -.->|"1️⃣ Data replication<br/>(Data Guard, GoldenGate, rsync)"| B
+    A -.->|"2️⃣ Hybrid phase<br/>App in Azure, DB in OCI"| B
+    A -.->|"3️⃣ Cutover<br/>Move apps to OCI"| B
+```
+
+* 📦 **Data transfer:** move large databases and files privately with high throughput.
+* 🔄 **Hybrid / multicloud phase:** keep the application in Azure while the Oracle Database runs in OCI, with low latency between them.
+* ✂️ **Cutover:** after testing, move the remaining workloads to OCI with minimal downtime.
+
+## 🔒 Extra: Best practices
+
+* 🧮 Plan **non-overlapping CIDRs** for Azure VNets and OCI VCNs before building.
+* 📍 Keep both sides in the **same metro** (e.g., East US ↔ Ashburn) for the lowest latency.
+* 🔁 Use **redundant** circuits / BGP sessions for production workloads.
+* 🛡️ Restrict Security Lists / NSGs to the specific CIDRs and ports you need.
+* 📈 Enable **monitoring** (Azure Connection Monitor, OCI FastConnect metrics) to track BGP state and throughput.
+* 🏷️ Use clear names and tags (To-OCI-…, To-Azure-…) so both teams can identify the link.
+
+## 💰 Cost tip
+
+> ⚠️ ExpressRoute and the Virtual Network Gateway are billed as soon as they are created. 🧹 Delete the connection, circuit and gateway (and the OCI virtual circuit) after the lab if you don't need them.
+
+**Clean-up order:** 🔗 Azure connection ➜ ⚡ OCI virtual circuit ➜ 🔌 ExpressRoute circuit ➜ 🚪 Virtual Network Gateway ➜ 🖥️ VM ➜ 📁 Resource group.
+
+## 🎤 Interview Questions & Answers
+
+> 💡 Click a question to expand the answer.
+
+### 🟢 Basics
+
+<details>
+<summary><b>Q1. What is OCI FastConnect?</b></summary>
+
+A dedicated, private network connection between your on-premises network (or another cloud) and OCI. Traffic does not go over the public internet, so latency is lower and more consistent. It connects to a VCN through a **DRG**.
+
+</details>
+
+<details>
+<summary><b>Q2. What is Azure ExpressRoute?</b></summary>
+
+The Azure equivalent of FastConnect: a private connection to Microsoft Azure through a connectivity provider or a direct port. It connects to a VNet through a **Virtual Network Gateway** of type ExpressRoute.
+
+</details>
+
+<details>
+<summary><b>Q3. What is the Oracle Interconnect for Azure?</b></summary>
+
+A partnership between Oracle and Microsoft that directly links FastConnect and ExpressRoute in selected metro locations (e.g., Ashburn ↔ Washington DC). No third-party provider or physical cross-connect is needed – you just exchange a **service key**.
+
+</details>
+
+<details>
+<summary><b>Q4. What is the role of the Service Key?</b></summary>
+
+Azure generates the service key when the ExpressRoute circuit is created. You paste it into the OCI FastConnect virtual circuit (Partner service key). It tells Oracle and Microsoft which circuit to link, and Azure provider status then changes from **NotProvisioned** to **Provisioned**.
+
+</details>
+
+<details>
+<summary><b>Q5. Which side do you configure first – Azure or OCI? Why?</b></summary>
+
+**Azure first.** The ExpressRoute circuit must exist to get the service key, which OCI needs to create the FastConnect partner virtual circuit.
+
+</details>
+
+<details>
+<summary><b>Q6. What is the OCI equivalent of an Azure Virtual Network Gateway?</b></summary>
+
+The **Dynamic Routing Gateway (DRG)**. Both act as the virtual router that connects the private network (VNet / VCN) to private connectivity such as ExpressRoute / FastConnect or VPN.
+
+</details>
+
+<details>
+<summary><b>Q7. Why do we need a GatewaySubnet in Azure?</b></summary>
+
+The Virtual Network Gateway is deployed into a dedicated subnet that **must be named exactly GatewaySubnet**. No other resources (VMs etc.) should be placed in it. In this lab it is 172.16.1.0/24.
+
+</details>
+
+### 🟡 BGP & Routing
+
+<details>
+<summary><b>Q8. What is BGP and why is it used here?</b></summary>
+
+**Border Gateway Protocol** is a dynamic routing protocol. Over the interconnect, Azure and OCI exchange routes with BGP so each side learns the other's CIDR automatically – no static routes needed – and it supports failover between primary and secondary sessions.
+
+</details>
+
+<details>
+<summary><b>Q9. What are the BGP ASNs in an Azure ↔ OCI interconnect?</b></summary>
+
+Microsoft uses **ASN 12076** (shown as Customer BGP ASN in OCI) and Oracle uses **ASN 31898**.
+
+</details>
+
+<details>
+<summary><b>Q10. Why are two /30 subnets used for BGP?</b></summary>
+
+One /30 for the **primary** and one for the **secondary** BGP session, for redundancy. In a /30 there are two usable IPs: one for Oracle and one for Microsoft (e.g., 10.255.255.1 Oracle / .2 Azure, and .5 Oracle / .6 Azure).
+
+</details>
+
+<details>
+<summary><b>Q11. What is the difference between a Private and a Public virtual circuit in FastConnect?</b></summary>
+
+**Private** advertises private (RFC 1918) addresses and connects to a VCN through a DRG – used for Azure ↔ OCI VNet/VCN traffic. **Public** gives access to OCI public services (e.g., Object Storage) over FastConnect using public IP prefixes.
+
+</details>
+
+### 🟠 Configuration & Cost
+
+<details>
+<summary><b>Q12. What are the ExpressRoute SKUs and which one did we use?</b></summary>
+
+**Local** – access only to Azure regions in or near the peering location, unlimited data included. **Standard** – regions in the same geopolitical area. **Premium** – global access. We used **Local** because East US is close to the Washington DC peering location.
+
+</details>
+
+<details>
+<summary><b>Q13. What do Metered vs Unlimited billing mean in ExpressRoute?</b></summary>
+
+**Metered** – you pay a lower port fee plus a charge per GB of outbound data. **Unlimited** – a higher fixed fee with all data transfer included. The Local SKU only supports Unlimited.
+
+</details>
+
+<details>
+<summary><b>Q14. What resources are billed in this lab and how do you clean up?</b></summary>
+
+The **ExpressRoute circuit**, **Virtual Network Gateway**, VM and public IP in Azure, and the FastConnect port hours in OCI. Delete in order: Azure connection ➜ OCI virtual circuit ➜ ExpressRoute circuit ➜ gateway ➜ VM ➜ resource group.
+
+</details>
+
+<details>
+<summary><b>Q15. How long does it take to create the Azure Virtual Network Gateway?</b></summary>
+
+Typically **30–45 minutes**, so it is usually created early in the lab while you configure other resources.
+
+</details>
+
+### 🔴 Troubleshooting & Scenarios
+
+<details>
+<summary><b>Q16. The BGP state is Up but the Azure VM cannot ping the OCI instance. What do you check?</b></summary>
+
+1) OCI VCN **route table** has the Azure CIDR ➜ DRG. 2) OCI **Security List / NSG** allows ICMP/SSH from the Azure CIDR. 3) Azure **NSG** allows the OCI CIDR. 4) The VM is in the VNet connected to the gateway (or peered with gateway transit). 5) The OS firewall on the instance (e.g., firewalld) is not blocking traffic. 6) Azure **Effective routes** show the OCI prefix.
+
+</details>
+
+<details>
+<summary><b>Q17. Azure Provider status stays NotProvisioned. What could be wrong?</b></summary>
+
+The OCI virtual circuit has not been created yet, the **service key** is wrong, or the circuit uses the wrong provider / peering location. Check that the provider is **Oracle Cloud FastConnect** and the key matches.
+
+</details>
+
+<details>
+<summary><b>Q18. Why must CIDR ranges not overlap between Azure and OCI?</b></summary>
+
+BGP would advertise identical prefixes on both sides, so routers can't decide where to send traffic. Routes may be rejected or traffic goes to the wrong network. Plan unique ranges (e.g., Azure 172.16.0.0/16, OCI 10.0.0.0/16).
+
+</details>
+
+<details>
+<summary><b>Q19. FastConnect/ExpressRoute vs Site-to-Site VPN – when would you use each?</b></summary>
+
+Use the **private interconnect** for production, migrations and latency-sensitive traffic (e.g., Azure apps talking to Oracle DB in OCI). Use **IPSec VPN** for dev/test, low cost, or as a **backup path** to the private link.
+
+</details>
+
+<details>
+<summary><b>Q20. Is traffic over FastConnect/ExpressRoute encrypted?</b></summary>
+
+Not by default – it is private but not encrypted. If encryption is required, run **IPSec over FastConnect** (OCI option "IPSec over FastConnect traffic only") or use application-level encryption (TLS).
+
+</details>
+
+<details>
+<summary><b>Q21. How does this interconnect help an Azure ➜ OCI migration?</b></summary>
+
+It provides a fast, private path to replicate data (Data Guard, GoldenGate, RMAN, rsync), allows a **hybrid phase** where apps stay in Azure while the database runs in OCI, and enables a smooth **cutover** with minimal downtime.
+
+</details>
+
+<details>
+<summary><b>Q22. How do you make this design highly available?</b></summary>
+
+Use the redundant BGP sessions (primary + secondary), consider **redundant virtual circuits** / Maximum Resiliency in Azure, a zone-redundant gateway SKU, and a **Site-to-Site VPN as backup**. Monitor BGP state with OCI metrics and Azure Connection Monitor.
+
+</details>
