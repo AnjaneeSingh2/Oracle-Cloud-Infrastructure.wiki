@@ -509,6 +509,20 @@ ping <OCI-instance-private-IP>
 ssh opc@<OCI-instance-private-IP>
 traceroute <OCI-instance-private-IP>
 ```
+<img width="1340" height="1032" alt="image" src="https://github.com/user-attachments/assets/8edb78c5-7e96-4174-81d8-fef030358e4c" />
+<img width="746" height="996" alt="image" src="https://github.com/user-attachments/assets/f817dadc-faf5-4c1f-93b1-dc98496f4a79" />
+<img width="691" height="582" alt="image" src="https://github.com/user-attachments/assets/00570f81-5fce-412a-8e55-610a1cfa4e4a" />
+<img width="1337" height="807" alt="image" src="https://github.com/user-attachments/assets/27c51473-c940-48f7-8060-a98c30fc8244" />
+<img width="1332" height="812" alt="image" src="https://github.com/user-attachments/assets/40fb2921-a7f3-486d-9f90-fdbb11b77719" />
+<img width="1335" height="857" alt="image" src="https://github.com/user-attachments/assets/4713caa6-c2a0-4d09-be2e-0d5322a4a4b8" />
+
+now pinging from OCI to Azure
+
+<img width="1156" height="547" alt="image" src="https://github.com/user-attachments/assets/4bac59fd-a5dd-4d06-b28d-fd65a01aa797" />
+
+now pinging from Azure to OCI
+
+<img width="935" height="627" alt="image" src="https://github.com/user-attachments/assets/ca37f91f-aab7-4694-a374-ffd9317a8ceb" />
 
 > 💡 A low, steady latency (typically a few ms between Azure East US and OCI Ashburn) confirms traffic is using the private link and not the internet.
 
